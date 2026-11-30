@@ -7,6 +7,7 @@ import { SearchProvider } from "@/components/SearchOverlay/search-context";
 import { WeResearchBreadcrumb } from "@/components/weresearch/WeResearchBreadcrumb";
 import hero from "@/components/alumni/AlumniPage.module.scss";
 import { CORPORATE, type CorporateData } from "@/lib/corporate/corporate-data";
+import { SafeHtml } from "@/components/SafeHtml/SafeHtml";
 import { CorporateAccordion } from "./CorporateAccordion";
 import styles from "./CorporatePage.module.scss";
 
@@ -59,9 +60,10 @@ export function CorporatePage({ campus, data = CORPORATE }: { campus: CorporateC
                 items={placements.panels.map((p) => ({
                   id: p.id,
                   title: p.title,
-                  content: p.paragraphs ? (
+                  content: p.html || p.paragraphs ? (
                     <>
-                      {p.paragraphs.map((t) => (
+                      {p.html ? <SafeHtml html={p.html} className={styles.richBody} /> : null}
+                      {p.paragraphs?.map((t) => (
                         <p key={t.slice(0, 30)} className={styles.body}>{t}</p>
                       ))}
                       {p.contact ? (

@@ -74,7 +74,9 @@ $cream: #fdf8f0;
   // White wash at the top and bottom so the cards and the exams text sit on white (as in Figma).
   mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
   opacity: 0.95;
-  @include respond-to(mobile) { height: 100%; }
+  // Mobile: the section is tall and narrow, so a full-height cover zoomed the photo far
+  // past its size. Keep the photo's own proportions, centred behind the criteria cards.
+  @include respond-to(mobile) { inset: 50% 0 auto; height: auto; transform: translateY(-50%); }
 }
 .eligibilityInner { position: relative; z-index: 1; }
 .criteria {
@@ -209,7 +211,7 @@ $cream: #fdf8f0;
 }
 .feeImage { object-fit: cover; }
 // Figma 3668:1416 overlay box: 114.52% x 124.58% at -7.26% / -24.65%.
-.feeOverlay { position: absolute; left: -7.26%; top: -24.65%; width: 114.52%; height: 124.58%; max-width: none; object-fit: fill; }
+.feeOverlay { position: absolute; left: -7.26%; top: -24.65%; width: 114.52%; height: 124.58%; max-width: none; object-fit: cover; } // cover: no stretch when the card's shape changes (mobile)
 .feeInfo {
   position: absolute;
   z-index: 1;

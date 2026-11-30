@@ -197,7 +197,7 @@ function makeCampus(campus: "Mumbai" | "Bengaluru"): CampusData {
       heading: "Our Recruiters From Every Sector",
       description: `WeSchool ${campus}'s placement ecosystem is built to bridge the gap between classroom learning and industry expectations. Through structured corporate interactions, live projects, internships, and dedicated placement drives, students are given multiple touchpoints with recruiters across sectors.`,
       logos: RECRUITERS,
-      cta: { label: "View All", href: "/corporate-interface/top-recruiters" },
+      cta: { label: "View All", href: isMumbai ? "/career-management-centre-mumbai" : "/career-management-centre-bengaluru" },
     },
     weresearch: {
       heading: "WeResearch: Our Commitment to Discovery",
@@ -206,7 +206,7 @@ function makeCampus(campus: "Mumbai" | "Bengaluru"): CampusData {
       // Figma 1064:184 (Mumbai) / 392:650 (Bengaluru).
       imageBox: isMumbai
         ? { top: -510, left: -2, width: 1441, height: 1823 }
-        : { top: -62, left: -282, width: 2136, height: 1363 },
+        : { top: -62, left: 0, width: 1440, height: 1363 }, // Bengaluru photo at its own 1440 x 1363 size (no zoom)
       cta: { label: "Know More", href: "/we-research-mumbai" },
     },
     world: {

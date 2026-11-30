@@ -8,6 +8,8 @@ export type CorporatePanel = {
   id: string;
   title: string;
   paragraphs?: string[];
+  /** Rich text from Drupal (sanitized at render); keeps mailto:/tel: links. Used instead of paragraphs. */
+  html?: string;
   contact?: { name: string; role: string; phone: string; email: string };
 };
 
