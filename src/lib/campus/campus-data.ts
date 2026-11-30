@@ -206,7 +206,7 @@ function makeCampus(campus: "Mumbai" | "Bengaluru"): CampusData {
       // Figma 1064:184 (Mumbai) / 392:650 (Bengaluru).
       imageBox: isMumbai
         ? { top: -510, left: -2, width: 1441, height: 1823 }
-        : { top: -62, left: -282, width: 2136, height: 1363 },
+        : { top: -62, left: 0, width: 1440, height: 1363 }, // Bengaluru photo at its own 1440 x 1363 size (no zoom)
       cta: { label: "Know More", href: "/we-research-mumbai" },
     },
     world: {
