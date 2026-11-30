@@ -27,6 +27,12 @@ $orange: var(--corp-accent);
   font-size: 1.6rem;
   line-height: 2.1rem;
 }
+// Drupal rich text in accordion panels: same text style as .body; links underlined.
+.richBody {
+  p, ul, ol { margin: 0 0 1.6rem; font-size: 1.6rem; line-height: 2.1rem; }
+  ul, ol { padding-left: 2rem; }
+  a { text-decoration: underline; word-break: break-word; }
+}
 
 .narrow { max-width: 54.2rem; }
 

@@ -29,9 +29,11 @@ async function getCmc(nid: number, base: CorporateData): Promise<CorporateData> 
     .refs(n, "field_placements_data")
     .map((p) => {
       const title = r.text(p, "field_main_title");
-      const paras = r.paras(p, "field_description");
+      // Raw HTML (not r.paras, which strips tags) so mailto:/tel: links survive; sanitized by SafeHtml.
+      const v = p.attributes.field_description;
+      const html = (typeof v === "string" ? v : ((v as { value?: string } | null)?.value ?? "")).trim();
       const match = base.placements.panels.find((b) => b.title.toLowerCase() === title.toLowerCase());
-      return { id: p.id, title, paragraphs: paras.length ? paras : undefined, contact: match?.contact };
+      return { id: p.id, title, html: html || undefined, contact: match?.contact };
     })
     .filter((p) => p.title);
 
