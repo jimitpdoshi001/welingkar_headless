@@ -16,7 +16,7 @@ export function withHealthcareExtras(data: PgdmData): PgdmData {
         "Dr Rinti Banerjee, was an eminent professor and researcher at IIT-Bombay. From the Department of Biosciences and Bioengineering at the institute, she had done a lot of research on the pandemic and filed several patents and licensed some of her research output to companies. An expert in biomaterials, nanomedicine and drug delivery she has published over 100 papers in international journals.",
       ],
       image: "/programs/healthcare/scholarship-rinti-banerjee.webp",
-      cta: { label: "Apply Now", href: "/apply" },
+      cta: { label: "Apply Now", href: "https://pgdm2027-29.welingkar.org/weschool" },
       note: "* This scholarship will apply to students once they are admitted to the program, based on the scholarship conditions.",
     },
     studentInitiatives: data.studentInitiatives ?? {

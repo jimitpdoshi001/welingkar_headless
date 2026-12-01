@@ -15,6 +15,15 @@ const INCLUDE = [
 ];
 
 /**
+ * Raw HTML of a text field (not r.paras, which strips tags) so mailto:/tel: links
+ * survive. Rendered through SafeHtml, which sanitizes it.
+ */
+function rawHtml(entity: { attributes: Record<string, unknown> } | undefined, field: string): string {
+  const v = entity?.attributes[field];
+  return (typeof v === "string" ? v : ((v as { value?: string } | null)?.value ?? "")).trim();
+}
+
+/**
  * Career Management Centre pages from Drupal (career_management_centre 5782 Mumbai,
  * 5783 Bengaluru). Each value falls back to the built-in page while its field is empty.
  */
@@ -29,9 +38,7 @@ async function getCmc(nid: number, base: CorporateData): Promise<CorporateData> 
     .refs(n, "field_placements_data")
     .map((p) => {
       const title = r.text(p, "field_main_title");
-      // Raw HTML (not r.paras, which strips tags) so mailto:/tel: links survive; sanitized by SafeHtml.
-      const v = p.attributes.field_description;
-      const html = (typeof v === "string" ? v : ((v as { value?: string } | null)?.value ?? "")).trim();
+      const html = rawHtml(p, "field_description");
       const match = base.placements.panels.find((b) => b.title.toLowerCase() === title.toLowerCase());
       return { id: p.id, title, html: html || undefined, contact: match?.contact };
     })
@@ -73,6 +80,7 @@ async function getCmc(nid: number, base: CorporateData): Promise<CorporateData> 
     placements: {
       heading: or(r.text(n, "field_placements_title"), base.placements.heading),
       body: or(r.paras(n, "field_placements_description").join(" "), base.placements.body),
+      bodyHtml: rawHtml(n, "field_placements_description") || undefined,
       panels: or(panels, base.placements.panels),
     },
     recruiters: {
