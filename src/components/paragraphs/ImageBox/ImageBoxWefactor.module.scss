@@ -19,6 +19,9 @@
 
   @include respond-to(mobile) {
     display: block;
+    // Room under the cards for the prev/next arrows, so the section's
+    // overflow:hidden no longer crops them.
+    padding-bottom: 7.6rem;
   }
 
   :global(.swiper) {
@@ -169,9 +172,11 @@
     transition: all 0.3s ease;
 
     @include respond-to(mobile) {
-      top: unset;
-      bottom: -80;
-      right: 60;
+      // Sit 1.6rem below the cards, inside the space reserved by .slider.
+      top: auto;
+      bottom: -6rem;
+      right: 6rem;
+      transform: none;
     }
 
     &:hover svg {
@@ -187,9 +192,11 @@
     transition: all 0.3s ease;
 
     @include respond-to(mobile) {
-      top: unset;
-      bottom: -80;
+      // Sit 1.6rem below the cards, inside the space reserved by .slider.
+      top: auto;
+      bottom: -6rem;
       right: 0;
+      transform: none;
     }
 
     &:hover svg {

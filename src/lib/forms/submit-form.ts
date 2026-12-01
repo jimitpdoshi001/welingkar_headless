@@ -1,0 +1,42 @@
+import { useState, type FormEvent } from "react";
+
+/** Client helper: posts a website form to /api/forms (which forwards it to Drupal). */
+export type FormResult = { ok: boolean; error?: string };
+
+export async function submitForm(form: string, fields: Record<string, string>): Promise<FormResult> {
+  try {
+    const res = await fetch("/api/forms", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...fields, form }),
+    });
+    const json = (await res.json().catch(() => null)) as FormResult | null;
+    return json ?? { ok: false, error: "Sorry, something went wrong. Please try again." };
+  } catch {
+    return { ok: false, error: "Network error. Please check your connection and try again." };
+  }
+}
+
+/**
+ * Form submit handler + status for a website form. Reads the named inputs from the
+ * <form> (plus the hidden "website" honeypot) and resets the form on success.
+ */
+export function useFormSubmit(form: string, successMessage: string) {
+  const [state, setState] = useState<{ status: "idle" | "sending" | "done" | "error"; message: string }>({ status: "idle", message: "" });
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (state.status === "sending") return; // no double submits
+    const el = e.currentTarget;
+    const fields: Record<string, string> = {};
+    new FormData(el).forEach((v, k) => {
+      if (typeof v === "string") fields[k] = v;
+    });
+    setState({ status: "sending", message: "" });
+    const result = await submitForm(form, fields);
+    if (result.ok) el.reset();
+    setState(result.ok ? { status: "done", message: successMessage } : { status: "error", message: result.error ?? "Please try again." });
+  };
+
+  return { ...state, onSubmit };
+}

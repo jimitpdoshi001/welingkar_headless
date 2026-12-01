@@ -9,6 +9,7 @@ import { SearchOverlay } from "@/components/SearchOverlay/SearchOverlay";
 import { SearchProvider } from "@/components/SearchOverlay/search-context";
 import { CardCarousel } from "./CardCarousel/CardCarousel";
 import { CampusTabs } from "./CampusTabs";
+import { CampusConnectForm } from "./CampusConnectForm";
 import { DirectorMessage } from "./DirectorMessage";
 import { StickyInPageNav } from "./StickyInPageNav/StickyInPageNav";
 import { RecruiterLogos } from "./RecruiterLogos/RecruiterLogos";
@@ -434,33 +435,7 @@ export function CampusPage({ data, mentors }: { data: CampusData; mentors: { cat
                   <a href={`tel:${data.connect.phone.replace(/[^0-9+]/g, "")}`}>{data.connect.phone}</a>
                 </p>
                 <h3 className={styles.connectFormHeading}>Contact form</h3>
-                <form className={styles.connectForm}>
-                  <div className={styles.formRow}>
-                    <input
-                      type="text"
-                      placeholder="Name*"
-                      className={styles.input}
-                      aria-label="Name"
-                    />
-                    <input
-                      type="email"
-                      placeholder="Email*"
-                      className={styles.input}
-                      aria-label="Email"
-                    />
-                  </div>
-                  <input
-                    type="text"
-                    placeholder="Message*"
-                    className={styles.input}
-                    aria-label="Message"
-                  />
-                  <button
-                    type="submit"
-                    className={`btn accent ${styles.reducedBtn}`}>
-                    Submit
-                  </button>
-                </form>
+                <CampusConnectForm />
               </div>
               <img
                 src={data.connect.mapImage}
