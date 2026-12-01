@@ -10,10 +10,13 @@ import { drupalConfig } from "@/lib/drupal/config";
 
 const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
 
-// Allowed forms: Drupal webform id -> fields with max lengths (all required).
+const PHONE = /^\+?[\d\s-]{7,20}$/;
+
+// Allowed forms: Drupal webform id -> field -> max length. A leading "?" marks an optional field.
 const FORMS: Record<string, Record<string, number>> = {
   newsletter: { email: 254 },
   connect_with_us: { name: 100, email: 254, message: 2000 },
+  enquire_now: { name: 100, mobile_number: 20, email: 254, "?organisation": 150, "?designation": 150, "?qualification": 150, program: 150 },
 };
 
 // Best-effort flood guard: 5 posts per IP per 10 minutes (per server instance).
@@ -57,14 +60,20 @@ export async function POST(request: Request) {
 
   // Copy only the allowlisted fields, trimmed; strip control characters.
   const data: Record<string, string> = { webform_id: formId };
-  for (const [field, max] of Object.entries(spec)) {
+  for (const [key, max] of Object.entries(spec)) {
+    const optional = key.startsWith("?");
+    const field = optional ? key.slice(1) : key;
     const raw = body[field];
     const value = typeof raw === "string" ? raw.replace(/[\u0000-\u001F\u007F]/g, " ").trim() : "";
-    if (!value) return fail("Please fill in all required fields.");
+    if (!value) {
+      if (optional) continue;
+      return fail("Please fill in all required fields.");
+    }
     if (value.length > max) return fail(`The ${field} is too long.`);
     data[field] = value;
   }
   if (!EMAIL.test(data.email)) return fail("Please enter a valid email address.");
+  if (data.mobile_number && !PHONE.test(data.mobile_number)) return fail("Please enter a valid mobile number.");
 
   try {
     const res = await fetch(`${drupalConfig.baseUrl}/webform_rest/submit?_format=json`, {

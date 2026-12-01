@@ -1,7 +1,10 @@
 "use client";
 
 import clsx from "clsx";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+
+import { submitForm } from "@/lib/forms/submit-form";
 
 import styles from "./SiteForm.module.scss";
 
@@ -24,6 +27,8 @@ export type FormConfig = {
   fields: FormField[];
   submitLabel?: string;
   tint?: "cream" | "purple";
+  /** Drupal webform id: when set, the form is sent to Drupal via /api/forms. */
+  webform?: string;
 };
 
 /**
@@ -39,6 +44,27 @@ export function SiteForm({ config }: { config: FormConfig }) {
   const track = (name: string, value: string) => setValues((v) => ({ ...v, [name]: value }));
   const visible = (f: FormField) => !f.showWhen || f.showWhen.values.includes(values[f.showWhen.field] ?? "");
 
+  // Drupal-backed forms: post via /api/forms, then show the thank-you page.
+  const router = useRouter();
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    if (!config.webform) return; // other forms keep the native submit
+    e.preventDefault();
+    if (sending) return;
+    const fields: Record<string, string> = {};
+    new FormData(e.currentTarget).forEach((v, k) => {
+      if (typeof v === "string") fields[k] = v;
+    });
+    fields.website = fields["bot-field"] ?? ""; // honeypot name expected by /api/forms
+    setSending(true);
+    setError("");
+    const result = await submitForm(config.webform, fields);
+    setSending(false);
+    if (result.ok) router.push("/form-success");
+    else setError(result.error ?? "Please try again.");
+  };
+
   return (
     <section className={bgClass}>
       <div className={clsx("container", styles.section, onDark && styles.onDark)}>
@@ -52,6 +78,7 @@ export function SiteForm({ config }: { config: FormConfig }) {
           data-netlify-honeypot="bot-field"
           action="/form-success"
           encType={hasFile ? "multipart/form-data" : undefined}
+          onSubmit={onSubmit}
           className={styles.form}>
           <input
             type="hidden"
@@ -138,10 +165,16 @@ export function SiteForm({ config }: { config: FormConfig }) {
             ))}
           </div>
 
+          {error ? (
+            <p role="alert" className={styles.error}>
+              {error}
+            </p>
+          ) : null}
           <button
             type="submit"
-            className="btn accent">
-            {config.submitLabel ?? "Submit"}
+            className="btn accent"
+            disabled={sending}>
+            {sending ? "Sending..." : (config.submitLabel ?? "Submit")}
           </button>
         </form>
       </div>

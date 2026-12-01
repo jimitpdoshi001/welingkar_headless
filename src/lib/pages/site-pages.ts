@@ -624,12 +624,13 @@ export const SITE_PAGES: Record<string, SitePage> = {
       {
         form: {
           name: "enquiry",
+          webform: "enquire_now", // saved in Drupal (field names match the webform)
           heading: "Enquire Now",
           description: "Fill in your details and the program you're interested in.",
           submitLabel: "Submit Enquiry",
           fields: [
             { name: "name", label: "Name", type: "text", required: true },
-            { name: "mobile", label: "Mobile Number", type: "tel", required: true },
+            { name: "mobile_number", label: "Mobile Number", type: "tel", required: true },
             { name: "email", label: "Email ID", type: "email", required: true },
             { name: "organisation", label: "Organisation", type: "text" },
             { name: "designation", label: "Designation", type: "text" },
