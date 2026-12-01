@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 import { PageShell } from "./PageShell";
 import { ContentSection, LinkCardGrid, FilterBar } from "./ContentBlocks";
 import { SiteForm } from "./SiteForm";
-import { getSitePage } from "@/lib/pages/site-pages";
+import { getSitePage, type SitePage } from "@/lib/pages/site-pages";
 
-export function RegistryPage({ path }: { path: string }) {
-  const page = getSitePage(path);
+/** Built-in page for a path; `data` (e.g. merged with Drupal content) overrides it. */
+export function RegistryPage({ path, data }: { path: string; data?: SitePage }) {
+  const page = data ?? getSitePage(path);
   if (!page) notFound();
 
   return (
