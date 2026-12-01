@@ -11,9 +11,25 @@ const toDmy = (iso: string) => {
 };
 
 /**
- * /tenders from Drupal (tender node 5802): intro and tender rows. Drupal has no
- * status, end date or end time fields, so those cells stay empty. The built-in
- * page is used only when Drupal cannot be reached.
+ * Drupal end time -> "05:30 PM". Accepts seconds since midnight (time field module)
+ * or "HH:MM[:SS]" text; anything else is shown as typed.
+ */
+const toTime = (raw: string) => {
+  let h: number, m: number;
+  if (/^\d+$/.test(raw)) [h, m] = [Math.floor(Number(raw) / 3600), Math.floor((Number(raw) % 3600) / 60)];
+  else {
+    const t = raw.match(/^(\d{1,2}):(\d{2})/);
+    if (!t) return raw;
+    [h, m] = [Number(t[1]), Number(t[2])];
+  }
+  if (h > 23 || m > 59) return raw;
+  return `${String(h % 12 || 12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+};
+
+/**
+ * /tenders from Drupal (tender node 5802): intro and tender rows, each with its
+ * status, start date, end date, end time and PDF. Empty fields show as empty cells.
+ * The built-in page is used only when Drupal cannot be reached.
  */
 export async function getTenders(): Promise<TendersPageData> {
   const r = await getNodeReader("tender", NID, ["field_tender", "field_tender.field_pdf", "field_tender.field_pdf.field_media_document"]);
@@ -28,10 +44,13 @@ export async function getTenders(): Promise<TendersPageData> {
       return {
         id: p.id,
         title: r.text(p, "field_main_title"),
-        status: "",
+        status: r.text(p, "field_status"),
         startDate: toDmy(r.text(p, "field_date")),
-        endDate: "",
-        endTime: "",
+        endDate: toDmy(r.text(p, "field_end_date").slice(0, 10)), // date or datetime -> date part
+        endTime: (() => {
+          const t = r.text(p, "field_end_time");
+          return t ? toTime(t) : "";
+        })(),
         documentLabel: pdf ? "Download" : "",
         documentUrl: pdf,
       };
