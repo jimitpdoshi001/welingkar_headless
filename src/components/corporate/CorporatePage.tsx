@@ -52,7 +52,11 @@ export function CorporatePage({ campus, data = CORPORATE }: { campus: CorporateC
             <div className={`container ${styles.split}`}>
               <div>
                 <h2 className={styles.heading}>{placements.heading}</h2>
-                <p className={`${styles.body} ${styles.narrow}`}>{placements.body}</p>
+                {placements.bodyHtml ? (
+                  <SafeHtml html={placements.bodyHtml} className={`${styles.narrow} ${styles.richBody}`} />
+                ) : (
+                  <p className={`${styles.body} ${styles.narrow}`}>{placements.body}</p>
+                )}
               </div>
               <CorporateAccordion
                 tone="orange"

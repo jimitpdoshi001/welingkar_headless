@@ -31,6 +31,8 @@ export const CORPORATE = {
   placements: {
     heading: "Placements",
     body: "The Career Management Centre (CMC) provides our students with exciting career opportunities, through various placements across multiple networks.",
+    /** Rich text from Drupal (sanitized at render); keeps mailto:/tel: links. Shown instead of body. */
+    bodyHtml: undefined as string | undefined,
     // Only "Projects and internships" has copy in the design; the others show as headings until content is supplied.
     panels: [
       { id: "academic", title: "Academic collaboration" },
