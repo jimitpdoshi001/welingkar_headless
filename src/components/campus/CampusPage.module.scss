@@ -331,7 +331,7 @@
 .connectAddr { font-size: 1.6rem; line-height: 1.6; color: var(--color-dark-gray); max-width: 42rem; margin-bottom: 1.2rem; }
 .connectPhone { display: flex; align-items: center; gap: 1.2rem; font-size: 1.6rem; color: var(--color-dark-gray); margin-bottom: 4rem; svg { color: var(--faculty-accent, var(--color-primary)); } a { color: inherit; } }
 .connectFormHeading { font-size: 2rem; font-weight: 700; margin-bottom: 2.4rem; }
-.connectForm { display: flex; flex-direction: column; gap: 2.8rem; max-width: 56rem; button { align-self: flex-start; } }
+.connectForm { position: relative; display: flex; flex-direction: column; gap: 2.8rem; max-width: 56rem; button { align-self: flex-start; } }
 .formRow { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8rem; @include respond-to(mobile) { grid-template-columns: 1fr; } }
 .input {
   border: 0;
@@ -352,3 +352,8 @@
 .directorActions { display: flex; align-items: center; flex-wrap: wrap; gap: 2.4rem; margin-top: 2.4rem; }
 .toggle { padding: 0; border: 0; background: none; font: inherit; color: var(--faculty-accent, var(--color-primary)); // campus accent: orange Mumbai, green Bengaluru
   text-decoration: underline; text-underline-offset: 0.3rem; cursor: pointer; }
+
+// Connect form: hidden spam trap field and the submit result message.
+.honeypot { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.formSuccess { margin: -1.2rem 0 0; font-size: 1.4rem; color: var(--color-primary); }
+.formError { margin: -1.2rem 0 0; font-size: 1.4rem; color: #c0392b; }

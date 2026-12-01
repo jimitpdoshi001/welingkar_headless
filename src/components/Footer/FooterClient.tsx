@@ -13,6 +13,7 @@ import {
 import { useIsMobile } from "@/util/useMediaQuery";
 import { AccordionDown } from "@/assets/svg/Arrows";
 import type { FooterLink } from "@/lib/drupal";
+import { useFormSubmit } from "@/lib/forms/submit-form";
 
 interface FooterClientProps {
   footerMenu: FooterLink[];
@@ -21,6 +22,8 @@ interface FooterClientProps {
 export function FooterClient({ footerMenu }: FooterClientProps) {
   const isMobile = useIsMobile();
   const [openSection, setOpenSection] = useState<string | null>(null);
+  // Newsletter sign-up -> Drupal webform "newsletter".
+  const subscribe = useFormSubmit("newsletter", "Thank you for subscribing!");
 
   const toggleSection = (section: string) => {
     setOpenSection((prev) => (prev === section ? null : section));
@@ -35,12 +38,19 @@ export function FooterClient({ footerMenu }: FooterClientProps) {
           <div className={styles.footerTop}>
             <Logo width={isMobile ? 200 : 200} height={isMobile ? 60 : 60} />
 
-            <form className={styles.footerSubscribeForm}>
-              <input type="email" placeholder="Enter your email" />
+            <form className={styles.footerSubscribeForm} onSubmit={subscribe.onSubmit}>
+              <input type="email" name="email" placeholder="Enter your email" aria-label="Email" required maxLength={254} autoComplete="email" />
+              {/* Honeypot: hidden from people, bots fill it in. */}
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honeypot} />
 
-              <button className="btn primary" type="submit">
-                Subscribe
+              <button className="btn primary" type="submit" disabled={subscribe.status === "sending"}>
+                {subscribe.status === "sending" ? "Sending..." : "Subscribe"}
               </button>
+              {subscribe.message ? (
+                <p role="status" className={`${styles.formStatus} ${subscribe.status === "error" ? styles.formError : ""}`}>
+                  {subscribe.message}
+                </p>
+              ) : null}
             </form>
           </div>
 

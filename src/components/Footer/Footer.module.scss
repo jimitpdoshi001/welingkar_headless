@@ -10,6 +10,7 @@
 .footerSubscribeForm {
   display: flex;
   place-items: center;
+  position: relative;
   input,
   button {
     font-family: inherit;
@@ -221,3 +222,9 @@
   padding: 0.6rem 1.2rem;
   box-sizing: content-box;
 }
+
+// Hidden spam trap field (not display:none, which some bots skip).
+.honeypot { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+// Subscribe result, under the form without shifting the layout.
+.formStatus { position: absolute; top: calc(100% + 0.8rem); left: 2.4rem; margin: 0; font-size: 1.4rem; color: var(--color-primary); }
+.formError { color: #c0392b; }
