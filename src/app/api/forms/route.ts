@@ -16,7 +16,7 @@ const PHONE = /^\+?[\d\s-]{7,20}$/;
 const FORMS: Record<string, Record<string, number>> = {
   newsletter: { email: 254 },
   connect_with_us: { name: 100, email: 254, message: 2000 },
-  enquire_now: { name: 100, mobile_number: 20, email: 254, "?organisation": 150, "?designation": 150, "?qualification": 150, program: 150 },
+  enquire_now: { name: 100, mobile_number: 20, email: 254, "?organisation": 150, "?designation": 150, "?qualification": 150, program: 150, "?campus": 20 },
 };
 
 // Best-effort flood guard: 5 posts per IP per 10 minutes (per server instance).
@@ -74,6 +74,8 @@ export async function POST(request: Request) {
   }
   if (!EMAIL.test(data.email)) return fail("Please enter a valid email address.");
   if (data.mobile_number && !PHONE.test(data.mobile_number)) return fail("Please enter a valid mobile number.");
+  // Campus (Enquire Now, Full Time / Executive only): one of the two campuses.
+  if (data.campus && !["Mumbai", "Bengaluru"].includes(data.campus)) return fail("Please choose a valid campus.");
 
   try {
     const res = await fetch(`${drupalConfig.baseUrl}/webform_rest/submit?_format=json`, {
