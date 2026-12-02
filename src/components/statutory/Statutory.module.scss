@@ -92,3 +92,6 @@ summary.groupTitle { cursor: pointer; }
   small { grid-column: 1 / -1; font-size: 1.1rem; line-height: 1.3; color: var(--color-black); }
   @include respond-to(mobile) { grid-template-columns: 1fr; padding-left: 0; }
 }
+
+// Grievance form submit error.
+.formError { margin: 0; font-size: 1.4rem; color: #c0392b; }
