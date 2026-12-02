@@ -9,6 +9,7 @@ import {
   type DisclosureGroup,
   type DocLink,
 } from "@/lib/statutory/statutory-data";
+import { DrupalForm } from "@/components/forms/DrupalForm";
 import styles from "./Statutory.module.scss";
 
 // Figma 1610:771: side menu + collapsible campus groups of disclosure PDFs.
@@ -122,33 +123,20 @@ const select = (name: string, placeholder: string, options: string[]) => (
 );
 
 /**
- * Figma 1610:1755 grievance form. Posts to Netlify Forms (same as SiteForm)
- * with a honeypot and Netlify reCAPTCHA in place of the static captcha mock.
+ * Figma 1610:1755 grievance form. Saved in Drupal via /api/forms (validation,
+ * honeypot, rate limit and CSRF check happen there).
  */
 export function GrievanceForm() {
   return (
     <section className={`container ${styles.block}`}>
       <h2 className={styles.formHeading}>Submit your grievance below :</h2>
-      <form
-        name="grievance"
-        method="POST"
-        action="/form-success"
-        data-netlify="true"
-        data-netlify-honeypot="bot-field"
-        data-netlify-recaptcha="true"
-        className={styles.form}
-      >
-        <input type="hidden" name="form-name" value="grievance" />
-        <p hidden aria-hidden="true">
-          <label>
-            Don’t fill this out: <input name="bot-field" />
-          </label>
-        </p>
+      {/* Saved in Drupal (webform grievance_redressal); field names match the webform. */}
+      <DrupalForm webform="grievance_redressal" className={styles.form} errorClassName={`${styles.full} ${styles.formError}`}>
         {field("name", "*Name")}
-        {field("mobile", "*Mobile", "tel")}
-        {field("contact", "*Contact", "email")}
+        {field("contact", "*Mobile", "tel")}
+        {field("email", "*Email", "email")}
         {select("campus", "*Select Campus", GRIEVANCE_OPTIONS.campus)}
-        {select("role", "You are", GRIEVANCE_OPTIONS.role)}
+        {select("you_are", "You are", GRIEVANCE_OPTIONS.role)}
         {select("subject", "*Select Subject", GRIEVANCE_OPTIONS.subject)}
         <label className={`${styles.field} ${styles.full}`}>
           <span className={styles.srOnly}>Message (Maximum 300 words)</span>
@@ -168,7 +156,7 @@ export function GrievanceForm() {
         <button type="submit" className={styles.submit}>
           Submit
         </button>
-      </form>
+      </DrupalForm>
     </section>
   );
 }
