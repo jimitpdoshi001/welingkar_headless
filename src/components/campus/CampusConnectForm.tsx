@@ -1,5 +1,6 @@
 "use client";
 
+import { Captcha } from "@/components/forms/Captcha";
 import { useFormSubmit } from "@/lib/forms/submit-form";
 import styles from "./CampusPage.module.scss";
 
@@ -15,6 +16,7 @@ export function CampusConnectForm() {
       <input type="text" name="message" placeholder="Message*" className={styles.input} aria-label="Message" required maxLength={2000} />
       {/* Honeypot: hidden from people, bots fill it in. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honeypot} />
+      <Captcha inputClassName={styles.input} />
       <button type="submit" className={`btn accent ${styles.reducedBtn}`} disabled={status === "sending"}>
         {status === "sending" ? "Sending..." : "Submit"}
       </button>

@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
+import { Captcha } from "@/components/forms/Captcha";
 import { submitForm } from "@/lib/forms/submit-form";
 
 import styles from "./SiteForm.module.scss";
@@ -165,6 +166,11 @@ export function SiteForm({ config }: { config: FormConfig }) {
             ))}
           </div>
 
+          {config.webform ? (
+            <div className={styles.captchaRow}>
+              <Captcha inputClassName={styles.input} />
+            </div>
+          ) : null}
           {error ? (
             <p role="alert" className={styles.error}>
               {error}
