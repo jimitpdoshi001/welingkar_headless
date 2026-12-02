@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
+import { verifyCaptcha } from "@/lib/captcha/captcha";
 import { drupalConfig } from "@/lib/drupal/config";
 
 /**
  * Website forms -> Drupal Webform REST (/webform_rest/submit).
  * The browser never calls Drupal directly: this route allowlists the forms and
  * their fields, validates and trims input, blocks bots (honeypot) and floods
- * (per-IP rate limit) and rejects cross-site posts (CSRF).
+ * (per-IP rate limit), rejects cross-site posts (CSRF) and checks the image CAPTCHA.
  */
 
 const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
@@ -78,6 +79,9 @@ export async function POST(request: Request) {
   if (phone && !PHONE.test(phone)) return fail("Please enter a valid mobile number.");
   // Campus (Enquire Now for Full Time / Executive, Grievance): one of the two campuses.
   if (data.campus && !["Mumbai", "Bengaluru"].includes(data.campus)) return fail("Please choose a valid campus.");
+
+  // Image CAPTCHA (checked last, as a solved code is single-use).
+  if (!verifyCaptcha(body.captcha_token, body.captcha_answer)) return fail("Incorrect verification code. Please try the new code.");
 
   try {
     const res = await fetch(`${drupalConfig.baseUrl}/webform_rest/submit?_format=json`, {

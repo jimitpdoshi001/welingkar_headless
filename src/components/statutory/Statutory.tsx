@@ -9,6 +9,7 @@ import {
   type DisclosureGroup,
   type DocLink,
 } from "@/lib/statutory/statutory-data";
+import { Captcha } from "@/components/forms/Captcha";
 import { DrupalForm } from "@/components/forms/DrupalForm";
 import styles from "./Statutory.module.scss";
 
@@ -151,7 +152,7 @@ export function GrievanceForm() {
         </label>
         <div className={`${styles.full} ${styles.captcha}`}>
           <h3>CAPTCHA</h3>
-          <div data-netlify-recaptcha="true" />
+          <Captcha inputClassName={styles.input} />
         </div>
         <button type="submit" className={styles.submit}>
           Submit

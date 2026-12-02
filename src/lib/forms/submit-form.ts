@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { CAPTCHA_REFRESH_EVENT } from "@/components/forms/Captcha";
 
 /** Client helper: posts a website form to /api/forms (which forwards it to Drupal). */
 export type FormResult = { ok: boolean; error?: string };
@@ -11,8 +12,12 @@ export async function submitForm(form: string, fields: Record<string, string>): 
       body: JSON.stringify({ ...fields, form }),
     });
     const json = (await res.json().catch(() => null)) as FormResult | null;
-    return json ?? { ok: false, error: "Sorry, something went wrong. Please try again." };
+    const result = json ?? { ok: false, error: "Sorry, something went wrong. Please try again." };
+    // A CAPTCHA code is single-use: load a new one after any failed attempt.
+    if (!result.ok) window.dispatchEvent(new Event(CAPTCHA_REFRESH_EVENT));
+    return result;
   } catch {
+    window.dispatchEvent(new Event(CAPTCHA_REFRESH_EVENT));
     return { ok: false, error: "Network error. Please check your connection and try again." };
   }
 }
@@ -34,7 +39,10 @@ export function useFormSubmit(form: string, successMessage: string) {
     });
     setState({ status: "sending", message: "" });
     const result = await submitForm(form, fields);
-    if (result.ok) el.reset();
+    if (result.ok) {
+      el.reset();
+      window.dispatchEvent(new Event(CAPTCHA_REFRESH_EVENT)); // used code: load a new one
+    }
     setState(result.ok ? { status: "done", message: successMessage } : { status: "error", message: result.error ?? "Please try again." });
   };
 
