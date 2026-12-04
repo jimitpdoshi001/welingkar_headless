@@ -41,6 +41,8 @@ export function DisclosureLayout({ active, groups, nav = DISCLOSURE_NAV, grid = 
       </nav>
 
       <div className={styles.groups}>
+        {/* No documents for this campus yet (e.g. Bengaluru ACBSP): say so instead of a blank area. */}
+        {!groups.some((g) => g.links.length) && <p className={styles.emptyNote}>Documents will be published soon.</p>}
         {groups.map((g, i) =>
           !g.title ? (
             <DocList key={`untitled-${i}`} links={g.links} className={grid ? `${styles.disclosureLinks} ${styles.disclosureGrid}` : styles.disclosureLinks} />

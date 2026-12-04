@@ -38,7 +38,9 @@ const COLUMNS: { title: string; items: Item[] }[] = [
     title: "Statutory Provisions",
     items: [
       ["Mandatory Disclosure", "/mandatory-disclosures"],
-      ["Accreditations", "/accreditation"],
+      ["Accreditations - Mumbai", "/accreditation/mumbai"],
+      ["Accreditations - Bengaluru", "/accreditation/bengaluru"],
+      ["Feedback Facility for Students and Faculty Available on the AICTE Web Portal", ""],
       ["Anti-Ragging Committee", ""],
       ["Vishakha Committee", ""],
       ["Nasha Mukti (Anti-Drug) Committee", ""],

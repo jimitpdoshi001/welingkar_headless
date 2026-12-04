@@ -27,7 +27,7 @@ function rawHtml(entity: { attributes: Record<string, unknown> } | undefined, fi
  * Career Management Centre pages from Drupal (career_management_centre 5782 Mumbai,
  * 5783 Bengaluru). Each value falls back to the built-in page while its field is empty.
  */
-async function getCmc(nid: number, base: CorporateData): Promise<CorporateData> {
+async function getCmc(nid: number, base: CorporateData, withContacts: boolean): Promise<CorporateData> {
   const r = await getNodeReader("career_management_centre", nid, INCLUDE);
   if (!r) return base;
   const n = r.node;
@@ -40,7 +40,7 @@ async function getCmc(nid: number, base: CorporateData): Promise<CorporateData> 
       const title = r.text(p, "field_main_title");
       const html = rawHtml(p, "field_description");
       const match = base.placements.panels.find((b) => b.title.toLowerCase() === title.toLowerCase());
-      return { id: p.id, title, html: html || undefined, contact: match?.contact };
+      return { id: p.id, title, html: html || undefined, contact: withContacts ? match?.contact : undefined };
     })
     .filter((p) => p.title);
 
@@ -81,7 +81,7 @@ async function getCmc(nid: number, base: CorporateData): Promise<CorporateData> 
       heading: or(r.text(n, "field_placements_title"), base.placements.heading),
       body: or(r.paras(n, "field_placements_description").join(" "), base.placements.body),
       bodyHtml: rawHtml(n, "field_placements_description") || undefined,
-      panels: or(panels, base.placements.panels),
+      panels: or(panels, withContacts ? base.placements.panels : base.placements.panels.map((p) => ({ ...p, contact: undefined }))),
     },
     recruiters: {
       ...base.recruiters,
@@ -108,5 +108,5 @@ async function getCmc(nid: number, base: CorporateData): Promise<CorporateData> 
   };
 }
 
-export const getCmcMumbai = () => getCmc(5782, CORPORATE);
-export const getCmcBengaluru = () => getCmc(5783, CORPORATE);
+export const getCmcMumbai = () => getCmc(5782, CORPORATE, true);
+export const getCmcBengaluru = () => getCmc(5783, CORPORATE, false);

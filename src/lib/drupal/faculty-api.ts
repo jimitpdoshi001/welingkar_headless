@@ -381,7 +381,18 @@ export async function getProgramFacultyPeople(
   if (!all) return [];
   return all
     .filter((r) => r.campus === campus && r.image && r.categories.some((c) => c.slug === category))
-    .map((r) => ({ id: r.id, name: r.name, title: r.designation, image: r.image }));
+    .map((r) => ({ id: r.id, name: r.name, title: r.designation, image: r.image }))
+    .sort((a, b) => designationRank(a.title) - designationRank(b.title)); // stable: keeps order within a group
+}
+
+/** Program Faculty order: Deans, Professors, Associate Professors, Assistant Professors, everyone else. */
+function designationRank(designation: string): number {
+  const d = designation.toLowerCase();
+  if (d.includes("dean")) return 0;
+  if (d.includes("assistant professor")) return 3;
+  if (d.includes("associate professor")) return 2;
+  if (d.includes("professor")) return 1;
+  return 4;
 }
 
 /**
