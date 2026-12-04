@@ -181,12 +181,12 @@ export const getFacultyDirectory = cache(async (): Promise<FacultyRecord[] | nul
 export async function getCampusFacultyGrid(
   campus: FacultyCampus,
   /** Campus Mumbai page: "Faculty" tab split by designation (see ROLE_TABS). */
-  options: { roleTabs?: boolean } = {},
+  options: { roleTabs?: boolean; programOrder?: boolean } = {},
 ): Promise<{ categories: FacultyCategory[]; members: FacultyMember[] } | null> {
   const all = await getFacultyDirectory();
   if (!all) return null;
 
-  if (campus === "bengaluru") return bengaluruGrid(all, options.roleTabs);
+  if (campus === "bengaluru") return bengaluruGrid(all, options.roleTabs, options.programOrder);
 
   const records = all.filter((r) => r.campus === campus);
   // Tabs: Deans, Associate Deans & Heads, Faculty + the 8 programs (dropdown), in
@@ -272,7 +272,7 @@ const DRUPAL_CATEGORY_TO_PROGRAM: Record<string, string> = {
  * Tabs: Deans / Associate Deans / Faculty by designation (the Librarian sits only
  * in the Librarian entry); Specialization dropdown = the person's program.
  */
-function bengaluruGrid(all: FacultyRecord[], roleTabs = false): { categories: FacultyCategory[]; members: FacultyMember[] } {
+function bengaluruGrid(all: FacultyRecord[], roleTabs = false, programOrder = false): { categories: FacultyCategory[]; members: FacultyMember[] } {
   // Match on letters only, so editor fixes like "Dr.X" -> "Dr. X" keep matching.
   const nameKey = (name: string) => name.toLowerCase().replace(/[^a-z]/g, "");
   const byTitle = new Map(all.filter((r) => r.campus === "bengaluru").map((r) => [nameKey(r.name), r]));
@@ -325,6 +325,9 @@ function bengaluruGrid(all: FacultyRecord[], roleTabs = false): { categories: Fa
       m.categorySlug = slugs[0] ?? "";
     }
   }
+  // Campus page: same order as the program pages' "Program Faculty" (designation, then Drupal directory order).
+  const pos = new Map(all.map((r, i) => [r.id, i]));
+  if (programOrder) members.sort((a, b) => designationRank(a.designation) - designationRank(b.designation) || (pos.get(a.id) ?? 0) - (pos.get(b.id) ?? 0));
   const used = new Set(members.flatMap((m) => m.categorySlugs ?? []));
   const categories: FacultyCategory[] = [
     { id: "deans", name: "Dean", slug: "deans" },
