@@ -217,12 +217,12 @@ export const ACCREDITATION_SECTIONS: AccreditationSection[] = [
             "href": "/accreditation/docs/eoa-report-22-23-48.pdf"
           },
           {
-            "label": "Bengaluru AICTE approvals",
-            "href": "/accreditation/docs/aicte-eoa-2008-to-2020.pdf"
-          },
-          {
             "label": "AICTE Approval letter 2021-2022",
             "href": "/accreditation/docs/eoa-2021-22.pdf"
+          },
+          {
+            "label": "EOA Reports from 2008 to 2020",
+            "href": "/accreditation/docs/aicte-eoa-2008-to-2020.pdf"
           }
         ]
       }
@@ -416,7 +416,7 @@ export const ACCREDITATION_SECTIONS: AccreditationSection[] = [
     "title": "ARIIA",
     "groups": [
       {
-        "title": "",
+        "title": "Mumbai",
         "links": [
           {
             "label": "ARIIA Mumbai",
@@ -431,16 +431,26 @@ export const ACCREDITATION_SECTIONS: AccreditationSection[] = [
     "title": "SAQS Accreditation",
     "groups": [
       {
-        "title": "",
+        "title": "Mumbai",
         "links": [
           {
             "label": "SAQS Accreditation Certificate 2025 to 2030 - WeSchool, Mumbai",
             "href": "/accreditation/docs/saqs-accreditation-certificate-2025-to-2030-weschool-mumbai.pdf"
-          },
+          }
+        ]
+      },
+      {
+        "title": "",
+        "links": [
           {
             "label": "SAQS Approval for the AY April 2019 to April 2024",
             "href": "/accreditation/docs/saqs-accreditation.pdf"
-          },
+          }
+        ]
+      },
+      {
+        "title": "Bengaluru",
+        "links": [
           {
             "label": "SAQS Accreditation Certificate Nov. 2024 to Nov. 2029 - WeSchool, Bengaluru",
             "href": "/accreditation/docs/saqs-accreditation-certificate-nov-2024-to-nov-2029-weschool-bengaluru.pdf"
@@ -536,7 +546,7 @@ export const ACCREDITATION_SECTIONS: AccreditationSection[] = [
     "title": "ACBSP accreditation",
     "groups": [
       {
-        "title": "",
+        "title": "Mumbai",
         "links": [
           {
             "label": "ACBSP",

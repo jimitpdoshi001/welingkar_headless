@@ -97,8 +97,8 @@ export const MAIN_NAV: MainNavItem[] = [
       // Campus links only.
       intro: [
         { title: "Mumbai Campus", subtitle: "AICTE approved standalone institute", href: "/campus-mumbai" },
-        { title: "MMS / PhD", subtitle: "Autonomous Institute affiliated to University of Mumbai", href: "https://welingkar.edu.in/" },
         { title: "Bengaluru Campus", subtitle: "AICTE approved standalone institute", href: "/campus-bengaluru" },
+        { title: "MMS / PhD", subtitle: "Autonomous Institute affiliated to University of Mumbai", href: "https://welingkar.edu.in/" },
       ],
       columns: [],
     },

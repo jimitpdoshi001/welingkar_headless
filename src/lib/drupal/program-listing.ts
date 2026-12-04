@@ -498,7 +498,8 @@ function applyProgramSections(data: PgdmData, node: RestEntity): void {
   if (value(node, "field_student_centric_pedagogy_t")) data.studentPedagogy.heading = value(node, "field_student_centric_pedagogy_t");
 
   // Program USPs.
-  const usps = entities(node, "field_program_usps").map((p) => value(p, "field_main_title")).filter(Boolean);
+  // Long USPs (over Drupal's 255-char title limit) are stored in field_description.
+  const usps = entities(node, "field_program_usps").map((p) => htmlToText(value(p, "field_description")) || value(p, "field_main_title")).filter(Boolean);
   const uspImage = fileUrl(entities(node, "field_program_usp_desktop_image")[0]);
   if (value(node, "field_program_usp_title")) data.uspBand.heading = value(node, "field_program_usp_title");
   if (uspImage) data.uspBand.image = uspImage;
