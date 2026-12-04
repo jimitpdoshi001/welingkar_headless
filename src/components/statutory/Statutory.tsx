@@ -32,6 +32,7 @@ export function DisclosureLayout({ active, groups, nav = DISCLOSURE_NAV, grid = 
           <Link
             key={item.label}
             href={item.href}
+            scroll={false} // switching section keeps the page where it is (no jump to the banner)
             aria-current={item.label === active ? "page" : undefined}
             className={item.label === active ? styles.sideActive : undefined}
           >

@@ -146,15 +146,12 @@ export function CampusPage({ data, mentors }: { data: CampusData; mentors: { cat
                     <DirectorMessage
                       html={data.director.bodyHtml}
                       className={`${styles.directorBody} ${styles.directorRich}`}
-                      // Bengaluru: no Read More (client: the full note is shown here instead).
                       action={
-                        isMumbai ? (
-                          <Link
-                            href={data.director.cta.href}
-                            className={`btn accent ${styles.smallBtn}`}>
-                            {data.director.cta.label}
-                          </Link>
-                        ) : undefined
+                        <Link
+                          href={data.director.cta.href}
+                          className={`btn accent ${styles.smallBtn}`}>
+                          {data.director.cta.label}
+                        </Link>
                       }
                     />
                   ) : (
