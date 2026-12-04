@@ -5,18 +5,54 @@ import { useState, type ReactNode } from "react";
 import styles from "./CampusPage.module.scss";
 
 /**
- * Director's message (already-sanitized HTML): collapsed = first two paragraphs (three when the
- * first is only a bold heading). An underlined "Show more" / "Show less" link at the end of the text toggles the rest.
+ * Director's message (already-sanitized HTML): collapsed = about the photo's height, i.e. the first
+ * WORD_BUDGET words (the last visible paragraph is cut at a word with "..."). An underlined
+ * "Show more" / "Show less" link at the end of the text toggles the rest.
  * `action` (e.g. the Read More button) is shown under the message.
  */
-export function DirectorMessage({ html, className, action }: { html: string; className?: string; action?: ReactNode }) {
+const WORD_BUDGET = 90;
+
+const words = (p: string) =>
+  p
+    .replace(/<[^>]+>/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+export function DirectorMessage({
+  html,
+  className,
+  action,
+}: {
+  html: string;
+  className?: string;
+  action?: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const paras = html.match(/<p[\s\S]*?<\/p>/gi) ?? [`<p>${html}</p>`];
-  // "<p><strong>Heading</strong></p>" first: show it plus two paragraphs (about the photo's height); else two.
-  const isHeading = /^<p[^>]*>\s*<(strong|b)>[\s\S]*?<\/\1>\s*<\/p>$/i.test(paras[0] ?? "");
-  const collapsed = isHeading ? 3 : 2;
-  const long = paras.length > collapsed;
-  const shown = open || !long ? paras : paras.slice(0, collapsed);
+  // Keep whole paragraphs while they fit the budget; cut the first one that overflows (as plain text).
+  const collapsedParas: string[] = [];
+  let left = WORD_BUDGET;
+  for (const p of paras) {
+    const w = words(p);
+    if (w.length <= left) {
+      collapsedParas.push(p);
+      left -= w.length;
+      continue;
+    }
+    if (left > 10)
+      collapsedParas.push(
+        `<p>${w
+          .slice(0, left)
+          .join(" ")
+          .replace(/[<>]/g, "") /* text already HTML-escaped; tags stripped */}...</p>`,
+      );
+    break;
+  }
+  const long =
+    collapsedParas.length < paras.length ||
+    collapsedParas.at(-1) !== paras[collapsedParas.length - 1];
+  const shown = open || !long ? paras : collapsedParas;
   const inner = (p: string) => p.replace(/^<p[^>]*>|<\/p>$/gi, "");
 
   return (
@@ -33,7 +69,8 @@ export function DirectorMessage({ html, className, action }: { html: string; cla
                   type="button"
                   className={styles.toggle}
                   aria-expanded={open}
-                  onClick={() => setOpen((o) => !o)}>
+                  onClick={() => setOpen((o) => !o)}
+                >
                   {open ? "Show less" : "Show more"}
                 </button>
               </>
