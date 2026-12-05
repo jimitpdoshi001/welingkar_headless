@@ -5,7 +5,7 @@ import type { AlumniDirector } from "@/lib/alumni/alumni-data";
  * Built-in until Drupal has fields for them. `image` is filled from the Managing Council
  * photo in Drupal (matched by surname) when the page renders.
  */
-export type TrusteeMessage = Omit<AlumniDirector, "image"> & { surname: string };
+export type TrusteeMessage = Omit<AlumniDirector, "image"> & { surname: string; /** Local photo, used instead of the Drupal council photo. */ image?: string };
 
 export const TRUSTEE_MESSAGES: TrusteeMessage[] = [
   {
@@ -28,6 +28,7 @@ export const TRUSTEE_MESSAGES: TrusteeMessage[] = [
   },
   {
     surname: "dasari",
+    image: "/about/trustee-navin-dasari.webp", // client-supplied photo (the Drupal one is 200px)
     name: "Shri. Navin Naidu Dasari",
     role: "Member – Managing Council SPM",
     org: "Member – CDC WeSchool",
