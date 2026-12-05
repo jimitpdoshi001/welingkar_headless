@@ -145,3 +145,9 @@
     .accredGrid { margin-top: 14rem; }
   }
 }
+
+// Trustee cards: taller than the Alumni cards and photo anchored to the top, so the
+// name / message panel at the bottom stays clear of the face.
+.trusteeGrid > li { aspect-ratio: 400 / 600; background: #d9d9d9; }
+// Photo fills a square at the top (next/image "fill" sets inline 100% height, hence !important).
+.trusteeGrid > li > img { height: auto !important; aspect-ratio: 1; object-position: center top; }
