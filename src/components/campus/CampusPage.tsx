@@ -106,7 +106,7 @@ export function CampusPage({ data, mentors }: { data: CampusData; mentors: { cat
             <img
               src={data.about.image}
               alt=""
-              className={styles.aboutPhoto}
+              className={`${styles.aboutPhoto} ${isMumbai ? "" : styles.aboutPhotoLow}`}
             />
           </section>
 

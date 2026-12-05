@@ -108,3 +108,11 @@
 
   @include respond-to(mobile) { min-height: 16rem; padding: 2.4rem 3rem; text-align: left; }
 }
+
+// No photo: cards sit right under the heading on a light band, with a soft fill instead of glass.
+.plain {
+  background: var(--color-light);
+
+  .cards { margin-top: 4rem; @include respond-to(mobile) { margin-top: 2.4rem; } }
+  .card { background: var(--color-white); backdrop-filter: none; box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.08); }
+}

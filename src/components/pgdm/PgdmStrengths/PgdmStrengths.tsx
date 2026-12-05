@@ -9,20 +9,24 @@ type PgdmStrengthsProps = {
 
 // Figma 2356:1160: full-bleed photo that fades to white at the top (behind the
 // heading) and bottom, with four glass cards over its lower part.
+// No photo in Drupal (e.g. Program Specific Outcomes): compact layout, cards right under the heading.
 export function PgdmStrengths({ data }: PgdmStrengthsProps) {
+  const plain = !data.image;
   return (
-    <section className={styles.section}>
-      <div
-        className={styles.bg}
-        aria-hidden="true">
-        <PgdmImage
-          src={data.image}
-          mobileSrc={data.imageMobile}
-          alt=""
-          className={styles.photo}
-        />
-        <div className={styles.fade} />
-      </div>
+    <section className={`${styles.section} ${plain ? styles.plain : ""}`}>
+      {plain ? null : (
+        <div
+          className={styles.bg}
+          aria-hidden="true">
+          <PgdmImage
+            src={data.image}
+            mobileSrc={data.imageMobile}
+            alt=""
+            className={styles.photo}
+          />
+          <div className={styles.fade} />
+        </div>
+      )}
 
       <div
         className={`container ${styles.inner}`}
