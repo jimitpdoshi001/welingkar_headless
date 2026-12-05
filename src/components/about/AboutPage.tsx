@@ -9,7 +9,10 @@ import { SearchOverlay } from "@/components/SearchOverlay/SearchOverlay";
 import { SearchProvider } from "@/components/SearchOverlay/search-context";
 import { ArrowLeft, ArrowRight } from "@/assets/svg/Arrows";
 import type { AboutData, AboutPerson } from "@/lib/about/about-data";
+import { DirectorCard } from "@/components/alumni/DirectorCard";
+import { COUNCIL_HIDDEN_SURNAMES, TRUSTEE_MESSAGES, surnameOf } from "@/lib/about/trustee-messages";
 import styles from "./AboutPage.module.scss";
+import alumni from "@/components/alumni/AlumniPage.module.scss";
 import cdc from "./CdcPage/CdcPage.module.scss";
 
 // splitRole (College Development Committee): Drupal titles read "Designation - Role";
@@ -76,7 +79,7 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
 
             <section
               key={desk.heading}
-              id={i === 0 ? "chairman" : i === 1 ? "vice-chairman" : undefined}
+              id={cdc ? "cdc-chairman" : i === 0 ? "chairman" : undefined}
               className={`${i % 2 ? `mt-5 ${styles.bandCream}` : styles.bandPurple} ${styles.anchor}`}>
               <div className={`container ${styles.block} ${styles.chairman} ${i % 2 ? styles.chairmanReverse : ""}`}>
                 {desk.image && i % 2 === 0 ? (
@@ -107,9 +110,14 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
             </section>
     );
   };
-  // The CDC Chairman's desk sits just above the College Development Committee.
   const isCdcDesk = (heading: string) => /\bCDC\b/i.test(heading);
   const isCdcBoard = (heading: string) => /college development committee/i.test(heading);
+  // Desk order: Chairman, then the CDC Chairman right below, then any others (index drives the band colours).
+  const desks = d ? [d.desks[0], ...d.desks.slice(1).filter((x) => isCdcDesk(x.heading)), ...d.desks.slice(1).filter((x) => !isCdcDesk(x.heading))].filter(Boolean) : [];
+  // Trustee message cards: photo from the matching Managing Council member in Drupal.
+  const councilPhoto = new Map((d?.council.people ?? []).map((p) => [surnameOf(p.name), p.image]));
+  const trustees = TRUSTEE_MESSAGES.map((t) => ({ ...t, image: councilPhoto.get(t.surname) ?? "" })).filter((t) => t.image);
+  const councilPeople = (d?.council.people ?? []).filter((p) => !COUNCIL_HIDDEN_SURNAMES.includes(surnameOf(p.name)));
 
   return (
     <SearchProvider>
@@ -195,8 +203,19 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
             </section>
           ) : null}
 
-          {/* Chairman desks (the CDC desk is shown above the College Development Committee). */}
-          {d?.desks.map((desk, i) => (isCdcDesk(desk.heading) ? null : renderDesk(desk, i)))}
+          {/* Chairman desks: Chairman, then CDC Chairman. */}
+          {desks.map((desk, i) => renderDesk(desk, i))}
+
+          {/* Trustee messages: same cards as the Alumni page directors (View Message opens the full text). */}
+          {trustees.length ? (
+            <section id="trustees" className={`container ${styles.block} ${styles.anchor}`}>
+              <ul className={alumni.campusGrid}>
+                {trustees.map((t) => (
+                  <DirectorCard key={t.name} director={t} />
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           {/* Who We Are (WeSchool watermark). */}
           {d?.whoWeAre.paragraphs.length ? (
@@ -237,12 +256,12 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
           ) : null}
 
           {/* Managing Council. */}
-          {d?.council.people.length ? (
+          {d && councilPeople.length ? (
             <section id="managing-council" className={`container ${styles.block} ${styles.anchor}`}>
               <h2 className={styles.heading}>{d.council.heading}</h2>
               {d.council.html ? <div className={`${styles.sub} ${styles.rich}`} dangerouslySetInnerHTML={{ __html: d.council.html }} /> : null}
               <div className={styles.facultyGrid}>
-                {d.council.people.map((p) => (
+                {councilPeople.map((p) => (
                   <article
                     key={p.id}
                     className={styles.facultyCard}>
@@ -262,9 +281,6 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
           {/* Advisory boards / committees (only those with people). */}
           {d?.boards.map((board) => (
             <Fragment key={board.id}>
-              {isCdcBoard(board.heading)
-                ? d.desks.map((desk, i) => (isCdcDesk(desk.heading) ? renderDesk(desk, i) : null))
-                : null}
               <BoardList
                 id={isCdcBoard(board.heading) ? "college-development-committee" : board.id}
                 heading={board.heading}
