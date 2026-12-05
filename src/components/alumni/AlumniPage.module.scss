@@ -608,6 +608,9 @@ $orange: #f77100;
 // Director cards (photo + name/role + Read More) and their message pop-up.
 .directorCover { object-position: center 20%; }
 .cardRole { margin: -1.6rem 0 1.8rem; font-size: 1.4rem; color: var(--color-dark-gray); }
+// Teaser line from the message (About Us trustee cards); at most two lines.
+.cardExcerpt { margin: -0.8rem 0 1.8rem; font-size: 1.5rem; font-style: italic; line-height: 1.35; color: var(--color-black);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .dialog {
   width: min(86rem, calc(100% - 3.2rem));
   max-height: min(85vh, 80rem);

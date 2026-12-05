@@ -116,7 +116,7 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
   const desks = d ? [d.desks[0], ...d.desks.slice(1).filter((x) => isCdcDesk(x.heading)), ...d.desks.slice(1).filter((x) => !isCdcDesk(x.heading))].filter(Boolean) : [];
   // Trustee message cards: photo from the matching Managing Council member in Drupal.
   const councilPhoto = new Map((d?.council.people ?? []).map((p) => [surnameOf(p.name), p.image]));
-  const trustees = TRUSTEE_MESSAGES.map((t) => ({ ...t, image: councilPhoto.get(t.surname) ?? "" })).filter((t) => t.image);
+  const trustees = TRUSTEE_MESSAGES.map((t) => ({ ...t, image: councilPhoto.get(t.surname) ?? "", excerpt: t.heading })).filter((t) => t.image);
   const councilPeople = (d?.council.people ?? []).filter((p) => !COUNCIL_HIDDEN_SURNAMES.includes(surnameOf(p.name)));
 
   return (

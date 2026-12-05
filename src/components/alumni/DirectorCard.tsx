@@ -22,6 +22,7 @@ export function DirectorCard({ director: d }: { director: AlumniDirector }) {
       <div className={styles.campusPanel}>
         <h3 className={styles.campusTitle}>{d.name}</h3>
         <p className={styles.cardRole}>{d.role}</p>
+        {d.excerpt ? <p className={styles.cardExcerpt}>{d.excerpt}</p> : null}
         <button
           type="button"
           className={`btn primary ${styles.smallBtn}`}
