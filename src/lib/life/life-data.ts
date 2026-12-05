@@ -17,7 +17,7 @@ export type LifeData = {
   tabs: { label: string; href: string }[];
   activeTab: number;
   campus: { heading: string; subtitle: string; cards: LifeCard[] };
-  facilities: { heading: string; text: string };
+  facilities: { heading: string; text: string; cta?: { label: string; href: string } };
   /** Lines render on separate rows. */
   /** `cta`: "View Hostel images" button (Drupal field_link on the Hostel paragraph, else built-in; none = hidden). */
   hostel: { heading: string; lines: string[]; cta?: { label: string; href: string } };
@@ -181,8 +181,9 @@ export const LIFE_BENGALURU: LifeData = {
   facilities: {
     heading: "Campus Facilities",
     text: "Discovery Rooms built for interactive learning · Proto Lab · IT Lab · Design Room with LCD and OHP · Audio Visual Room · Boardroom · Library · MDP Classroom · Canteen",
+    cta: { label: "View Campus", href: "/campus-bengaluru#infrastructure" },
   },
-  hostel: { heading: "Hostel", lines: ["Separate hostels for boys and girls, within 2 km of campus.", "24×7 internet. A home away from home."] },
+  hostel: { heading: "Hostel", lines: ["Separate hostels for boys and girls, within 2 km of campus.", "24×7 internet. A home away from home."], cta: { label: "View Hostel", href: "/campus-bengaluru#accommodation" } },
   address: {
     heading: "Address",
     text: "102/103, Electronic City Phase 1, Next to Telephone Exchange, Hosur Road, Bengaluru 560100",
