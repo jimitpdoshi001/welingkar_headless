@@ -19,7 +19,8 @@ export type LifeData = {
   campus: { heading: string; subtitle: string; cards: LifeCard[] };
   facilities: { heading: string; text: string };
   /** Lines render on separate rows. */
-  hostel: { heading: string; lines: string[] };
+  /** `cta`: "View Hostel images" button (Drupal field_link on the Hostel paragraph, else built-in; none = hidden). */
+  hostel: { heading: string; lines: string[]; cta?: { label: string; href: string } };
   /** `mapQuery` opens Google Maps; `tel` shows as "TEL : …". */
   address: { heading: string; text: string; tel: string; mapQuery: string };
   cells: { heading: string; body: string; image: string; items: LifeCell[] };

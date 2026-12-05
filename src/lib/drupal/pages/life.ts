@@ -54,6 +54,7 @@ async function getLife(nid: number, base: LifeData): Promise<LifeData> {
   // Facilities data: [0] Campus Facilities, [1] Hostel.
   const [fac, hostel] = r.refs(n, "field_campus_facilities_data");
   const hostelLines = hostel ? sentences(r.paras(hostel, "field_description").join(" ")) : [];
+  const hostelLink = r.link(hostel, "field_link");
 
   const cells = r.refs(n, "field_run_by_students_data").map((p) => ({ title: r.text(p, "field_main_title"), text: r.text(p, "field_sub_title") }));
 
@@ -105,7 +106,12 @@ async function getLife(nid: number, base: LifeData): Promise<LifeData> {
       heading: or(r.text(fac, "field_main_title"), base.facilities.heading),
       text: or(r.paras(fac, "field_description").join(" "), base.facilities.text),
     },
-    hostel: { heading: or(r.text(hostel, "field_main_title"), base.hostel.heading), lines: or(hostelLines, base.hostel.lines) },
+    hostel: {
+      heading: or(r.text(hostel, "field_main_title"), base.hostel.heading),
+      lines: or(hostelLines, base.hostel.lines),
+      // field_link may not exist yet on the paragraph: link() then returns an empty href.
+      cta: hostelLink.href ? { label: hostelLink.title || "View Hostel images", href: hostelLink.href } : base.hostel.cta,
+    },
     cells: {
       ...base.cells,
       heading: or(r.text(n, "field_run_by_students_title"), base.cells.heading),

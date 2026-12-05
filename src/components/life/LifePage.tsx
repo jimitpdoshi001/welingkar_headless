@@ -121,6 +121,15 @@ export function LifePage({ data }: { data: LifeData }) {
             <div className={styles.infoBar}>
                 <h3>{data.hostel.heading}</h3>
                 <p>{data.hostel.lines}</p>
+                {data.hostel.cta ? (
+                  // External links (http...) open in a new tab.
+                  <Link
+                    href={data.hostel.cta.href}
+                    className={`btn primary ${styles.hostelCta}`}
+                    {...(/^https?:\/\//i.test(data.hostel.cta.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                    {data.hostel.cta.label}
+                  </Link>
+                ) : null}
               {/* <div className={styles.infoBox}>
                 <h3>{data.address.heading}</h3>
                 <p>
