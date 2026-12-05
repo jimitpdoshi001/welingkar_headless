@@ -70,6 +70,7 @@ input,
 select,
 textarea {
   color: inherit;
+  font-family: inherit; // browsers default form controls to Arial; use the site font
 }
 
 a[href^="tel:"],
