@@ -74,7 +74,6 @@ export const MAIN_NAV: MainNavItem[] = [
             { label: "About SPM", href: "/who-we-are#spm" },
             { label: "Managing Council Members", href: "/who-we-are#managing-council" },
             { label: "Chairman's Message", href: "/who-we-are#chairman" },
-            { label: "Director's Message", href: "/who-we-are#director" },
           ],
         },
         {
@@ -205,19 +204,6 @@ export const MAIN_NAV: MainNavItem[] = [
       intro: [
         { title: "Mumbai", href: "/career-management-centre-mumbai" },
         { title: "Bengaluru", href: "/career-management-centre-bengaluru" },
-      ],
-      columns: [],
-    },
-  },
-  {
-    id: "weresearch",
-    label: "WeResearch",
-    href: "/we-research-mumbai",
-    panel: {
-      // Same as the live site: one entry per campus.
-      intro: [
-        { title: "Mumbai", href: "/we-research-mumbai" },
-        { title: "Bengaluru", href: "/we-research-bengaluru" },
       ],
       columns: [],
     },
