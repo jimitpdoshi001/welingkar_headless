@@ -105,6 +105,7 @@ async function getLife(nid: number, base: LifeData): Promise<LifeData> {
     facilities: {
       heading: or(r.text(fac, "field_main_title"), base.facilities.heading),
       text: or(r.paras(fac, "field_description").join(" "), base.facilities.text),
+      cta: base.facilities.cta, // built-in only (no Drupal field yet)
     },
     hostel: {
       heading: or(r.text(hostel, "field_main_title"), base.hostel.heading),

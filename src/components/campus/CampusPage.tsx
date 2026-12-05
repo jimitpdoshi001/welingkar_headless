@@ -332,7 +332,7 @@ export function CampusPage({ data, mentors }: { data: CampusData; mentors: { cat
             </div>
           </section>
 
-          <section className={`container ${styles.block}`}>
+          <section id="accommodation" className={`container ${styles.block}`}>
             <CardCarousel
               heading={data.accommodation.heading}
               description={data.accommodation.description}
