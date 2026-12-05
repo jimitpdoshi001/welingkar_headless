@@ -20,11 +20,17 @@
     background-color: var(--color-bg);
     padding: 2rem 3rem;
     border-radius: 50vw;
-    width: clamp(30rem, 100%, 60rem);
+    // flex-wrap stops flex items shrinking, so the field grows from 0 up to 60rem
+    // to keep the Subscribe pill on the same line (it was 30-60rem wide before).
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: 60rem;
     height: auto;
     font-size: 1.8rem;
   }
   > button[type="submit"] {
+    flex: none;
     padding: 2rem 3rem;
     border-radius: 50vw;
     width: fit-content;

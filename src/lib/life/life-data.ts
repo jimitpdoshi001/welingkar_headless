@@ -87,8 +87,9 @@ export const LIFE: LifeData = {
   facilities: {
     heading: "Campus Facilities",
     text: "Air-conditioned classrooms with LCD, OHP and video conferencing · innoWE · Maker's Lab · Agri Lab · Brainstorm Room · WeLearn + Corporate Library · Auditorium · Conference Room · Nirvana Hall · Campus-wide Wi-Fi",
+    cta: { label: "View Campus", href: "/campus-mumbai#infrastructure" },
   },
-  hostel: { heading: "Hostel", lines: ["Separate hostels for boys and girls, within 2 km of campus.", "24×7 internet. First preference to non-local students"] },
+  hostel: { heading: "Hostel", lines: ["Separate hostels for boys and girls, within 2 km of campus.", "24×7 internet. First preference to non-local students"], cta: { label: "View Hostel", href: "/campus-mumbai#accommodation" } },
   address: {
     heading: "Address",
     text: "Lakhamsi Napoo Road, Near Matunga (Central Rly.), Mumbai 400 019",

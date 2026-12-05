@@ -10,6 +10,7 @@ import { SearchProvider } from "@/components/SearchOverlay/search-context";
 import { ArrowLeft, ArrowRight } from "@/assets/svg/Arrows";
 import type { AboutData, AboutPerson } from "@/lib/about/about-data";
 import { DirectorCard } from "@/components/alumni/DirectorCard";
+import { DirectorMessage } from "@/components/campus/DirectorMessage";
 import { COUNCIL_HIDDEN_SURNAMES, TRUSTEE_MESSAGES, surnameOf } from "@/lib/about/trustee-messages";
 import styles from "./AboutPage.module.scss";
 import alumni from "@/components/alumni/AlumniPage.module.scss";
@@ -72,9 +73,6 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
   const renderDesk = (raw: AboutData["desks"][number], i: number) => {
     const cdc = isCdcDesk(raw.heading);
     const desk = cdc ? { ...raw, image: "/about/cdc-chairman.webp" } : raw;
-    // Both photos have plain space above the head; zoom from the bottom edge so the
-    // person fills the band top to bottom (values tuned to each photo's framing).
-    const zoom = { ["--desk-zoom" as string]: cdc ? 1.15 : i === 0 ? 1.35 : 1 } as React.CSSProperties;
     return (
 
             <section
@@ -83,7 +81,7 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
               className={`${i % 2 ? `mt-5 ${styles.bandCream}` : styles.bandPurple} ${styles.anchor}`}>
               <div className={`container ${styles.block} ${styles.chairman} ${i % 2 ? styles.chairmanReverse : ""}`}>
                 {desk.image && i % 2 === 0 ? (
-                  <div className={styles.chairmanMedia} style={zoom}>
+                  <div className={styles.chairmanMedia}>
                     <img
                       src={desk.image}
                       alt={desk.name}
@@ -93,12 +91,13 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
                 ) : null}
                 <div className={styles.chairmanText}>
                   <h2 className={styles.heading}>{desk.heading}</h2>
-                  {desk.html ? <div className={`${styles.body} ${styles.rich}`} dangerouslySetInnerHTML={{ __html: desk.html }} /> : null}
+                  {/* Long message: collapsed with Show more / Show less, like the campus Director's message. */}
+                  {desk.html ? <DirectorMessage html={desk.html} className={`${styles.body} ${styles.rich}`} /> : null}
                   {desk.name ? <p className={styles.personName}>{desk.name}</p> : null}
                   {desk.title ? <p className={styles.personRole}>{desk.title}</p> : null}
                 </div>
                 {desk.image && i % 2 === 1 ? (
-                  <div className={styles.chairmanMedia} style={zoom}>
+                  <div className={styles.chairmanMedia}>
                     <img
                       src={desk.image}
                       alt={desk.name}
