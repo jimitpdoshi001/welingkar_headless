@@ -77,6 +77,7 @@ $green: #3a9030;
 // Figma: cream #fdf8f0, 30px radius, content inset 56px / 53px.
 .panel {
   background: #fdf8f0;
+  :global(html[data-theme="dark"]) & { background: var(--color-light); } // dark mode: keep text readable
   border-radius: 3rem;
   padding: 5.3rem 8.5rem 6.1rem 5.6rem;
 

@@ -39,6 +39,7 @@
 
   .tabList {
     background-color: #f2f2f2;
+    :global(html[data-theme="dark"]) & { background: var(--color-light); } // dark mode: keep text readable
     display: inline-flex;
     padding: 0.5rem;
     border-radius: 50vw;

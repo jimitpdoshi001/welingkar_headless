@@ -46,6 +46,8 @@
    Full-section backgrounds so the two bands sit flush with no white gap. */
 .bandPurple { background: #f1ecfa; overflow: hidden; }
 .bandCream { background: #faf3ee; overflow: hidden; }
+// Dark mode: light bands would hide the light text.
+:global(html[data-theme="dark"]) :is(.bandPurple, .bandCream) { background: var(--color-light); }
 
 /* Chairman */
 .chairman { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 4.8rem; align-items: center; @include respond-to(mobile) { grid-template-columns: 1fr; gap: 2.4rem; } }

@@ -150,6 +150,7 @@
 .message { padding-top: 6rem; & + & { margin-top: 3rem; } }
 .messageLavender { background: #f5eeff; }
 .messagePeach { background: #fff4f2; }
+:global(html[data-theme="dark"]) :is(.messageLavender, .messagePeach) { background: var(--color-light); }
 .messageInner {
   display: grid;
   grid-template-columns: 45.1rem 1fr;
