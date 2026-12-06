@@ -8,6 +8,7 @@
   margin: 0 auto;
   padding: 32px;
   background: #f7f7f7;
+  :global(html[data-theme="dark"]) & { background: var(--color-light); } // dark mode: keep text readable
   border-radius: 12px;
 }
 
