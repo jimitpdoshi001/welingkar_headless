@@ -1,5 +1,6 @@
 import { CORPORATE, type CorporateData, type CorporatePanel } from "@/lib/corporate/corporate-data";
 import { getNodeReader, or } from "../node-page";
+import { absoluteDrupalUrl } from "../jsonapi";
 
 const INCLUDE = [
   "field_banner",
@@ -90,6 +91,13 @@ async function getCmc(nid: number, base: CorporateData, withContacts: boolean): 
       body: or(r.paras(n, "field_recruiters_list_descriptio").join(" "), base.recruiters.body),
       disclaimer: or(r.paras(n, "field_recruiters_list_disclaimer").join(" "), base.recruiters.disclaimer),
       image: or(r.image(n, "field_our_recruiters_logo"), base.recruiters.image),
+      // Every uploaded logo (file entities); alt text falls back to a generic name.
+      logos: r.refs(n, "field_our_recruiters_logo")
+        .map((f, i) => ({
+          name: String((f as { meta?: { alt?: string } }).meta?.alt || `Recruiter ${i + 1}`),
+          image: absoluteDrupalUrl((f.attributes.uri as { url?: string } | undefined)?.url) ?? "",
+        }))
+        .filter((l) => l.image),
     },
     batch: {
       heading: or(r.text(n, "field_student_profile_title"), base.batch.heading),

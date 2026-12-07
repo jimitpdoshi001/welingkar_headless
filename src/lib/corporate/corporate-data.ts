@@ -59,6 +59,8 @@ export const CORPORATE = {
     heading: "Recruiters list",
     body: "WeSchool’s exclusive recruiters list, adds tremendous value for all our students, as they can expect a robust portfolio and career development opportunities.",
     image: "/corporate/recruiters.webp",
+    /** Individual logos from Drupal; shown in the home "Our Placement Partners" carousel when set. */
+    logos: [] as { name: string; image: string }[],
     disclaimer:
       "Disclaimer: Representation / Use of any third-party trade marks including logos herein is merely to indicate that these companies were at the WeSchool Campus for the Student recruitment process.",
     // PDF not supplied yet: the button is hidden while this is empty.
