@@ -61,6 +61,7 @@
   // Sized by height (the photos are wide with transparent sides), so the person reads larger.
   .chairmanMedia { display: flex; justify-content: center; min-width: 0; }
   .chairmanMedia .chairmanImage { width: auto; max-width: none; height: clamp(36rem, 34vw, 50rem); flex: none; pointer-events: none; }
+  .chairmanMedia .chairmanImageSmall { height: clamp(28.8rem, 27.2vw, 40rem); } // Chairman photo 20% smaller (client, 7 Dec)
 }
 .chairmanImage { display: block; width: 100%; max-width: 52rem; object-fit: contain; @include respond-to(mobile) { max-width: 32rem; margin-inline: auto; } }
 .personName { font-size: 1.9rem; font-weight: 700; margin-top: 1.6rem; }
