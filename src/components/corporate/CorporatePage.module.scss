@@ -189,6 +189,15 @@ button.accHeader { cursor: pointer; }
   @include respond-to(mobile) { padding: 1.6rem; border-radius: 2rem; overflow-x: auto; }
 }
 
+.logoMarquee {
+  margin-top: 4.5rem;
+  padding: 3rem 4rem 2.4rem;
+  border-radius: 3rem;
+  background: var(--color-white); // logos need a light card on the dark band
+
+  @include respond-to(mobile) { padding: 2rem 1.6rem 1.6rem; border-radius: 2rem; }
+}
+
 .logos {
   display: block;
   width: 100%;

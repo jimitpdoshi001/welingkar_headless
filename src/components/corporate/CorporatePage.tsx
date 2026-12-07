@@ -8,6 +8,7 @@ import { WeResearchBreadcrumb } from "@/components/weresearch/WeResearchBreadcru
 import hero from "@/components/alumni/AlumniPage.module.scss";
 import { CORPORATE, type CorporateData } from "@/lib/corporate/corporate-data";
 import { SafeHtml } from "@/components/SafeHtml/SafeHtml";
+import { LogoMarquee } from "@/components/LogoMarquee/LogoMarquee";
 import { CorporateAccordion } from "./CorporateAccordion";
 import styles from "./CorporatePage.module.scss";
 
@@ -103,9 +104,16 @@ export function CorporatePage({ campus, data = CORPORATE }: { campus: CorporateC
                 <h2 className={`${styles.heading} ${styles.light}`}>{recruiters.heading}</h2>
                 <p className={`${styles.body} ${styles.light}`}>{recruiters.body}</p>
               </div>
+              {recruiters.logos.length > 2 ? (
+                // Same scrolling carousel as the home "Our Placement Partners" (needs separate logos; one collage image stays static).
+                <div className={styles.logoMarquee}>
+                  <LogoMarquee logos={recruiters.logos} />
+                </div>
+              ) : (
               <div className={styles.logoBox}>
                 <Image src={recruiters.image} alt="Recruiters: Abbott, Blue Star, Cinépolis, Dell, EY, ICICI Bank, Bank of America, Cigna TTK, CRISIL, Edelweiss, Hindustan Unilever, Johnson & Johnson" width={1160} height={223} sizes="(max-width: 1240px) 100vw, 1160px" className={styles.logos} />
               </div>
+              )}
               <div className={styles.recruitersFoot}>
                 <p className={styles.disclaimer}>{recruiters.disclaimer}</p>
                 {recruiters.pdf ? (
