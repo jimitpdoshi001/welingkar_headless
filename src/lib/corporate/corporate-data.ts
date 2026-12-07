@@ -27,6 +27,8 @@ export const CORPORATE = {
       "We invite you to engage with us on our journey.",
     ],
     image: "/corporate/overview.webp",
+    /** Drupal rich text (bullets, bold); used instead of `paragraphs` when set. */
+    html: undefined as string | undefined,
   },
   placements: {
     heading: "Placements",

@@ -40,9 +40,13 @@ export function CorporatePage({ campus, data = CORPORATE }: { campus: CorporateC
             <div className={`container ${styles.split}`}>
               <div>
                 <h2 className={styles.heading}>{overview.heading}</h2>
-                {overview.paragraphs.map((p) => (
-                  <p key={p.slice(0, 30)} className={styles.body}>{p}</p>
-                ))}
+                {overview.html ? (
+                  <SafeHtml html={overview.html} className={styles.richBody} />
+                ) : (
+                  overview.paragraphs.map((p) => (
+                    <p key={p.slice(0, 30)} className={styles.body}>{p}</p>
+                  ))
+                )}
               </div>
               <Image src={overview.image} alt="WeSchool students in the library" width={608} height={348} sizes="(max-width: 1024px) 100vw, 608px" className={styles.overviewImg} />
             </div>

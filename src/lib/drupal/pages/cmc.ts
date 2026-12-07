@@ -76,6 +76,7 @@ async function getCmc(nid: number, base: CorporateData, withContacts: boolean): 
       heading: or(r.text(n, "field_overview_title"), base.overview.heading),
       paragraphs: or(r.paras(n, "field_overview_description"), base.overview.paragraphs),
       image: or(r.image(n, "field_overview_image"), base.overview.image),
+      html: rawHtml(n, "field_overview_description") || undefined,
     },
     placements: {
       heading: or(r.text(n, "field_placements_title"), base.placements.heading),
