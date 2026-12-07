@@ -23,16 +23,19 @@ export function DirectorMessage({
   html,
   className,
   action,
+  wordBudget = WORD_BUDGET,
 }: {
   html: string;
   className?: string;
   action?: ReactNode;
+  /** Words shown before "Show more" (defaults to WORD_BUDGET). */
+  wordBudget?: number;
 }) {
   const [open, setOpen] = useState(false);
   const paras = html.match(/<p[\s\S]*?<\/p>/gi) ?? [`<p>${html}</p>`];
   // Keep whole paragraphs while they fit the budget; cut the first one that overflows (as plain text).
   const collapsedParas: string[] = [];
-  let left = WORD_BUDGET;
+  let left = wordBudget;
   for (const p of paras) {
     const w = words(p);
     if (w.length <= left) {

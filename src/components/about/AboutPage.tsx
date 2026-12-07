@@ -97,7 +97,7 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
                 <div className={styles.chairmanText}>
                   <h2 className={styles.heading}>{desk.heading}</h2>
                   {/* Long message: collapsed with Show more / Show less, like the campus Director's message. */}
-                  {desk.html ? <DirectorMessage html={desk.html} className={`${styles.body} ${styles.rich}`} /> : null}
+                  {desk.html ? <DirectorMessage html={desk.html} className={`${styles.body} ${styles.rich}`} wordBudget={i === 0 && !cdc ? 50 : undefined} /> : null}
                   {desk.name ? <p className={styles.personName}>{desk.name}</p> : null}
                   {desk.title ? <p className={styles.personRole}>{desk.title}</p> : null}
                 </div>
