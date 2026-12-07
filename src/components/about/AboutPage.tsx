@@ -72,7 +72,12 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
   // CDC Chairman photo comes from Figma 3507:676.
   const renderDesk = (raw: AboutData["desks"][number], i: number) => {
     const cdc = isCdcDesk(raw.heading);
-    const desk = cdc ? { ...raw, image: "/about/cdc-chairman.webp" } : raw;
+    // Chairman desk: drop the "At WeSchool, we believe…" paragraph (client, 7 Dec). No-op once removed in Drupal.
+    const desk = cdc
+      ? { ...raw, image: "/about/cdc-chairman.webp" }
+      : i === 0
+        ? { ...raw, html: raw.html.replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?At WeSchool, we believe in management education[\s\S]*?<\/p>/i, "") }
+        : raw;
     return (
 
             <section
@@ -85,7 +90,7 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
                     <img
                       src={desk.image}
                       alt={desk.name}
-                      className={styles.chairmanImage}
+                      className={`${styles.chairmanImage} ${i === 0 ? styles.chairmanImageSmall : ""}`}
                     />
                   </div>
                 ) : null}
