@@ -53,12 +53,14 @@
 .chairman { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 4.8rem; align-items: center; @include respond-to(mobile) { grid-template-columns: 1fr; gap: 2.4rem; } }
 // Vice Chairman (Figma 2289:134): text left, photo right.
 .chairmanReverse { grid-template-columns: 1.15fr 0.85fr; @include respond-to(mobile) { grid-template-columns: 1fr; .chairmanMedia { order: -1; } } }
-// Photo centred vertically beside the text (client, 5 Dec), no longer pinned to the band's bottom.
+// Larger photo sitting on the band's bottom edge; text stays centred (client, 7 Dec).
 @media (min-width: 768px) {
-  .chairman { padding-block: 6rem; align-items: center; }
-  .chairmanText { align-self: center; }
-  .chairmanMedia { position: relative; align-self: center; }
-  .chairmanMedia .chairmanImage { margin-inline: auto; max-height: 52rem; object-position: center; }
+  .chairman { padding-top: 6rem; padding-bottom: 0; align-items: center; }
+  .chairmanText { align-self: center; padding-bottom: 6rem; }
+  .chairmanMedia { position: relative; align-self: end; }
+  // Sized by height (the photos are wide with transparent sides), so the person reads larger.
+  .chairmanMedia { display: flex; justify-content: center; min-width: 0; }
+  .chairmanMedia .chairmanImage { width: auto; max-width: none; height: clamp(36rem, 34vw, 50rem); flex: none; pointer-events: none; }
 }
 .chairmanImage { display: block; width: 100%; max-width: 52rem; object-fit: contain; @include respond-to(mobile) { max-width: 32rem; margin-inline: auto; } }
 .personName { font-size: 1.9rem; font-weight: 700; margin-top: 1.6rem; }
