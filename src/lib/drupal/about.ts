@@ -73,6 +73,13 @@ export const getAboutData = cache(async (): Promise<Omit<AboutData, "honours"> |
   const fileUrl = (file: JsonApiResource | undefined) =>
     absoluteDrupalUrl((file?.attributes.uri as { url?: string } | undefined)?.url) ?? "";
   const imageOf = (entity: JsonApiResource | undefined, field: string) => fileUrl(refs(entity, field)[0]);
+  // Client request: show these Drupal names without their middle names.
+  const SHORT_NAMES: Record<string, string> = {
+    "Sudhir Shankar Kalkar": "Sudhir Kalkar",
+    "Sunil Madhusudan Joshi": "Sunil Joshi",
+  };
+  const shortName = (name: string) =>
+    Object.entries(SHORT_NAMES).reduce((n, [full, short]) => n.replace(full, short), name);
   const at = (entity: JsonApiResource | undefined) => (entity?.attributes ?? {}) as Record<string, unknown>;
   const a = at(node);
 
@@ -80,7 +87,7 @@ export const getAboutData = cache(async (): Promise<Omit<AboutData, "honours"> |
     refs(node, field)
       .map((p) => ({
         id: p.id,
-        name: str(at(p).field_main_title),
+        name: shortName(str(at(p).field_main_title)),
         title: str(at(p).field_designation),
         image: imageOf(p, "field_image") || undefined,
       }))
@@ -113,7 +120,7 @@ export const getAboutData = cache(async (): Promise<Omit<AboutData, "honours"> |
       .map((d) => ({
         heading: str(at(d).field_main_title),
         html: cleanHtml(rich(at(d).field_description)),
-        name: str(at(d).field_subtitle),
+        name: shortName(str(at(d).field_subtitle)),
         title: str(at(d).field_director_designation),
         image: imageOf(d, "field_thumbnail"),
       }))
