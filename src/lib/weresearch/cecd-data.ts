@@ -12,6 +12,7 @@ export const CECD = {
   title: "Centre of Excellence for Case Development",
   about:
     "The WeSchool Centre of Excellence for Case Development, established in June 2012, is dedicated to promoting the case method as a transformative approach to management education. The Centre documents India industry sector best practises as high-quality teaching cases, thus contributing to a valuable repository for national and international publications.",
+  activitiesImage: `${IMG}/event-2025-jul.webp`,
   activitiesHeading: "Primary activities of CECD include:",
   activities: [
     "Mentor and support faculty members in developing high-quality teaching case studies and case-based learning resources.",

@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { PageShell } from "@/components/shell/PageShell";
-import { SafeHtml } from "@/components/SafeHtml/SafeHtml";
 import { LogoMarquee } from "@/components/LogoMarquee/LogoMarquee";
-import wf from "@/components/wefactor/WeFactorDetailPage.module.scss";
+import cp from "@/components/corporate/CorporatePage.module.scss";
+import campus from "@/components/campus/CampusPage.module.scss";
+import { CardCarousel } from "@/components/campus/CardCarousel/CardCarousel";
+import { DirectorMessage } from "@/components/campus/DirectorMessage";
+import { CecdAwards } from "./CecdAwards";
 import wr from "@/components/weresearch/WeResearchPage.module.scss";
 import fg from "@/components/paragraphs/FacultyGrid/FacultyGrid.module.scss";
 import { facultyPerson } from "@/lib/drupal/faculty-api";
@@ -24,9 +27,15 @@ export async function CecdPage({ data = CECD }: { data?: typeof CECD }) {
       return { ...m, image: p.image || m.image, href: p.href };
     }),
   );
+  // Activities as a bullet list (static copy, escaped) for the rich-text Show more block.
+  const esc = (t: string) =>
+    t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  // One <ul> per bullet so "Show more" can keep the first bullets visible.
+  const activitiesHtml = data.activities.map((a) => `<ul><li>${esc(a)}</li></ul>`).join("");
   return (
     <PageShell
       title={data.title}
+      subtitle={data.about}
       image="/weresearch/cecd.webp"
       breadcrumbs={[
         { label: "Home", href: "/" },
@@ -35,17 +44,37 @@ export async function CecdPage({ data = CECD }: { data?: typeof CECD }) {
       ]}
     >
       {/* Bengaluru colours: terracotta bands, as on the WeResearch Bengaluru page. */}
-      <div style={{ "--wr-band": "#b04535" } as React.CSSProperties}>
-        <section className={`container ${styles.block}`}>
-          <p className={wf.textBody}>{data.about}</p>
-        </section>
-        <section className={`container ${styles.block}`}>
-          <h2 className={wr.heading}>{data.activitiesHeading}</h2>
-          <ul className={styles.bullets}>
-            {data.activities.map((a) => (
-              <li key={a.slice(0, 40)}>{a}</li>
-            ))}
-          </ul>
+      <div
+        style={
+          {
+            "--wr-band": "#b04535",
+            "--campus-band": "#b04535",
+          } as React.CSSProperties
+        }
+      >
+        {/* Same layout as Corporates Mumbai "Industry-Academia Engagement". */}
+        <section className={cp.overview}>
+          <img
+            src="/library/decor-triangle.svg"
+            alt=""
+            className={cp.decor}
+            aria-hidden="true"
+          />
+          <div className={`container ${cp.split}`}>
+            <div>
+              <h2 className={cp.heading}>{data.activitiesHeading}</h2>
+              <DirectorMessage
+                html={activitiesHtml}
+                className={`${cp.richBody} ${styles.activities}`}
+                wordBudget={70}
+              />
+            </div>
+            <img
+              src={data.activitiesImage}
+              alt="CECD case writing workshop"
+              className={cp.overviewImg}
+            />
+          </div>
         </section>
 
         <section className={`container ${styles.block}`}>
@@ -102,21 +131,7 @@ export async function CecdPage({ data = CECD }: { data?: typeof CECD }) {
           </div>
         </section>
 
-        <section className={`container ${styles.block}`}>
-          <h2 className={wr.heading}>CECD Achievements</h2>
-          {data.achievements.map((y) => (
-            <div key={y.year} className={styles.year}>
-              <h3 className={styles.yearLabel}>{y.year}</h3>
-              <ul className={styles.bullets}>
-                {y.items.map((html) => (
-                  <li key={html.slice(0, 50)}>
-                    <SafeHtml html={html} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
+        <CecdAwards heading="CECD Achievements" years={data.achievements} />
 
         {/* Student initiatives: cream band (WeResearch CECD band). */}
         <section className={wr.cecd}>
@@ -132,16 +147,20 @@ export async function CecdPage({ data = CECD }: { data?: typeof CECD }) {
           </div>
         </section>
 
-        <section className={`container ${styles.block}`}>
-          <h2 className={wr.heading}>CECD Event Snapshots</h2>
-          <ul className={styles.events}>
-            {data.events.map((e) => (
-              <li key={e.title}>
-                <img src={e.image} alt={e.title} loading="lazy" />
-                <p>{e.title}</p>
-              </li>
-            ))}
-          </ul>
+        {/* Same as the campus "State-of-the-art infrastructure" carousel, without Read More. */}
+        <section className={campus.band}>
+          <div className={`container ${campus.block}`}>
+            <CardCarousel
+              heading="CECD Event Snapshots"
+              description=""
+              cards={data.events.map((e) => ({
+                id: e.image,
+                image: e.image,
+                title: e.title,
+              }))}
+              theme="onDark"
+            />
+          </div>
         </section>
 
         <section className={`container ${styles.block}`}>
