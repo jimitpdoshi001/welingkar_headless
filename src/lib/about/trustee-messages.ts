@@ -13,7 +13,11 @@ export const TRUSTEE_MESSAGES: TrusteeMessage[] = [
     name: "Shri. Radhesham Agrawal",
     role: "Vice Chairman, Managing Council SPM",
     heading: "Professional excellence founded on values and responsibility.",
-    paragraphs: [],
+    paragraphs: [
+      "The mantra for success is simple, hard work and prayers results in success. This belief reflects the importance of dedication, perseverance and strong values in shaping meaningful achievements.",
+      "The true purpose of education extends beyond successful careers; it lies in developing individuals with the judgement, integrity and confidence to make responsible decisions. In an interconnected world, businesses and societies need professionals who combine knowledge with sound judgement, entrepreneurial thinking and ethical responsibility.",
+      "At WeSchool, we strive to deliver management education that builds strong business foundations, encourages independent thinking and connects learning with real-world application. Our endeavour is to nurture responsible leaders who create sustainable value, contribute to economic progress and uphold the highest standards of professional and personal integrity.",
+    ],
   },
   {
     surname: "nayak",

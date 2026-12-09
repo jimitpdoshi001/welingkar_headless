@@ -12,6 +12,8 @@ import campus from "@/components/campus/CampusPage.module.scss";
 import { CardCarousel } from "@/components/campus/CardCarousel/CardCarousel";
 import { DirectorMessage } from "@/components/campus/DirectorMessage";
 import { CecdAwards } from "./CecdAwards";
+import { HomeCommunitySection } from "@/components/paragraphs/HomeCommunitySection/HomeCommunitySection";
+import pg from "@/components/pgdm/PgdmPage.module.scss";
 import wr from "@/components/weresearch/WeResearchPage.module.scss";
 import fg from "@/components/paragraphs/FacultyGrid/FacultyGrid.module.scss";
 import { facultyPerson } from "@/lib/drupal/faculty-api";
@@ -180,26 +182,20 @@ export async function CecdPage({ data = CECD }: { data?: typeof CECD }) {
               </div>
             </section>
 
-            <section className={`container ${styles.block}`}>
-              <h2 className={wr.heading}>Testimonials</h2>
-              <div className={styles.testimonials}>
-                {data.testimonials.map((t) => (
-                  <figure key={t.name} className={styles.quote}>
-                    <blockquote>
-                      {t.quote.map((q) => (
-                        <p key={q.slice(0, 40)}>{q}</p>
-                      ))}
-                    </blockquote>
-                    <figcaption>
-                      <img src={t.image} alt={t.name} loading="lazy" />
-                      <span>
-                        <strong>{t.name}</strong>
-                        {t.role}
-                      </span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+            {/* Testimonials: the home page "community" section (Show More / Show Less on mobile). */}
+            <section className={pg.communitySection}>
+              <HomeCommunitySection
+                compactMobile
+                testimonials={data.testimonials.map((t) => ({
+                  id: t.name,
+                  quote: t.quote.join(" "),
+                  name: t.name,
+                  role: t.role,
+                  avatar: t.image,
+                  avatarAlt: t.name,
+                }))}>
+                <h2 className={pg.communityHeading}>Testimonials</h2>
+              </HomeCommunitySection>
             </section>
           </div>
         </main>
