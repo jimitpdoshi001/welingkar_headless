@@ -70,3 +70,7 @@ $cream: #fdf8f0;
 
 // Activities: one list per bullet (for Show more); keep bullet spacing tight.
 .activities ul { margin-bottom: 0.8rem; }
+
+// Achievements card text: darker than the About Us grey for readability.
+.awardText.awardText,
+.awardText.awardText p { color: var(--color-black); }

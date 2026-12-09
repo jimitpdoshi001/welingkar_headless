@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "@/assets/svg/Arrows";
 import { SafeHtml } from "@/components/SafeHtml/SafeHtml";
 import styles from "@/components/about/AboutPage.module.scss";
+import local from "./CecdPage.module.scss";
 
 type Year = { year: string; items: string[] };
 
@@ -71,7 +72,7 @@ export function CecdAwards({
                 <img src={ICONS[i % ICONS.length]} alt="" />
                 <SafeHtml
                   html={html}
-                  className={`${styles.honourText} ${styles.rich}`}
+                  className={`${styles.honourText} ${styles.rich} ${local.awardText}`}
                 />
               </article>
             ))}
