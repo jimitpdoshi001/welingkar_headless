@@ -24,8 +24,9 @@ export function PartnerMap({ map, items, title }: Props) {
         aria-label={`${title}: ${items.map((p) => p.title).join(", ")}`}>
         <image href={map} x={MAP.x} y={MAP.y} width={MAP.w} height={MAP.h} />
 
-        {items.map((p) => (
-          <g key={p.id}>
+        {items.map((p) => {
+          const body = (
+          <g key={p.id} className={p.href ? styles.mapLink : undefined}>
             <polyline
               points={p.path.map(([x, y]) => `${x},${y}`).join(" ")}
               fill="none"
@@ -47,7 +48,16 @@ export function PartnerMap({ map, items, title }: Props) {
               </text>
             ))}
           </g>
-        ))}
+          );
+          // Linked partners open their website in a new tab (as on the live site).
+          return p.href ? (
+            <a key={p.id} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.lines.join(" ")} (opens in a new tab)`}>
+              {body}
+            </a>
+          ) : (
+            body
+          );
+        })}
       </svg>
     </div>
   );

@@ -282,16 +282,16 @@ const SHARED_FAQS = [
 // already ship at /public/about/faculty/<slug>.webp.
 const SHARED_FACULTY: PgdmFacultyPerson[] = (
   [
-    ["Shri. Sudhir Shankar Kalkar", "Chairman"],
-    ["Shri. Radhesham Bajranglal Agrawal", "Vice Chairman"],
-    ["Shri. Sunil Madhusudan Joshi", "Member & Chairman, CDC, WeSchool"],
-    ["Shri. Vivek V. Nayak", "Member"],
-    ["Shri. Navin Naidu Dasari", "Member"],
-    ["Shri. Raghav Pandit Ashtekar", "Member"],
-    ["Shri. Anil Purushottam Barve", "Member"],
-    ["Shri. Manoj Pandurang Bhalerao", "Member"],
-    ["Shri. Yashodhan Sunil Bhide", "Member"],
-    ["Shri. Tushar N Kulkarni", "Member"],
+    ["Shri. Sudhir Kalkar", "Chairman"],
+    ["Shri. Radhesham Agrawal", "Vice Chairman"],
+    ["Shri. Sunil Joshi", "Member & Chairman, CDC, WeSchool"],
+    ["Shri. Vivek Nayak", "Member"],
+    ["Shri. Naveen Naidu", "Member"],
+    ["Shri. Raghav Ashtekar", "Member"],
+    ["Shri. Anil Barve", "Member"],
+    ["Shri. Manoj Bhalerao", "Member"],
+    ["Shri. Yashodhan Bhide", "Member"],
+    ["Shri. Tushar Kulkarni", "Member"],
   ] as const
 ).map(([name, title]) => {
   const slug = name.replace(/^Shri\.\s*/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

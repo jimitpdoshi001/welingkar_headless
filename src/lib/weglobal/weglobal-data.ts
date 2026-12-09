@@ -15,6 +15,8 @@ export type WgPartner = {
   /** Connector polyline from the label to the city dot. */
   path: [number, number][];
   dot: [number, number];
+  /** Partner website (opens in a new tab), as linked on the live site. */
+  href?: string;
 };
 
 export type WeGlobalData = {
@@ -24,7 +26,11 @@ export type WeGlobalData = {
   engagements: { heading: string; body: string; items: WgCard[] };
   learning: { heading: string; body: string; items: WgCard[] };
   buddy: { heading: string; body: string };
+  /** Bengaluru content for the campus-tabbed sections; null until its Drupal node exists. */
+  bengaluru?: WgCampusSections | null;
 };
+
+export type WgCampusSections = Pick<WeGlobalData, "alliances" | "engagements" | "learning">;
 
 const WGI = {
   hero: "/weglobal/hero.webp",
@@ -41,17 +47,26 @@ const WGI = {
 const P = (x: number, y: number): [number, number] => [x - 100, y - 1522];
 const box = (x: number, y: number, w: number, h: number) => ({ x: x - 100, y: y - 1522, w, h });
 
+// Map-artboard coordinates (no Figma frame offset) for partners added after the Figma design.
+const V = (x: number, y: number): [number, number] => [x, y];
+const vbox = (x: number, y: number, w: number, h: number) => ({ x, y, w, h });
+
 const PARTNERS: WgPartner[] = [
-  { id: "berlin", title: "Berlin, Germany", lines: ["Steinbeis School of Management", "& Innovation GmbH, IEC & BSCL"], box: box(743.88, 1522, 198.85, 62.37), path: [P(809.86, 1584.37), P(809.86, 1760.62)], dot: P(810.31, 1761.07) },
-  { id: "stuttgart", title: "Stuttgart, Germany", lines: ["Stuttgart Media University", "(Hochschule der Medien)"], box: box(999.72, 1540.98, 165.41, 62.37), path: [P(999.72, 1575.33), P(971.7, 1575.33), P(971.7, 1622.33), P(820.66, 1622.33), P(820.66, 1760.62)], dot: P(821.16, 1761.07) },
-  { id: "france", title: "France", lines: ["Audencia Nantes"], box: box(645.41, 1616.91, 112.98, 48.81), path: [P(758.34, 1647.64), P(785.46, 1647.64), P(785.46, 1760.62)], dot: P(785.91, 1761.07) },
-  { id: "erlangen", title: "Erlangen, Germany", lines: ["Otto Friedrich University"], box: box(1033.11, 1616.91, 156.37, 51.52), path: [P(1033.11, 1647.64), P(836.02, 1647.64), P(836.02, 1760.62)], dot: P(836.52, 1761.07) },
-  { id: "lincoln", title: "Lincoln, UK", lines: ["University of Lincoln"], box: box(479.95, 1736.22, 130.16, 48.81), path: [P(610.16, 1760.62), P(761.1, 1760.62)], dot: P(762.41, 1761.07) },
+  { id: "berlin", title: "Berlin, Germany", lines: ["Steinbeis School of Management", "& Innovation GmbH, IEC & BSCL"], box: box(743.88, 1522, 198.85, 62.37), path: [P(809.86, 1584.37), P(809.86, 1760.62)], dot: P(810.31, 1761.07), href: "https://www.steinbeis-next.de/" },
+  { id: "stuttgart", title: "Stuttgart, Germany", lines: ["Stuttgart Media University", "(Hochschule der Medien)"], box: box(999.72, 1540.98, 165.41, 62.37), path: [P(999.72, 1575.33), P(971.7, 1575.33), P(971.7, 1622.33), P(820.66, 1622.33), P(820.66, 1760.62)], dot: P(821.16, 1761.07), href: "https://www.hdm-stuttgart.de/en" },
+  { id: "france", title: "France", lines: ["Audencia Nantes"], box: box(645.41, 1616.91, 112.98, 48.81), path: [P(758.34, 1647.64), P(785.46, 1647.64), P(785.46, 1760.62)], dot: P(785.91, 1761.07), href: "https://www.audencia.com/en/" },
+  { id: "erlangen", title: "Erlangen, Germany", lines: ["Otto Friedrich University"], box: box(1033.11, 1616.91, 156.37, 51.52), path: [P(1033.11, 1647.64), P(836.02, 1647.64), P(836.02, 1760.62)], dot: P(836.52, 1761.07), href: "https://www.uni-bamberg.de/en/" },
+  { id: "lincoln", title: "Lincoln, UK", lines: ["University of Lincoln"], box: box(479.95, 1736.22, 130.16, 48.81), path: [P(610.16, 1760.62), P(761.1, 1760.62)], dot: P(762.41, 1761.07), href: "https://www.lincoln.ac.uk/" },
   { id: "mexico", title: "Montai, Mexico", lines: ["Montai, Mattel, Mexico"], box: box(193.37, 1811.24, 141.91, 48.81), path: [P(335.38, 1836.54), P(367.92, 1836.54), P(367.92, 1907.95)], dot: P(367.47, 1908.4) },
-  { id: "murcia", title: "Murcia, Spain", lines: ["UCAM Universidad", "Catlike San Antonio", "de Murcia"], box: box(538.65, 1912.47, 126.54, 75.92), path: [P(601.92, 1912.47), P(601.92, 1798.58), P(719.42, 1798.58)], dot: P(719.02, 1799.03) },
-  { id: "uniqlo", title: "Uniqlo, India", lines: ["Uniqlo India"], box: box(839.64, 2010.99, 111.18, 48.81), path: [P(878.5, 2010.99), P(878.5, 1927.83), P(907.43, 1927.83)], dot: P(908.78, 1928.29) },
-  { id: "sogang", title: "Sogang, South Korea", lines: ["Uniqlo India"], box: box(1144.95, 1818.47, 162.7, 48.81), path: [P(1144.95, 1842.5), P(1124, 1842.5)], dot: P(1123.95, 1843.57) },
-  { id: "thammasat", title: "Thammasat, Thailand", lines: ["Thammasat University"], box: box(1115, 1945.5, 180, 48), path: [P(1115.42, 1968.51), P(999.72, 1968.51)], dot: P(995.66, 1968.96) },
+  { id: "murcia", title: "Murcia, Spain", lines: ["UCAM Universidad", "Católica San Antonio", "de Murcia"], box: box(538.65, 1912.47, 126.54, 75.92), path: [P(601.92, 1912.47), P(601.92, 1798.58), P(719.42, 1798.58)], dot: P(719.02, 1799.03), href: "https://international.ucam.edu/" },
+  { id: "uniqlo", title: "Uniqlo, India", lines: ["Uniqlo India"], box: box(839.64, 2010.99, 111.18, 48.81), path: [P(878.5, 2010.99), P(878.5, 1927.83), P(907.43, 1927.83)], dot: P(908.78, 1928.29), href: "https://www.uniqlo.com/in/en/" },
+  { id: "sogang", title: "Sogang, South Korea", lines: ["Sogang University"], box: box(1144.95, 1818.47, 162.7, 48.81), path: [P(1144.95, 1842.5), P(1124, 1842.5)], dot: P(1123.95, 1843.57), href: "https://wwwe.sogang.ac.kr/" },
+  { id: "thammasat", title: "Thammasat, Thailand", lines: ["Thammasat University"], box: box(1115, 1945.5, 180, 48), path: [P(1115.42, 1968.51), P(999.72, 1968.51)], dot: P(995.66, 1968.96), href: "https://www.tbs.tu.ac.th/en/aboutus/thammasat-business-school/" },
+  // Added from the live site's partner list (positions placed by hand, not from Figma).
+  { id: "sweden", title: "Västerås, Sweden", lines: ["Mälardalen University"], box: vbox(250, 60, 150, 48.81), path: [V(400, 84), V(690, 84), V(690, 205)], dot: V(690, 205), href: "https://www.mdh.se/?l=en_UK" },
+  { id: "netherlands", title: "Netherlands", lines: ["VHL University of", "Applied Sciences"], box: vbox(230, 145, 140, 62.37), path: [V(370, 174), V(672, 174), V(672, 226)], dot: V(672, 226), href: "https://www.vhluas.com/" },
+  { id: "canada", title: "Edmonton, Canada", lines: ["MacEwan College"], box: vbox(40, 100, 150, 48.81), path: [V(190, 124), V(215, 124), V(215, 225)], dot: V(215, 225), href: "https://www.macewan.ca/wcm/index.htm" },
+  { id: "japan", title: "Japan", lines: ["Indobox"], box: vbox(1060, 362, 100, 48.81), path: [V(1060, 386), V(1040, 386), V(1040, 352)], dot: V(1040, 352), href: "https://indobox.co.jp/?page_id=80" },
 ];
 
 export const WEGLOBAL: WeGlobalData = {

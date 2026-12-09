@@ -10,14 +10,14 @@ export type TrusteeMessage = Omit<AlumniDirector, "image"> & { surname: string; 
 export const TRUSTEE_MESSAGES: TrusteeMessage[] = [
   {
     surname: "agrawal",
-    name: "Shri. Radhesham Bajranglal Agrawal",
+    name: "Shri. Radhesham Agrawal",
     role: "Vice Chairman, Managing Council SPM",
     heading: "Professional excellence founded on values and responsibility.",
     paragraphs: [],
   },
   {
     surname: "nayak",
-    name: "Shri. Vivek V. Nayak",
+    name: "Shri. Vivek Nayak",
     role: "Member – Managing Council SPM",
     org: "Member – CDC WeSchool",
     heading: "Developing Global Citizens and Leaders Beyond the Classroom",
@@ -29,7 +29,7 @@ export const TRUSTEE_MESSAGES: TrusteeMessage[] = [
   {
     surname: "dasari",
     image: "/about/trustee-navin-dasari.webp", // client-supplied photo (the Drupal one is 200px)
-    name: "Shri. Navin Naidu Dasari",
+    name: "Shri. Naveen Naidu",
     role: "Member – Managing Council SPM",
     org: "Member – CDC WeSchool",
     heading: "Preparing for a world of continuous change",
@@ -43,5 +43,5 @@ export const TRUSTEE_MESSAGES: TrusteeMessage[] = [
 /** Shown in the desks and trustee cards, so left out of the Managing Council grid (client request). */
 export const COUNCIL_HIDDEN_SURNAMES = ["kalkar", "agrawal", "joshi", "nayak", "dasari"];
 
-/** Last word of a name, lower-case letters only ("Shri. Vivek V. Nayak" -> "nayak"). */
+/** Last word of a name, lower-case letters only ("Shri. Vivek Nayak" -> "nayak"). */
 export const surnameOf = (name: string) => (name.trim().split(/\s+/).pop() ?? "").toLowerCase().replace(/[^a-z]/g, "");
