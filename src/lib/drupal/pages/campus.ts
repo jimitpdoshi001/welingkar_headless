@@ -64,6 +64,12 @@ export async function withCampusContent(nid: number, base: CampusData): Promise<
   const deskLink = r.link(desk, "field_link");
   // Director's message as sanitized HTML (paragraphs + bold heading kept).
   const directorRaw = (desk?.attributes as Record<string, unknown> | undefined)?.field_description as { value?: string } | string | undefined;
+  // Sanitized rich text of a node field ("" when empty).
+  const richHtml = (f: string) => {
+    const v = (n.attributes as Record<string, unknown>)[f] as { value?: string } | string | undefined;
+    const html = sanitizeCmsHtml(typeof v === "string" ? v : (v?.value ?? "")).trim();
+    return html.replace(/<[^>]*>|&nbsp;|\s/g, "") ? html : "";
+  };
   const directorHtml = sanitizeCmsHtml(typeof directorRaw === "string" ? directorRaw : (directorRaw?.value ?? "")).trim();
 
   const stats = r.refs(n, "field_banner_bottom_description").map((p) => ({ value: r.text(p, "field_main_title"), label: r.text(p, "field_sub_title") })).filter((s) => s.value);
@@ -80,7 +86,8 @@ export async function withCampusContent(nid: number, base: CampusData): Promise<
   const infra: CampusData["infrastructure"]["cards"] = r.refs(n, "field_state_of_the_art_data").map((p, i) => {
     const title = r.text(p, "field_main_title");
     const match = base.infrastructure.cards.find((c) => c.title.toLowerCase() === title.toLowerCase());
-    return { id: p.id, title, image: r.image(p, "field_image") || base.infrastructure.cards[i]?.image || "", meta: match?.meta };
+    // Drupal card description first; the built-in line is the fallback.
+    return { id: p.id, title, image: r.image(p, "field_image") || base.infrastructure.cards[i]?.image || "", meta: r.text(p, "field_description") || match?.meta };
   }).filter((c) => c.title);
   // Program cards: same Drupal source as the home "What We Offer" cards (what_we_offer terms
   // for this campus); the built-in intake line stays when titles match.
@@ -186,11 +193,13 @@ export async function withCampusContent(nid: number, base: CampusData): Promise<
     },
     moments: {
       heading: or(r.text(n, "field_campus_moments_title"), base.moments.heading),
+      descriptionHtml: richHtml("field_campus_moments_description") || undefined,
       cta: moreLink("field_campus_moments_link", base.moments.cta),
       images: or(moments, base.moments.images),
     },
     news: {
       heading: or(r.text(n, "field_whats_new_at_weschool_titl"), base.news.heading),
+      descriptionHtml: richHtml("field_whats_new_at_weschool_desc") || undefined,
       cta: moreLink("field_whats_new_at_weschool_link", base.news.cta),
       items: or(news, base.news.items),
     },

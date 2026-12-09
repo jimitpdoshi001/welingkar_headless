@@ -9,6 +9,7 @@ import hero from "@/components/alumni/AlumniPage.module.scss";
 import { CORPORATE, type CorporateData } from "@/lib/corporate/corporate-data";
 import { SafeHtml } from "@/components/SafeHtml/SafeHtml";
 import { LogoMarquee } from "@/components/LogoMarquee/LogoMarquee";
+import { DirectorMessage } from "@/components/campus/DirectorMessage";
 import { CorporateAccordion } from "./CorporateAccordion";
 import styles from "./CorporatePage.module.scss";
 
@@ -42,7 +43,7 @@ export function CorporatePage({ campus, data = CORPORATE }: { campus: CorporateC
               <div>
                 <h2 className={styles.heading}>{overview.heading}</h2>
                 {overview.html ? (
-                  <SafeHtml html={overview.html} className={styles.richBody} />
+                  <DirectorMessage html={overview.html} className={styles.richBody} wordBudget={70} />
                 ) : (
                   overview.paragraphs.map((p) => (
                     <p key={p.slice(0, 30)} className={styles.body}>{p}</p>

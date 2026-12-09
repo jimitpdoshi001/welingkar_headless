@@ -78,12 +78,7 @@ export function CampusPage({ data, mentors }: { data: CampusData; mentors: { cat
             id="about"
             className={styles.aboutBand}>
             <div className={`container ${styles.about}`}>
-            {/* Two lines: "About the" / "<Campus> Campus". */}
-            <h2 className={styles.aboutHeading}>
-              About the
-              <br />
-              {data.about.heading.replace(/^About the\s+/, "")}
-            </h2>
+            <h2 className={styles.aboutHeading}>{data.about.heading}</h2>
             {data.about.paragraphs.map((p, i) => (
               <p
                 key={i}
@@ -352,6 +347,9 @@ export function CampusPage({ data, mentors }: { data: CampusData; mentors: { cat
                 {data.moments.cta.label}
               </Link>
             </div>
+            {data.moments.descriptionHtml ? (
+              <DirectorMessage html={data.moments.descriptionHtml} className={styles.sectionIntro} wordBudget={45} />
+            ) : null}
             <div className={styles.momentsGrid}>
               {data.moments.images.map((m) => (
                 <div
@@ -376,6 +374,9 @@ export function CampusPage({ data, mentors }: { data: CampusData; mentors: { cat
                 {data.news.cta.label}
               </Link>
             </div>
+            {data.news.descriptionHtml ? (
+              <DirectorMessage html={data.news.descriptionHtml} className={styles.sectionIntro} wordBudget={45} />
+            ) : null}
             {/* Figma: 610px feature card, then two rows of image + text card. */}
             <div className={styles.newsGrid}>
               <article className={styles.newsFeature}>

@@ -32,8 +32,9 @@ export function DirectorMessage({
   wordBudget?: number;
 }) {
   const [open, setOpen] = useState(false);
-  const paras = html.match(/<p[\s\S]*?<\/p>/gi) ?? [`<p>${html}</p>`];
-  // Keep whole paragraphs while they fit the budget; cut the first one that overflows (as plain text).
+  // Top-level blocks: paragraphs, lists and headings (lists/headings are kept whole).
+  const paras = html.match(/<(p|ul|ol|h[1-6])\b[\s\S]*?<\/\1>/gi) ?? [`<p>${html}</p>`];
+  // Keep whole blocks while they fit the budget; cut the first paragraph that overflows (as plain text).
   const collapsedParas: string[] = [];
   let left = wordBudget;
   for (const p of paras) {
@@ -43,7 +44,7 @@ export function DirectorMessage({
       left -= w.length;
       continue;
     }
-    if (left > 10)
+    if (left > 10 && /^<p\b/i.test(p))
       collapsedParas.push(
         `<p>${w
           .slice(0, left)
@@ -57,29 +58,38 @@ export function DirectorMessage({
     collapsedParas.at(-1) !== paras[collapsedParas.length - 1];
   const shown = open || !long ? paras : collapsedParas;
   const inner = (p: string) => p.replace(/^<p[^>]*>|<\/p>$/gi, "");
+  const toggle = (
+    <button
+      type="button"
+      className={styles.toggle}
+      aria-expanded={open}
+      onClick={() => setOpen((o) => !o)}
+    >
+      {open ? "Show less" : "Show more"}
+    </button>
+  );
 
   return (
     <>
       <div className={className}>
-        {shown.map((p, i) => (
-          <p key={i}>
-            <span dangerouslySetInnerHTML={{ __html: inner(p) }} />
-            {/* Show more / Show less sits at the end of the last visible paragraph. */}
-            {long && i === shown.length - 1 ? (
-              <>
-                {" "}
-                <button
-                  type="button"
-                  className={styles.toggle}
-                  aria-expanded={open}
-                  onClick={() => setOpen((o) => !o)}
-                >
-                  {open ? "Show less" : "Show more"}
-                </button>
-              </>
-            ) : null}
-          </p>
-        ))}
+        {shown.map((p, i) => {
+          const last = long && i === shown.length - 1;
+          // Lists and headings render as-is; the toggle then goes in its own line below.
+          if (!/^<p\b/i.test(p))
+            return (
+              <div key={i}>
+                <div dangerouslySetInnerHTML={{ __html: p }} />
+                {last ? <p>{toggle}</p> : null}
+              </div>
+            );
+          return (
+            <p key={i}>
+              <span dangerouslySetInnerHTML={{ __html: inner(p) }} />
+              {/* Show more / Show less sits at the end of the last visible paragraph. */}
+              {last ? <> {toggle}</> : null}
+            </p>
+          );
+        })}
       </div>
       {action ? <div className={styles.directorActions}>{action}</div> : null}
     </>

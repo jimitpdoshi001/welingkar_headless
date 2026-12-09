@@ -16,18 +16,20 @@ export type LifeData = {
   /** Campus tabs link to each campus page; activeTab marks the current one. */
   tabs: { label: string; href: string }[];
   activeTab: number;
-  campus: { heading: string; subtitle: string; cards: LifeCard[] };
+  /** top*: "Two campuses" block above the campus heading; tagline: italic line under it (Drupal). */
+  campus: { heading: string; subtitle: string; cards: LifeCard[]; topHeading?: string; topHtml?: string; tagline?: string };
   facilities: { heading: string; text: string; cta?: { label: string; href: string } };
   /** Lines render on separate rows. */
   /** `cta`: "View Hostel images" button (Drupal field_link on the Hostel paragraph, else built-in; none = hidden). */
   hostel: { heading: string; lines: string[]; cta?: { label: string; href: string } };
   /** `mapQuery` opens Google Maps; `tel` shows as "TEL : …". */
   address: { heading: string; text: string; tel: string; mapQuery: string };
-  cells: { heading: string; body: string; image: string; items: LifeCell[] };
+  /** bodyHtml: Drupal rich text (Show more/less); label: line above the cell grid. */
+  cells: { heading: string; body: string; image: string; items: LifeCell[]; bodyHtml?: string; label?: string };
   gallery: { heading: string; subtitle: [string, string]; filters: string[]; cta: { label: string; href: string }; images: string[] };
   happening: { heading: string; subtitle: string; events: LifeEvent[]; cta: { label: string; href: string } };
   ideas: { heading: string; subtitle: string; note: string; stories: LifeStory[] };
-  students: { heading: string; items: LifeCell[] };
+  students: { heading: string; items: LifeCell[]; descriptionHtml?: string };
   visit: { heading: string; subtitle: string; primary: { label: string; href: string }; secondary: { label: string; href: string } };
 };
 

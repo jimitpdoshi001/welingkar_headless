@@ -39,8 +39,9 @@ export type CampusData = {
   life: { heading: string; body: string; image: string; cta: CampusCta };
   infrastructure: { heading: string; description: string; cards: CampusCard[] };
   accommodation: { heading: string; description: string; cards: CampusCard[] };
-  moments: { heading: string; cta: CampusCta; images: { id: string; image: string; video?: boolean }[] };
-  news: { heading: string; cta: CampusCta; items: CampusNewsItem[] };
+  /** descriptionHtml: Drupal rich text under the heading (sanitized). */
+  moments: { heading: string; descriptionHtml?: string; cta: CampusCta; images: { id: string; image: string; video?: boolean }[] };
+  news: { heading: string; descriptionHtml?: string; cta: CampusCta; items: CampusNewsItem[] };
   connect: { heading: string; address: string; phone: string; mapImage: string };
 };
 

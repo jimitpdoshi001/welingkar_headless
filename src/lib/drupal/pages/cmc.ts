@@ -1,6 +1,7 @@
 import { CORPORATE, type CorporateData, type CorporatePanel } from "@/lib/corporate/corporate-data";
 import { getNodeReader, or } from "../node-page";
 import { absoluteDrupalUrl } from "../jsonapi";
+import { sanitizeCmsHtml } from "@/lib/security/sanitize-html";
 
 const INCLUDE = [
   "field_banner",
@@ -22,6 +23,24 @@ const INCLUDE = [
 function rawHtml(entity: { attributes: Record<string, unknown> } | undefined, field: string): string {
   const v = entity?.attributes[field];
   return (typeof v === "string" ? v : ((v as { value?: string } | null)?.value ?? "")).trim();
+}
+
+/** First link to a .pdf in Drupal rich text, made absolute ("" if none). */
+function pdfHref(html: string): string {
+  const href = html.match(/<a\b[^>]*href="([^"]+\.pdf)"/i)?.[1] ?? "";
+  return href ? (absoluteDrupalUrl(href.replace(/&amp;/g, "&")) ?? "") : "";
+}
+
+/** Plain text of the rich text with any paragraph that only holds a PDF link removed. */
+function htmlParasWithoutPdf(html: string): string {
+  return html
+    .replace(/<p\b[^>]*>\s*<a\b[^>]*\.pdf"[^>]*>[\s\S]*?<\/a>\s*<\/p>/gi, "")
+    .replace(/<\/p>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /**
@@ -77,7 +96,7 @@ async function getCmc(nid: number, base: CorporateData, withContacts: boolean): 
       heading: or(r.text(n, "field_overview_title"), base.overview.heading),
       paragraphs: or(r.paras(n, "field_overview_description"), base.overview.paragraphs),
       image: or(r.image(n, "field_overview_image"), base.overview.image),
-      html: rawHtml(n, "field_overview_description") || undefined,
+      html: sanitizeCmsHtml(rawHtml(n, "field_overview_description")) || undefined,
     },
     placements: {
       heading: or(r.text(n, "field_placements_title"), base.placements.heading),
@@ -88,7 +107,9 @@ async function getCmc(nid: number, base: CorporateData, withContacts: boolean): 
     recruiters: {
       ...base.recruiters,
       heading: or(r.text(n, "field_recruiters_list_tile"), base.recruiters.heading),
-      body: or(r.paras(n, "field_recruiters_list_descriptio").join(" "), base.recruiters.body),
+      // Paragraphs without the "Download PDF" link paragraph (shown as the button instead).
+      body: or(htmlParasWithoutPdf(rawHtml(n, "field_recruiters_list_descriptio")), base.recruiters.body),
+      pdf: or(pdfHref(rawHtml(n, "field_recruiters_list_descriptio")), base.recruiters.pdf),
       disclaimer: or(r.paras(n, "field_recruiters_list_disclaimer").join(" "), base.recruiters.disclaimer),
       image: or(r.image(n, "field_our_recruiters_logo"), base.recruiters.image),
       // Every uploaded logo (file entities); alt text falls back to a generic name.

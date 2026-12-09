@@ -16,12 +16,13 @@ export async function getExtendedFacultyContent(campus: ExtendedFacultyCampus, t
   const r = await getNodeReader("faculty_pages", NIDS[campus][type], ["field_faculty_data"]);
   if (!r) return base;
   const n = r.node;
-  // Card line under the name: designation, then university.
   const members = r
     .refs(n, "field_faculty_data")
     .map((p) => ({
       name: r.text(p, "field_main_title"),
-      designation: [r.text(p, "field_designation_details"), r.text(p, "field_university")].filter(Boolean).join(", "),
+      designation: r.text(p, "field_designation_details"),
+      // Topic / university on its own (purple) line, as on the built-in cards.
+      role: r.text(p, "field_university") || undefined,
     }))
     .filter((m) => m.name);
   return {
