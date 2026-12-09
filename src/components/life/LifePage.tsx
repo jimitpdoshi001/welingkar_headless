@@ -10,6 +10,7 @@ import { StickyInPageNav } from "@/components/campus/StickyInPageNav/StickyInPag
 import { LifeCarousel } from "./LifeCarousel/LifeCarousel";
 import { LifeGallery } from "./LifeGallery";
 import { SafeHtml } from "@/components/SafeHtml/SafeHtml";
+import { ClampText } from "./ClampText/ClampText";
 import { DirectorMessage } from "@/components/campus/DirectorMessage";
 import styles from "./LifePage.module.scss";
 
@@ -122,7 +123,7 @@ export function LifePage({ data }: { data: LifeData }) {
                   />
                   <div className={styles.featureBody}>
                     <h3>{c.title}</h3>
-                    <p>{c.body}</p>
+                    <ClampText text={c.body} />
                   </div>
                 </article>
               ))}
