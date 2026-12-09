@@ -269,7 +269,7 @@ export const EXTENDED_FACULTY: ExtendedFacultyPage[] = [
         "designation": "Software Engineer at MongoDB, Full Stack Developer, Blockchain Enthusiast"
       },
       {
-        "name": "Mr. Harmeet Singh Kapoor",
+        "name": "Mr. Harmeet Kapoor",
         "designation": "AGM Supply Chain at L'Oréal"
       },
       {
@@ -301,7 +301,7 @@ export const EXTENDED_FACULTY: ExtendedFacultyPage[] = [
         "designation": "Om Sai Nirmalya Nirmulan Kendra"
       },
       {
-        "name": "Ms. Laxmi Maria Jenkins",
+        "name": "Ms. Laxmi Jenkins",
         "designation": "Partner Vigil Juris, Co-founder International Legal Alliance"
       },
       {
@@ -378,7 +378,7 @@ export const EXTENDED_FACULTY: ExtendedFacultyPage[] = [
         "role": "SG Analytics"
       },
       {
-        "name": "Dr. Prathaap B Rao",
+        "name": "Dr. Prathaap Rao",
         "designation": "Social entrepreneur, Trainer",
         "role": "GroundReality Enterprises Pvt. Ltd"
       },
@@ -401,7 +401,7 @@ export const EXTENDED_FACULTY: ExtendedFacultyPage[] = [
         "designation": "Communication Coach, Behavioral Skill Trainer, OD Consultant"
       },
       {
-        "name": "Prof. Deepa B Udasi",
+        "name": "Prof. Deepa Udasi",
         "designation": "Learning & Development Professional, Corporate Trainer"
       },
       {
@@ -705,8 +705,8 @@ export const EXTENDED_FACULTY: ExtendedFacultyPage[] = [
         "designation": "Independent consultant - Business analytics, Visiting faculty"
       },
       {
-        "name": "Prof. Yogini Amar Kanhere",
-        "designation": "Prof. Yogini Amar Kanhere"
+        "name": "Prof. Yogini Kanhere",
+        "designation": "Prof. Yogini Kanhere"
       },
       {
         "name": "Prof. Nirmala S.V",
