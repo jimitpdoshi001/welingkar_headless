@@ -43,30 +43,7 @@ $cream: #fdf8f0;
 }
 
 
-.testimonials {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-  @include respond-to(tab) { grid-template-columns: 1fr; }
-}
 
-.quote {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2.4rem;
-  margin: 0;
-  padding: 3.2rem;
-  border-radius: 2rem;
-  background: $cream;
-  :global(html[data-theme="dark"]) & { background: var(--color-light); }
-  blockquote { margin: 0; font-size: 1.6rem; line-height: 1.4; font-style: italic; }
-  blockquote p + p { margin-top: 1.2rem; }
-  figcaption { display: flex; align-items: center; gap: 1.6rem; font-size: 1.4rem; }
-  figcaption img { width: 6.4rem; height: 6.4rem; border-radius: 50%; object-fit: cover; object-position: top; }
-  figcaption span { display: flex; flex-direction: column; }
-  figcaption strong { font-size: 1.8rem; }
-}
 
 // Activities: one list per bullet (for Show more); keep bullet spacing tight.
 .activities ul { margin-bottom: 0.8rem; }
