@@ -319,32 +319,47 @@ $cream: #fdf8f0;
 .mapLink { cursor: pointer; rect { transition: fill 0.2s ease; } }
 a:hover > .mapLink rect, a:focus-visible > .mapLink rect { fill: #6b4c86; }
 
-/* ---------- Mumbai | Bengaluru campus tabs ---------- */
+/* ---------- Mumbai | Bengaluru campus tabs (home "What We Offer" style) ---------- */
+.headControls {
+  display: flex;
+  align-items: center;
+  gap: 3.6rem;
+  flex-shrink: 0;
+  @include respond-to(mobile) { width: 100%; justify-content: space-between; gap: 1.6rem; }
+}
+
+.alliancesTabs { justify-content: flex-end; margin-bottom: 2.4rem; }
+
 .campusTabs {
   display: flex;
-  gap: 1rem;
-  margin: 1.6rem 0 2rem;
+  align-items: center;
+  gap: 2.8rem;
 }
 
 .campusTab,
 .campusTabActive {
-  padding: 0.8rem 2.4rem;
-  border: 1px solid $purple;
-  border-radius: 10rem;
-  font: inherit;
+  position: relative;
+  padding: 0 0 0.6rem;
+  background: none;
+  border: 0;
+  font-family: inherit;
   font-size: 1.6rem;
-  font-weight: 600;
+  color: var(--color-gray);
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.campusTab {
-  background: transparent;
-  color: $purple;
-  &:hover { background: rgba($purple, 0.08); }
+  transition: color 0.25s ease;
+  &:hover { color: var(--color-primary); }
 }
 
 .campusTabActive {
-  background: $purple;
-  color: #fff;
+  color: var(--color-primary);
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--color-primary);
+  }
 }

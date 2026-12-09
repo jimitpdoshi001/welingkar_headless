@@ -40,10 +40,13 @@ function CardSection({
       <div className={`container ${styles.cardHead}`}>
         <div>
           <h2 className={styles.heading}>{heading}</h2>
-          <CampusTabBar />
           <p className={styles.sectionBody}>{body}</p>
         </div>
-        <ScrollArrows targetId={id} />
+        {/* Tabs + arrows on the right, as in the home "What We Offer" section. */}
+        <div className={styles.headControls}>
+          <CampusTabBar />
+          <ScrollArrows targetId={id} />
+        </div>
       </div>
       <div className={styles.track}>
         <ul id={id} className={styles.scrollRow}>
@@ -85,7 +88,6 @@ function Alliances({ data }: { data: WeGlobalData["alliances"] }) {
     <section className={`container ${styles.alliances}`}>
       <div className={styles.alliancesText}>
         <h2 className={styles.heading}>{data.heading}</h2>
-        <CampusTabBar />
         <div className={styles.body}>
           {data.paragraphs.map((p) => (
             <p key={p.slice(0, 40)}>{p}</p>
@@ -93,6 +95,7 @@ function Alliances({ data }: { data: WeGlobalData["alliances"] }) {
         </div>
       </div>
       <div className={styles.contacts}>
+        <CampusTabBar className={styles.alliancesTabs} />
         {data.contacts.map((c) => (
           <div key={c.id} className={styles.contactCard}>
             <h3>{c.name}</h3>
