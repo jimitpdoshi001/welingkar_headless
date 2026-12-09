@@ -26,7 +26,11 @@ export type WeGlobalData = {
   engagements: { heading: string; body: string; items: WgCard[] };
   learning: { heading: string; body: string; items: WgCard[] };
   buddy: { heading: string; body: string };
+  /** Bengaluru content for the campus-tabbed sections; null until its Drupal node exists. */
+  bengaluru?: WgCampusSections | null;
 };
+
+export type WgCampusSections = Pick<WeGlobalData, "alliances" | "engagements" | "learning">;
 
 const WGI = {
   hero: "/weglobal/hero.webp",
