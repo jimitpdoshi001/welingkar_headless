@@ -1,5 +1,6 @@
 import { LIFE, LIFE_BENGALURU, type LifeData } from "@/lib/life/life-data";
 import { absoluteDrupalUrl } from "../jsonapi";
+import { sanitizeCmsHtml } from "@/lib/security/sanitize-html";
 import { getNodeReader, or, type NodeReader } from "../node-page";
 
 const INCLUDE = [
@@ -38,6 +39,13 @@ async function getLife(nid: number, base: LifeData): Promise<LifeData> {
   if (!r) return base;
   const n = r.node;
   const banner = r.refs(n, "field_banner")[0];
+  // Sanitized rich text of a node field (undefined when empty).
+  const rich = (f: string) => {
+    const v = (n.attributes as Record<string, unknown>)[f] as { value?: string } | string | undefined;
+    const html = sanitizeCmsHtml(typeof v === "string" ? v : (v?.value ?? "")).trim();
+    return html.replace(/<[^>]*>|&nbsp;|\s/g, "") ? html : undefined;
+  };
+  const happeningLink = r.link(n, "field_happening_now_link");
 
   // Intro: the last paragraph is the highlighted line.
   const intro = r.paras(n, "field_description");
@@ -101,6 +109,9 @@ async function getLife(nid: number, base: LifeData): Promise<LifeData> {
       heading: or(r.text(n, "field_campus_title"), base.campus.heading),
       subtitle: or(r.paras(n, "field_campus_description").join(" "), base.campus.subtitle),
       cards: or(cards, base.campus.cards),
+      topHeading: r.text(n, "field_campus_top_title") || undefined,
+      topHtml: rich("field_campus_top_description"),
+      tagline: r.text(n, "field_campus_sub_description") || undefined,
     },
     facilities: {
       heading: or(r.text(fac, "field_main_title"), base.facilities.heading),
@@ -118,6 +129,8 @@ async function getLife(nid: number, base: LifeData): Promise<LifeData> {
       heading: or(r.text(n, "field_run_by_students_title"), base.cells.heading),
       body: or(r.paras(n, "field_run_by_students_descriptio").join("\n"), base.cells.body),
       items: or(cells, base.cells.items),
+      bodyHtml: rich("field_run_by_students_descriptio"),
+      label: r.text(n, "field_run_by_students_sub_descri") || undefined,
     },
     gallery: {
       ...base.gallery,
@@ -131,6 +144,7 @@ async function getLife(nid: number, base: LifeData): Promise<LifeData> {
       heading: or(r.text(n, "field_happening_now_title"), base.happening.heading),
       subtitle: or(r.paras(n, "field_happening_now_description").join(" "), base.happening.subtitle),
       events: or(events, base.happening.events),
+      cta: happeningLink.href ? { label: or(happeningLink.title, base.happening.cta.label), href: happeningLink.href } : base.happening.cta,
     },
     ideas: {
       heading: or(r.text(n, "field_ideas_from_the_people_titl"), base.ideas.heading),
@@ -138,7 +152,11 @@ async function getLife(nid: number, base: LifeData): Promise<LifeData> {
       note: or(r.paras(n, "field_contact_details").join(" "), base.ideas.note),
       stories: or(stories, base.ideas.stories),
     },
-    students: { heading: or(r.text(n, "field_current_students_title"), base.students.heading), items: or(students, base.students.items) },
+    students: {
+      heading: or(r.text(n, "field_current_students_title"), base.students.heading),
+      items: or(students, base.students.items),
+      descriptionHtml: rich("field_current_students_descripti"),
+    },
   };
 }
 

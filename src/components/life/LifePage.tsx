@@ -9,6 +9,8 @@ import type { LifeData } from "@/lib/life/life-data";
 import { StickyInPageNav } from "@/components/campus/StickyInPageNav/StickyInPageNav";
 import { LifeCarousel } from "./LifeCarousel/LifeCarousel";
 import { LifeGallery } from "./LifeGallery";
+import { SafeHtml } from "@/components/SafeHtml/SafeHtml";
+import { DirectorMessage } from "@/components/campus/DirectorMessage";
 import styles from "./LifePage.module.scss";
 
 export function LifePage({ data }: { data: LifeData }) {
@@ -94,7 +96,18 @@ export function LifePage({ data }: { data: LifeData }) {
 
           {/* Campus feature cards: 400 x 500, glass caption; hover turns the card purple. */}
           <section className={`container ${styles.campus}`}>
-            <h2 className={styles.heading}>{data.campus.heading}</h2>
+            {data.campus.topHeading ? (
+              <div className={styles.campusTop}>
+                <h2 className={styles.heading}>{data.campus.topHeading}</h2>
+                {data.campus.topHtml ? <SafeHtml html={data.campus.topHtml} className={styles.richSub} /> : null}
+              </div>
+            ) : null}
+            {data.campus.topHeading ? (
+              <h3 className={styles.campusName}>{data.campus.heading}</h3>
+            ) : (
+              <h2 className={styles.heading}>{data.campus.heading}</h2>
+            )}
+            {data.campus.tagline ? <p className={styles.tagline}>{data.campus.tagline}</p> : null}
             <p className={styles.sub}>{data.campus.subtitle}</p>
             <div className={styles.cardGrid}>
               {data.campus.cards.map((c) => (
@@ -173,14 +186,19 @@ export function LifePage({ data }: { data: LifeData }) {
             <div className={`container ${styles.cellsInner}`}>
               <div className={styles.cellsIntro}>
                 <h2 className={styles.headingLight}>{data.cells.heading}</h2>
-                {data.cells.body.split("\n").map((para, i) => (
-                  <p
-                    key={i}
-                    className={styles.cellsBody}>
-                    {para}
-                  </p>
-                ))}
+                {data.cells.bodyHtml ? (
+                  <DirectorMessage html={data.cells.bodyHtml} className={styles.cellsRich} wordBudget={60} />
+                ) : (
+                  data.cells.body.split("\n").map((para, i) => (
+                    <p
+                      key={i}
+                      className={styles.cellsBody}>
+                      {para}
+                    </p>
+                  ))
+                )}
               </div>
+              {data.cells.label ? <h3 className={styles.cellsLabel}>{data.cells.label}</h3> : null}
               <div className={styles.cellGrid}>
                 {data.cells.items.map((c) => (
                   <div
@@ -276,6 +294,7 @@ export function LifePage({ data }: { data: LifeData }) {
           <section className={`${styles.students}`}>
             <div className="container">
               <h2 className={styles.heading}>{data.students.heading}</h2>
+              {data.students.descriptionHtml ? <SafeHtml html={data.students.descriptionHtml} className={styles.richSub} /> : null}
               <div className={styles.studentGrid}>
                 {data.students.items.map((s) => (
                   <div
