@@ -128,7 +128,7 @@
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 74.6rem;
+    height: 86rem; // tall enough that the main gate sits above the cards
     z-index: -1;
     background:
       linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 0%) 27.7%),
@@ -137,7 +137,7 @@
   }
 
   // New design: 4 glass cards in one row, overlapping the bottom of the photo.
-  .accredGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; margin-top: 29rem; }
+  .accredGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; margin-top: 44rem; }
   .accredItem {
     min-height: 35rem;
     padding: 4rem 1.2rem 3rem;
