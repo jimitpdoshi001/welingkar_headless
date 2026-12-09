@@ -3,22 +3,13 @@
 $band: #b04535; // Bengaluru terracotta (WeResearch Bengaluru)
 $cream: #fdf8f0;
 
-.intro { padding-bottom: 2rem; }
+
 
 .block {
   padding-block: 4.8rem;
   @include respond-to(mobile) { padding-block: 3.2rem; }
 }
 
-.bullets {
-  margin: 0;
-  padding-left: 2rem;
-  list-style: disc;
-  font-size: 1.6rem;
-  line-height: 1.4;
-  li + li { margin-top: 1rem; }
-  li::marker { color: $band; }
-}
 
 .team { grid-template-columns: repeat(3, minmax(0, 26rem)); }
 
@@ -28,17 +19,6 @@ $cream: #fdf8f0;
   padding: 2.4rem 0;
 }
 
-.year + .year { margin-top: 3.2rem; }
-.yearLabel {
-  display: inline-block;
-  margin: 0 0 1.6rem;
-  padding: 0.4rem 1.6rem;
-  border-radius: 10rem;
-  background: $band;
-  color: var(--color-white);
-  font-size: 1.8rem;
-  font-weight: 700;
-}
 
 .students {
   display: grid;
@@ -62,17 +42,6 @@ $cream: #fdf8f0;
   span { margin-top: 0.8rem; font-size: 1.6rem; }
 }
 
-.events {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3.2rem 2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  @include respond-to(mobile) { grid-template-columns: 1fr; }
-  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 2rem; }
-  p { margin: 1.2rem 0 0; font-size: 1.8rem; font-weight: 600; }
-}
 
 .testimonials {
   display: grid;
@@ -98,3 +67,6 @@ $cream: #fdf8f0;
   figcaption span { display: flex; flex-direction: column; }
   figcaption strong { font-size: 1.8rem; }
 }
+
+// Activities: one list per bullet (for Show more); keep bullet spacing tight.
+.activities ul { margin-bottom: 0.8rem; }
