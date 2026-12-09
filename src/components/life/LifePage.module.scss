@@ -170,3 +170,6 @@ $purple-hover: rgba(107, 76, 134, 0.9);
 .visitSub { font-size: 1.6rem; color: var(--color-white); margin-bottom: 3.2rem; }
 .visitCtas { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.1rem; }
 .visit .outlineBtn { min-width: 19.3rem; }
+
+// Drupal rich text in section subtitles: keep paragraphs and bold.
+.richText { p { margin: 0 0 1rem; &:last-child { margin-bottom: 0; } } strong, b { font-weight: 700; } }

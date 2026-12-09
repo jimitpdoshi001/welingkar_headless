@@ -225,7 +225,11 @@ export function LifePage({ data }: { data: LifeData }) {
                 header={
                   <div>
                     <h2 className={styles.heading}>{data.happening.heading}</h2>
-                    <p className={styles.subTight}>{data.happening.subtitle}</p>
+                    {data.happening.subtitleHtml ? (
+                      <DirectorMessage html={data.happening.subtitleHtml} className={`${styles.subTight} ${styles.richText}`} wordBudget={45} />
+                    ) : (
+                      <p className={styles.subTight}>{data.happening.subtitle}</p>
+                    )}
                   </div>
                 }>
                 {data.happening.events.map((e) => (
@@ -263,7 +267,11 @@ export function LifePage({ data }: { data: LifeData }) {
                 header={
                   <div>
                     <h2 className={styles.heading}>{data.ideas.heading}</h2>
-                    <p className={styles.subTight}>{data.ideas.subtitle}</p>
+                    {data.ideas.subtitleHtml ? (
+                      <DirectorMessage html={data.ideas.subtitleHtml} className={`${styles.subTight} ${styles.richText}`} wordBudget={45} />
+                    ) : (
+                      <p className={styles.subTight}>{data.ideas.subtitle}</p>
+                    )}
                   </div>
                 }>
                 {data.ideas.stories.map((s) => (

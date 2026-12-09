@@ -184,6 +184,8 @@ export async function withCampusContent(nid: number, base: CampusData): Promise<
       ...base.life,
       heading: or(r.text(n, "field_life_at_weschool_title"), base.life.heading),
       body: or(r.paras(n, "field_life_at_weschool_descripti").join(" "), base.life.body),
+      // Rich text as entered in Drupal (bold, paragraphs); plain body is the fallback.
+      bodyHtml: richHtml("field_life_at_weschool_descripti") || undefined,
       cta: moreLink("field_external_url", base.life.cta),
     },
     infrastructure: {
