@@ -133,19 +133,35 @@
     background:
       linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 0%) 27.7%),
       linear-gradient(to top, #fff 24.4%, rgb(255 255 255 / 0%) 44.9%),
-      url("/about/accreditations-mumbai-campus.webp") center 60% / cover no-repeat;
+      url("/about/accreditations-mumbai-campus.webp") center bottom / cover no-repeat;
   }
 
-  .accredGrid { margin-top: 32rem; }
-  .accredItem { background: var(--color-white); }
+  // New design: 4 glass cards in one row, overlapping the bottom of the photo.
+  .accredGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; margin-top: 29rem; }
+  .accredItem {
+    min-height: 35rem;
+    padding: 4rem 1.2rem 3rem;
+    border: 1px solid rgb(255 255 255 / 44%);
+    border-radius: 3rem;
+    background: linear-gradient(180deg, rgb(255 255 255 / 70%) 0%, #fff 30%);
+    -webkit-backdrop-filter: blur(1.25rem);
+    backdrop-filter: blur(1.25rem);
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / 8%);
+  }
+  .accredLogo { height: 7.2rem; max-width: 12rem; margin-bottom: 3.2rem; }
+  .accredText, .accredText p { font-size: 1.4rem; line-height: 1.25; color: var(--color-black); }
+  .accredText {
+    strong, b, h3, h4 { display: block; font-size: 1.6rem; font-weight: 600; margin-bottom: 0.8rem; }
+  }
 
   @include respond-to(tab) {
     &::before { height: 56rem; }
-    .accredGrid { margin-top: 20rem; }
+    .accredGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20rem; }
   }
   @include respond-to(mobile) {
     &::before { height: 36rem; }
-    .accredGrid { margin-top: 14rem; }
+    .accredGrid { grid-template-columns: 1fr; margin-top: 14rem; }
+    .accredItem { min-height: 0; padding: 3rem 2rem; }
   }
 }
 
