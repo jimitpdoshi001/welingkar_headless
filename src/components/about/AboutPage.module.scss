@@ -159,7 +159,14 @@
     .accredGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20rem; }
   }
   @include respond-to(mobile) {
-    &::before { height: 36rem; }
+    &::before {
+      height: 36rem;
+      // Figma 3869:180: mobile crop of the Mumbai campus photo.
+      background:
+        linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 0%) 27.7%),
+        linear-gradient(to top, #fff 24.4%, rgb(255 255 255 / 0%) 44.9%),
+        url("/about/accreditations-mumbai-mobile.webp") center bottom / cover no-repeat;
+    }
     .accredGrid { grid-template-columns: 1fr; margin-top: 14rem; }
     .accredItem { min-height: 0; padding: 3rem 2rem; }
   }
