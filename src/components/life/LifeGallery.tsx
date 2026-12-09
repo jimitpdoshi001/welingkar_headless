@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { LifeData } from "@/lib/life/life-data";
+import { DirectorMessage } from "@/components/campus/DirectorMessage";
 import styles from "./LifePage.module.scss";
 
 /**
@@ -20,9 +21,13 @@ export function LifeGallery({ gallery }: { gallery: LifeData["gallery"] }) {
       <div className={`container ${styles.galleryHead}`}>
         <div className={styles.galleryHeadText}>
           <h2 className={styles.headingLight}>{gallery.heading}</h2>
-          <p className={styles.sectionBodyLight}>
-            {gallery.subtitle[0]} {gallery.subtitle[1]}
-          </p>
+          {gallery.subtitleHtml ? (
+            <DirectorMessage html={gallery.subtitleHtml} className={`${styles.sectionBodyLight} ${styles.richText}`} wordBudget={45} />
+          ) : (
+            <p className={styles.sectionBodyLight}>
+              {gallery.subtitle[0]} {gallery.subtitle[1]}
+            </p>
+          )}
         </div>
         <Link
           href={gallery.cta.href}

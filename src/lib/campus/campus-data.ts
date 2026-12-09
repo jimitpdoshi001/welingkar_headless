@@ -36,7 +36,7 @@ export type CampusData = {
   // the section top (120px above the heading).
   weresearch: { heading: string; description: string; image: string; imageBox: { top: number; left: number; width: number; height: number }; cta: CampusCta };
   world: { heading: string; image: string; caption: string; videoUrl: string };
-  life: { heading: string; body: string; image: string; cta: CampusCta };
+  life: { heading: string; body: string; bodyHtml?: string; image: string; cta: CampusCta };
   infrastructure: { heading: string; description: string; cards: CampusCard[] };
   accommodation: { heading: string; description: string; cards: CampusCard[] };
   /** descriptionHtml: Drupal rich text under the heading (sanitized). */

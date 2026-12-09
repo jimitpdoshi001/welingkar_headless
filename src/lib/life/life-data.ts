@@ -26,9 +26,9 @@ export type LifeData = {
   address: { heading: string; text: string; tel: string; mapQuery: string };
   /** bodyHtml: Drupal rich text (Show more/less); label: line above the cell grid. */
   cells: { heading: string; body: string; image: string; items: LifeCell[]; bodyHtml?: string; label?: string };
-  gallery: { heading: string; subtitle: [string, string]; filters: string[]; cta: { label: string; href: string }; images: string[] };
-  happening: { heading: string; subtitle: string; events: LifeEvent[]; cta: { label: string; href: string } };
-  ideas: { heading: string; subtitle: string; note: string; stories: LifeStory[] };
+  gallery: { heading: string; subtitle: [string, string]; subtitleHtml?: string; filters: string[]; cta: { label: string; href: string }; images: string[] };
+  happening: { heading: string; subtitle: string; subtitleHtml?: string; events: LifeEvent[]; cta: { label: string; href: string } };
+  ideas: { heading: string; subtitle: string; subtitleHtml?: string; note: string; stories: LifeStory[] };
   students: { heading: string; items: LifeCell[]; descriptionHtml?: string };
   visit: { heading: string; subtitle: string; primary: { label: string; href: string }; secondary: { label: string; href: string } };
 };

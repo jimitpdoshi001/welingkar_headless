@@ -16,6 +16,7 @@ import { RecruiterLogos } from "./RecruiterLogos/RecruiterLogos";
 import { FacultyGrid } from "@/components/paragraphs/FacultyGrid/FacultyGrid";
 import { VideoPopup } from "./VideoPopup/VideoPopup";
 import type { CampusData } from "@/lib/campus/campus-data";
+import { SafeHtml } from "@/components/SafeHtml/SafeHtml";
 import styles from "./CampusPage.module.scss";
 
 /** `mentors`: live Drupal faculty for the campus; the Mentors block is hidden when empty. */
@@ -304,7 +305,11 @@ export function CampusPage({ data, mentors }: { data: CampusData; mentors: { cat
             <div className={`container ${styles.lifeInner}`}>
               <h2 className={styles.lifeHeading}>{data.life.heading}</h2>
               <div className={styles.lifeCard}>
-                <p className={styles.lifeBody}>{data.life.body}</p>
+                {data.life.bodyHtml ? (
+                  <SafeHtml html={data.life.bodyHtml} className={`${styles.lifeBody} ${styles.lifeRich}`} />
+                ) : (
+                  <p className={styles.lifeBody}>{data.life.body}</p>
+                )}
                 <Link
                   href={data.life.cta.href}
                   className={`btn accent ${styles.smallBtn}`}>
