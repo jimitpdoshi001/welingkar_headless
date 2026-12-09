@@ -77,6 +77,14 @@ export function LifePage({ data }: { data: LifeData }) {
             </div>
           </section>
 
+          {/* "Two campuses" intro: above the campus tabs (client request). */}
+          {data.campus.topHeading ? (
+            <section className={`container ${styles.campusTop} ${styles.campusTopAbove}`}>
+              <h2 className={styles.heading}>{data.campus.topHeading}</h2>
+              {data.campus.topHtml ? <SafeHtml html={data.campus.topHtml} className={styles.richSub} /> : null}
+            </section>
+          ) : null}
+
           {/* Campus tabs (Figma 1477:131): docks under the header once scrolled past. */}
           <StickyInPageNav
             className={styles.tabsBar}
@@ -96,12 +104,6 @@ export function LifePage({ data }: { data: LifeData }) {
 
           {/* Campus feature cards: 400 x 500, glass caption; hover turns the card purple. */}
           <section className={`container ${styles.campus}`}>
-            {data.campus.topHeading ? (
-              <div className={styles.campusTop}>
-                <h2 className={styles.heading}>{data.campus.topHeading}</h2>
-                {data.campus.topHtml ? <SafeHtml html={data.campus.topHtml} className={styles.richSub} /> : null}
-              </div>
-            ) : null}
             {data.campus.topHeading ? (
               <h3 className={styles.campusName}>{data.campus.heading}</h3>
             ) : (

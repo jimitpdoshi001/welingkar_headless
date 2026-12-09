@@ -120,21 +120,31 @@
 // white at the top and over the lower part where the cards sit.
 .accredSection {
   position: relative;
-  // Figma: photo 746px tall at the top of the section, white fade top and bottom.
-  background:
-    linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 0%) 27.7%) top / 100% 74.6rem no-repeat,
-    linear-gradient(to top, #fff 24.4%, rgb(255 255 255 / 0%) 44.9%) top / 100% 74.6rem no-repeat,
-    url("/about/accreditations-mumbai.webp") center bottom / cover no-repeat;
-  background-size: 100% 74.6rem, 100% 74.6rem, 100% 74.6rem;
-  background-position: top, top, center top;
+  isolation: isolate;
+
+  // Figma: photo band at the top of the section with white fades top and bottom.
+  // A separate layer so the photo keeps its proportions (cover) instead of stretching.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 74.6rem;
+    z-index: -1;
+    background:
+      linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 0%) 27.7%),
+      linear-gradient(to top, #fff 24.4%, rgb(255 255 255 / 0%) 44.9%),
+      url("/about/accreditations-mumbai-campus.webp") center 60% / cover no-repeat;
+  }
 
   .accredGrid { margin-top: 32rem; }
   .accredItem { background: var(--color-white); }
 
-  @include respond-to(tab) { .accredGrid { margin-top: 20rem; } }
+  @include respond-to(tab) {
+    &::before { height: 56rem; }
+    .accredGrid { margin-top: 20rem; }
+  }
   @include respond-to(mobile) {
-    background-size: 100% 36rem, 100% 36rem, cover;
-    background-size: 100% 36rem;
+    &::before { height: 36rem; }
     .accredGrid { margin-top: 14rem; }
   }
 }
