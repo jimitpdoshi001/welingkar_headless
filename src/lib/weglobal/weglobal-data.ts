@@ -43,6 +43,10 @@ const WGI = {
 const P = (x: number, y: number): [number, number] => [x - 100, y - 1522];
 const box = (x: number, y: number, w: number, h: number) => ({ x: x - 100, y: y - 1522, w, h });
 
+// Map-artboard coordinates (no Figma frame offset) for partners added after the Figma design.
+const V = (x: number, y: number): [number, number] => [x, y];
+const vbox = (x: number, y: number, w: number, h: number) => ({ x, y, w, h });
+
 const PARTNERS: WgPartner[] = [
   { id: "berlin", title: "Berlin, Germany", lines: ["Steinbeis School of Management", "& Innovation GmbH, IEC & BSCL"], box: box(743.88, 1522, 198.85, 62.37), path: [P(809.86, 1584.37), P(809.86, 1760.62)], dot: P(810.31, 1761.07), href: "https://www.steinbeis-next.de/" },
   { id: "stuttgart", title: "Stuttgart, Germany", lines: ["Stuttgart Media University", "(Hochschule der Medien)"], box: box(999.72, 1540.98, 165.41, 62.37), path: [P(999.72, 1575.33), P(971.7, 1575.33), P(971.7, 1622.33), P(820.66, 1622.33), P(820.66, 1760.62)], dot: P(821.16, 1761.07), href: "https://www.hdm-stuttgart.de/en" },
@@ -54,6 +58,11 @@ const PARTNERS: WgPartner[] = [
   { id: "uniqlo", title: "Uniqlo, India", lines: ["Uniqlo India"], box: box(839.64, 2010.99, 111.18, 48.81), path: [P(878.5, 2010.99), P(878.5, 1927.83), P(907.43, 1927.83)], dot: P(908.78, 1928.29), href: "https://www.uniqlo.com/in/en/" },
   { id: "sogang", title: "Sogang, South Korea", lines: ["Sogang University"], box: box(1144.95, 1818.47, 162.7, 48.81), path: [P(1144.95, 1842.5), P(1124, 1842.5)], dot: P(1123.95, 1843.57), href: "https://wwwe.sogang.ac.kr/" },
   { id: "thammasat", title: "Thammasat, Thailand", lines: ["Thammasat University"], box: box(1115, 1945.5, 180, 48), path: [P(1115.42, 1968.51), P(999.72, 1968.51)], dot: P(995.66, 1968.96), href: "https://www.tbs.tu.ac.th/en/aboutus/thammasat-business-school/" },
+  // Added from the live site's partner list (positions placed by hand, not from Figma).
+  { id: "sweden", title: "Västerås, Sweden", lines: ["Mälardalen University"], box: vbox(250, 60, 150, 48.81), path: [V(400, 84), V(690, 84), V(690, 205)], dot: V(690, 205), href: "https://www.mdh.se/?l=en_UK" },
+  { id: "netherlands", title: "Netherlands", lines: ["VHL University of", "Applied Sciences"], box: vbox(230, 145, 140, 62.37), path: [V(370, 174), V(672, 174), V(672, 226)], dot: V(672, 226), href: "https://www.vhluas.com/" },
+  { id: "canada", title: "Edmonton, Canada", lines: ["MacEwan College"], box: vbox(40, 100, 150, 48.81), path: [V(190, 124), V(215, 124), V(215, 225)], dot: V(215, 225), href: "https://www.macewan.ca/wcm/index.htm" },
+  { id: "japan", title: "Japan", lines: ["Indobox"], box: vbox(1060, 362, 100, 48.81), path: [V(1060, 386), V(1040, 386), V(1040, 352)], dot: V(1040, 352), href: "https://indobox.co.jp/?page_id=80" },
 ];
 
 export const WEGLOBAL: WeGlobalData = {
