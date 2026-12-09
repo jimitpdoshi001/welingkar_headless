@@ -267,6 +267,18 @@ const DRUPAL_CATEGORY_TO_PROGRAM: Record<string, string> = {
   librarian: "librarian",
 };
 
+/** Bengaluru Deans, in the order the client set for the campus page (names as in Drupal). */
+const BENGALURU_DEAN_ORDER = [
+  "Prof. Savitha G R",
+  "Prof. Jai Raj Nair",
+  "Mr. Prakash Unakal",
+  "Dr. RA Dakshina Murthy",
+  "Prof. D N Murthy",
+  "Prof. Anuradha Mahesh",
+  "Prof. Hema Doreswamay",
+  "Prof. Sonia Mehrotra",
+];
+
 /**
  * Bengaluru grid from the approved sheet: only listed people, in sheet order.
  * Tabs: Deans / Associate Deans / Faculty by designation (the Librarian sits only
@@ -328,6 +340,12 @@ function bengaluruGrid(all: FacultyRecord[], roleTabs = false, programOrder = fa
   // Campus page: same order as the program pages' "Program Faculty" (designation, then Drupal directory order).
   const pos = new Map(all.map((r, i) => [r.id, i]));
   if (programOrder) members.sort((a, b) => designationRank(a.designation) - designationRank(b.designation) || (pos.get(a.id) ?? 0) - (pos.get(b.id) ?? 0));
+  // Campus page: Deans in the client's sequence (9 Dec); anyone not listed keeps the order above.
+  if (programOrder) {
+    const deanPos = new Map(BENGALURU_DEAN_ORDER.map((name, i) => [nameKey(name), i]));
+    const rank = (m: FacultyMember) => deanPos.get(nameKey(m.name)) ?? BENGALURU_DEAN_ORDER.length;
+    members.sort((a, b) => rank(a) - rank(b)); // stable: ties keep their order
+  }
   const used = new Set(members.flatMap((m) => m.categorySlugs ?? []));
   const categories: FacultyCategory[] = [
     { id: "deans", name: "Dean", slug: "deans" },
