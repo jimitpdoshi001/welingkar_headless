@@ -7,6 +7,11 @@ import styles from "@/components/about/AboutPage.module.scss";
 
 type Year = { year: string; items: string[] };
 
+// Trophy icons from the About Us awards (Drupal), rotated across cards.
+const ICONS = [1, 2, 3, 4].map(
+  (n) => `/weresearch/cecd/award-trophy-${n}.webp`,
+);
+
 /** Same layout as the About Us "Honours & Achievements" section: year rail, big year, card track. */
 export function CecdAwards({
   heading,
@@ -61,8 +66,9 @@ export function CecdAwards({
             <ArrowRight width={7} height={10} />
           </button>
           <div className={styles.honoursTrack} ref={trackRef}>
-            {items.map((html) => (
+            {items.map((html, i) => (
               <article key={html.slice(0, 50)} className={styles.honourCard}>
+                <img src={ICONS[i % ICONS.length]} alt="" />
                 <SafeHtml
                   html={html}
                   className={`${styles.honourText} ${styles.rich}`}
