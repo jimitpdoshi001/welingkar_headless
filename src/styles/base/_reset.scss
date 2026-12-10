@@ -46,10 +46,20 @@ body {
   color: var(--color-text);
 }
 
-body {
-  // Safety net: stray full-bleed/overflowing content must never create a
-  // horizontal scrollbar. `clip` (not `hidden`) keeps the sticky header working.
-  overflow-x: clip;
+// Safety net: stray overflowing content (e.g. images scaled/shifted before their
+// reveal animation) must never let the page pan sideways. Set on <html> too:
+// iOS Safari ignores body overflow for the viewport. Older Safari lacks `clip`,
+// so `hidden` is the fallback (on <html> it still keeps the sticky header working).
+// Only <html> gets the `hidden` fallback: on <body> it would turn body into its own
+// scroll container (breaking window scroll and the sticky header).
+html {
+  overflow-x: hidden;
+}
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
 }
 
 ul,
