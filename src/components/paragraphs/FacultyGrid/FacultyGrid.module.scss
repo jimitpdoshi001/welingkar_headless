@@ -211,7 +211,7 @@
 // Fixed: top/left come from the button position (see FacultyGrid.tsx).
 .menu {
   position: fixed;
-  z-index: 20;
+  z-index: 99990; // portalled to <body>: above sticky bars and floating icons
   min-width: 28rem;
   max-height: 40rem;
   overflow-y: auto;
