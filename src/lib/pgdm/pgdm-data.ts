@@ -617,7 +617,7 @@ function makeData(campus: "Mumbai" | "Bengaluru"): PgdmData {
       },
     },
     community: {
-      heading: "Straight from Our Community",
+      heading: "Straight from Our Alumni",
       description:
         "There's something special about watching our students, recruiters and faculty come together. It's a big part of what pushes us to keep raising the bar on academic excellence. Hear it from our alumni in their own words.",
       cta: { label: "View All", href: "/testimonial" },
