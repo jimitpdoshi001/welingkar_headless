@@ -115,6 +115,21 @@
   flex-wrap: wrap;
   gap: 1.2rem;
   margin-top: 2.4rem;
+
+  // Mobile: the two policy buttons share one row in equal halves (text may wrap).
+  @include respond-to(mobile) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    > a {
+      justify-content: center;
+      min-width: 0;
+      padding-inline: 1.2rem;
+      text-align: center;
+      white-space: normal;
+    }
+  }
 }
 
 // "Student Initiatives": section heading above the first initiative, same band.

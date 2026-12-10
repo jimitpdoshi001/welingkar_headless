@@ -322,7 +322,11 @@ $gap: 3rem;
 @include respond-to(mobile) {
   // Program pages: smaller text so lines hold more words (less justify gap),
   // long quotes cut to 7 lines with a toggle.
+  // Each card keeps its own height: Show More grows only that card, not its neighbours
+  // (Swiper stretches every slide to the tallest one by default).
+  .compactMobile :global(.swiper-wrapper) { align-items: flex-start; }
   .compactMobile .slideCard {
+    height: auto;
     min-height: 0;
     padding: 3.2rem 2.4rem 2.8rem;
 
@@ -334,9 +338,9 @@ $gap: 3rem;
       -webkit-hyphens: auto;
     }
 
-    // 7 lines by height (not line-clamp, which adds "…" dots).
+    // 3 lines by height (not line-clamp, which adds "…" dots); Show More sits on the 4th line.
     .quoteClamp {
-      max-height: calc(1.5em * 7);
+      max-height: calc(1.5em * 3);
       overflow: hidden;
     }
 
