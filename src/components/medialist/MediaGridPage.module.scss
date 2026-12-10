@@ -84,7 +84,17 @@
   display: flex;
   flex-direction: column;
   border-left: 1px solid var(--color-light-gray);
-  @include respond-to(mobile) { position: static; }
+  // Mobile: years in one horizontal, swipeable row with an underline marker.
+  @include respond-to(mobile) {
+    position: static;
+    flex-direction: row;
+    gap: 2.4rem;
+    overflow-x: auto;
+    border-left: 0;
+    border-bottom: 1px solid var(--color-light-gray);
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
 }
 .railYear {
   display: flex;
@@ -104,6 +114,10 @@
   &:hover { color: var(--color-primary); }
 }
 .railYearActive { color: var(--color-primary); font-weight: 700; border-left-color: var(--color-primary); }
+@include respond-to(mobile) {
+  .railYear { flex-shrink: 0; margin: 0 0 -1px; padding: 0 0 0.8rem; border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .railYearActive { border-bottom-color: var(--color-primary); }
+}
 .eventsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); @include respond-to(tab) { grid-template-columns: repeat(2, minmax(0, 1fr)); } @include respond-to(mobile) { grid-template-columns: minmax(0, 1fr); } }
 // Same title height on every card; longer titles scroll inside.
 .eventTitle { height: 4.3rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 0.4rem; }

@@ -87,23 +87,43 @@ export function FacultyGrid({
   // Close the dropdown on an outside click or Escape.
   useEffect(() => {
     if (!menuOpen) return;
-    const onPointer = (event: MouseEvent) => {
+    const onPointer = (event: MouseEvent | TouchEvent) => {
       if (!dropdownRef.current?.contains(event.target as Node)) setMenuOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
-    // A fixed menu would drift from its button, so close it on any scroll or resize.
-    const close = () => setMenuOpen(false);
+    // A fixed menu would drift from its button, so close it once the page (or the tab
+    // row) really scrolls. Phones fire small scrolls on tap (address bar, momentum),
+    // and the menu scrolls its own list, so those must not close it.
+    const startY = window.scrollY;
+    const close = (event: Event) => {
+      const target = event.target as Node | null;
+      if (target && dropdownRef.current?.contains(target)) return; // the menu's own list
+      if (target === document || target === document.documentElement) {
+        if (Math.abs(window.scrollY - startY) < 40) return;
+      }
+      setMenuOpen(false);
+    };
+    const closeOnResize = () => setMenuOpen(false);
+    // Touch taps outside close it too (mousedown alone is unreliable on iOS).
     document.addEventListener("mousedown", onPointer);
+    document.addEventListener("touchstart", onPointer, { passive: true });
     document.addEventListener("keydown", onKey);
     window.addEventListener("scroll", close, { capture: true, passive: true });
-    window.addEventListener("resize", close);
+    // Width change only: phones resize the height while the address bar moves.
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth !== lastWidth) closeOnResize();
+      lastWidth = window.innerWidth;
+    };
+    window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("touchstart", onPointer);
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("scroll", close, { capture: true });
-      window.removeEventListener("resize", close);
+      window.removeEventListener("resize", onResize);
     };
   }, [menuOpen]);
 

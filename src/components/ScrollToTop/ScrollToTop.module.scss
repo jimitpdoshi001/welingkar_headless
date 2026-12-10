@@ -19,12 +19,12 @@
     gap: 1.4rem;
   }
 
-  // Mobile: rail on the right edge, starting just below the sticky header
-  // (69px), which otherwise covers the top button.
+  // Mobile: rail on the right edge, below the sticky header (70px) and the
+  // docked in-page tab bar on campus/program pages (57px), so it covers neither.
   @include respond-to(mobile) {
     right: 0.3rem;
     left: auto;
-    top: 8.5rem;
+    top: 14.5rem;
     transform: none;
     gap: 1.2rem;
   }

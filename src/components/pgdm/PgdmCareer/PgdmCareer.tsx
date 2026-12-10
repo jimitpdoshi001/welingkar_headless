@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { scrollRowByItems } from "@/util/scrollRowByItems";
 
 import { ArrowLeft, ArrowRight } from "@/assets/svg/Arrows";
 import { useScrollEdges } from "@/util/useScrollEdges";
@@ -20,9 +21,7 @@ export function PgdmCareer({ data }: { data: PgdmCareerData }) {
 
   // Mobile: the pill grid scrolls sideways (Figma mobile); arrows step one column.
   const scroll = (dir: 1 | -1) => {
-    const el = gridRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.75, behavior: "smooth" });
+    scrollRowByItems(gridRef.current, dir);
   };
 
   const current = data.tabs.find((t) => t.id === active) ?? data.tabs[0];

@@ -37,6 +37,8 @@
 
 // Arrows below the carousel, right-aligned (What We Offer arrow style).
 .nav {
+  // Auto-looping strip: arrows hidden on mobile (the logos keep moving on their own).
+  @include respond-to(mobile) { display: none !important; }
   display: flex;
   justify-content: flex-end;
   gap: 1.2rem;

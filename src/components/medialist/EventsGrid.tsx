@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import type { EventCity } from "@/lib/drupal/events";
 import styles from "./MediaGridPage.module.scss";
@@ -45,6 +45,16 @@ export function EventsGrid({ events }: { events: EventCard[] }) {
   const options = [...(hasArchive ? [ARCHIVE] : []), ...recentYears];
   // A pick this campus has no events for falls back to its newest year (or Archives when that is all it has).
   const year = yearPick && options.includes(yearPick) ? yearPick : (recentYears.at(-1) ?? (hasArchive ? ARCHIVE : ""));
+  // Mobile: the years form a horizontal row; keep the selected year in view.
+  const railRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const rail = railRef.current;
+    const active = rail?.querySelector<HTMLElement>("[aria-pressed='true']");
+    if (!rail || !active || rail.scrollWidth <= rail.clientWidth) return;
+    // Centre the active year: its position inside the row, minus half the free space.
+    const offset = active.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
+    rail.scrollTo({ left: offset - (rail.clientWidth - active.offsetWidth) / 2 });
+  }, [year]);
 
   // Archives: every event up to ARCHIVE_UNTIL, newest first (same order as the Drupal list).
   const filtered = events.filter((e) => e.city === campus && (year === ARCHIVE ? Number(e.year) <= ARCHIVE_UNTIL : e.year === year));
@@ -86,8 +96,9 @@ export function EventsGrid({ events }: { events: EventCard[] }) {
       </div>
 
       <div className={styles.eventsLayout}>
-        {/* Years stacked vertically: Archives (2020 and older), then 2021, 2022… */}
+        {/* Years: vertical rail (desktop) / horizontal row (mobile). Archives (2020 and older), then 2021, 2022… */}
         <nav
+          ref={railRef}
           className={styles.yearRail}
           aria-label="Year">
           {options.map((y) => (
