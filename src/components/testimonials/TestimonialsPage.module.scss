@@ -89,6 +89,8 @@
   scrollbar-width: none;
 
   &::-webkit-scrollbar { display: none; }
+  // Mobile: height follows the card in view (set in TestimonialsTabs), eased.
+  @include respond-to(mobile) { transition: height 0.3s ease; }
 }
 
 // Photo 611x398 left; cream panel 711x397 starts 50px under the photo's right edge.
@@ -155,6 +157,8 @@
     margin: -5rem 0 0;
     padding: 8.2rem 3.2rem 3.2rem;
   }
+  // Mobile: the box grows with its quote (no fixed minimum, no inner scroll).
+  @include respond-to(mobile) { min-height: 0; }
 }
 
 // Long alumni quotes scroll inside the panel instead of stretching the slide.
@@ -168,7 +172,7 @@
   scrollbar-width: thin;
 
   @include respond-to(tab) { max-height: 24rem; }
-  @include respond-to(mobile) { font-size: 1.8rem; }
+  @include respond-to(mobile) { max-height: none; overflow-y: visible; font-size: 1.8rem; }
 }
 
 .author {

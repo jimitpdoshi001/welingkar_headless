@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ScrollArrows } from "@/components/campus/ScrollArrows/ScrollArrows";
 import { VideoPopup } from "@/components/campus/VideoPopup/VideoPopup";
@@ -14,6 +14,39 @@ const imageSrc = (image: string) => (/^(https?:)?\//.test(image) ? image : `/tes
 export function TestimonialsTabs({ tabs }: { tabs: TestimonialTab[] }) {
   const [activeId, setActiveId] = useState(tabs[0]?.id);
   const active = tabs.find((t) => t.id === activeId) ?? tabs[0];
+  const trackRef = useRef<HTMLUListElement | null>(null);
+
+  // The row is as tall as its tallest card; on mobile (cards sized to their quote)
+  // that leaves a gap under short ones. Size the row to the card in view instead.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const mobile = window.matchMedia("(max-width: 767px)");
+    let frame = 0;
+    const fit = () => {
+      frame = 0;
+      if (!mobile.matches) return void (track.style.height = "");
+      const slides = Array.from(track.children) as HTMLElement[];
+      const index = Math.round(track.scrollLeft / (track.clientWidth || 1));
+      const slide = slides[Math.min(index, slides.length - 1)];
+      if (slide) track.style.height = `${slide.offsetHeight}px`;
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(fit);
+    };
+    fit();
+    track.addEventListener("scroll", queue, { passive: true });
+    const observer = new ResizeObserver(queue);
+    Array.from(track.children).forEach((c) => observer.observe(c));
+    observer.observe(track);
+    return () => {
+      track.removeEventListener("scroll", queue);
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+      track.style.height = "";
+    };
+  }, [activeId]);
+
   if (!active) return null;
   const trackId = `testimonials-${active.id}`;
 
@@ -39,7 +72,7 @@ export function TestimonialsTabs({ tabs }: { tabs: TestimonialTab[] }) {
         <ScrollArrows key={trackId} targetId={trackId} />
       </div>
 
-      <ul id={trackId} className={styles.track} role="tabpanel" aria-labelledby={`tab-${active.id}`}>
+      <ul ref={trackRef} id={trackId} className={styles.track} role="tabpanel" aria-labelledby={`tab-${active.id}`}>
         {active.items.map((item, i) => (
           <li key={`${item.name}-${i}`} className={styles.slide}>
             <div className={styles.media}>
