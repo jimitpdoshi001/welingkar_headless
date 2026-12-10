@@ -20,13 +20,8 @@ const AUTO_TEXT = "h1, h2, h3, h4, h5, h6, p, li, blockquote, a.btn, .btn, butto
 // <picture> is inline, so a clip reveal on it never resolves: animate its <img> instead.
 const AUTO_MEDIA = "img, video";
 
-// Phones/tablets: one light tween per block keeps scrolling smooth. Measured on a
-// throttled phone, per-line text + clip/zoom image reveals caused most dropped frames.
+// Phones/tablets: no scroll-in animations, so scrolling stays smooth.
 const LITE_QUERY = "(max-width: 1023px)";
-const LITE_DURATION = 0.6;
-// Clip/zoom reveals repaint the whole image every frame; a fade is composited only.
-const liteTween = (from: gsap.TweenVars, to: gsap.TweenVars) =>
-  "clipPath" in from ? { from: { opacity: 0 }, to: { opacity: 1 } } : { from, to };
 
 function tagAutoReveal(scope: HTMLElement) {
   scope.querySelectorAll<HTMLElement>("[data-auto-reveal]").forEach((root) => {
@@ -138,11 +133,11 @@ export function ScrollAnimationProvider({
     if (!targetScope) return;
 
     const lite = window.matchMedia(LITE_QUERY).matches;
-    // Lite mode skips auto-reveal tagging: text and media inside auto-reveal roots
-    // show immediately; hand-tagged / Drupal animations still run (lighter).
     if (!lite) tagAutoReveal(targetScope);
 
-    if (prefersReducedMotion) {
+    // Phones/tablets: no scroll-in tweens at all (same path as reduced motion).
+    // Real-device video showed stutters while ScrollTrigger re-measured mid-scroll.
+    if (prefersReducedMotion || lite) {
       // In reduced motion mode, show elements immediately without animation
       counterCleanupRef.current?.();
       counterCleanupRef.current = null;
@@ -216,13 +211,12 @@ export function ScrollAnimationProvider({
 
         // For each group, create a single GSAP tween with native stagger support
         groupsByPreset.forEach(({ preset, elements, childOpts }) => {
-          const tw = lite ? liteTween(preset.from, preset.to) : preset;
           gsap.fromTo(
             elements,
-            { ...tw.from },
+            { ...preset.from },
             {
-              ...tw.to,
-              duration: lite ? LITE_DURATION : childOpts.duration || options.duration,
+              ...preset.to,
+              duration: childOpts.duration || options.duration,
               delay: childOpts.delay || options.delay,
               ease: childOpts.ease || options.ease,
               // If data-animation-stagger is provided, options.stagger > 0 (staggered). Otherwise 0 (simultaneous).
@@ -257,13 +251,12 @@ export function ScrollAnimationProvider({
         const { preset } = match;
         const options = parseAnimationOptions(element);
 
-        const tw = lite ? liteTween(preset.from, preset.to) : preset;
         gsap.fromTo(
           element,
-          { ...tw.from },
+          { ...preset.from },
           {
-            ...tw.to,
-            duration: lite ? LITE_DURATION : options.duration,
+            ...preset.to,
+            duration: options.duration,
             delay: options.delay,
             ease: options.ease,
             scrollTrigger: {
@@ -393,17 +386,31 @@ export function ScrollAnimationProvider({
 
     let timer: ReturnType<typeof setTimeout>;
     let lastHeight = document.body.scrollHeight;
+    let lastScroll = 0;
+    // Refreshing while the user scrolls makes the page stall/jump (iOS especially),
+    // so wait until scrolling has been idle for 250ms.
+    const onScroll = () => {
+      lastScroll = performance.now();
+    };
+    const refreshWhenIdle = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (performance.now() - lastScroll < 250) return refreshWhenIdle();
+        ScrollTrigger.refresh();
+      }, 250);
+    };
     const observer = new ResizeObserver(() => {
       const height = document.body.scrollHeight;
       if (height === lastHeight) return;
       lastHeight = height;
-      clearTimeout(timer);
-      timer = setTimeout(() => ScrollTrigger.refresh(), 150);
+      refreshWhenIdle();
     });
     observer.observe(document.body);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
       clearTimeout(timer);
     };
   }, []);
