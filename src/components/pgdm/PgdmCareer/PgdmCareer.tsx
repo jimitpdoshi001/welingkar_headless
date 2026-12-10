@@ -82,13 +82,13 @@ export function PgdmCareer({ data }: { data: PgdmCareerData }) {
                 {expanded ? "Show Less" : "Show More"}
               </button>
             ) : null}
-            {overflows ? (
+            {(
             <div className={styles.arrows}>
               <button
                 type="button"
                 className={styles.prev}
                 data-slider-arrow
-                disabled={atStart}
+                disabled={!overflows || atStart}
                 onClick={() => scroll(-1)}
                 aria-label="Previous"
               >
@@ -98,14 +98,14 @@ export function PgdmCareer({ data }: { data: PgdmCareerData }) {
                 type="button"
                 className={styles.next}
                 data-slider-arrow
-                disabled={atEnd}
+                disabled={!overflows || atEnd}
                 onClick={() => scroll(1)}
                 aria-label="Next"
               >
                 <ArrowRight width={7} height={10} />
               </button>
             </div>
-            ) : null}
+            )}
           </div>
         </>
       ) : null}

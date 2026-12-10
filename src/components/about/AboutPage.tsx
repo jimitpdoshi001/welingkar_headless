@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import Header from "@/components/Header/Header";
@@ -8,6 +8,7 @@ import ScrollToTop from "@/components/ScrollToTop/ScrollToTop";
 import { SearchOverlay } from "@/components/SearchOverlay/SearchOverlay";
 import { SearchProvider } from "@/components/SearchOverlay/search-context";
 import { ArrowLeft, ArrowRight } from "@/assets/svg/Arrows";
+import { useScrollEdges } from "@/util/useScrollEdges";
 import type { AboutData, AboutPerson } from "@/lib/about/about-data";
 import { DirectorCard } from "@/components/alumni/DirectorCard";
 import { DirectorMessage } from "@/components/campus/DirectorMessage";
@@ -59,6 +60,10 @@ function BoardList({ id, heading, people, splitRole = false }: { id: string; hea
 export function AboutPage({ data, footer }: { data: AboutData | null; footer?: React.ReactNode }) {
   const [activeYear, setActiveYear] = useState(data?.honours.years[0] ?? "");
   const trackRef = useRef<HTMLDivElement | null>(null);
+  // Arrow state; re-checked when the year (and so the cards) changes.
+  const edges = useScrollEdges(trackRef, activeYear);
+  // New year: start its cards from the first one.
+  useEffect(() => { trackRef.current?.scrollTo({ left: 0 }); }, [activeYear]);
 
   const scrollHonours = (dir: 1 | -1) => {
     const el = trackRef.current;
@@ -344,6 +349,8 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
                   <button
                     type="button"
                     className={`${styles.hArrow} ${styles.hPrev}`}
+                    data-slider-arrow
+                    disabled={!edges.overflows || edges.atStart}
                     onClick={() => scrollHonours(-1)}
                     aria-label="Previous">
                     <ArrowLeft
@@ -354,6 +361,8 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
                   <button
                     type="button"
                     className={`${styles.hArrow} ${styles.hNext}`}
+                    data-slider-arrow
+                    disabled={!edges.overflows || edges.atEnd}
                     onClick={() => scrollHonours(1)}
                     aria-label="Next">
                     <ArrowRight

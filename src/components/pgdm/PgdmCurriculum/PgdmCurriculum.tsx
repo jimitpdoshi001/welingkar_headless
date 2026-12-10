@@ -57,8 +57,7 @@ export function PgdmCurriculum({ data }: { data: PgdmCurriculumData }) {
       {/* Cards share the row evenly (1–4 per year); a single card spans the full width. */}
       <PgdmMobileRow
         className={`${styles.track} ${cardCount === 1 ? styles.trackSingle : ""}`}
-        itemWidth={cardCount === 1 ? "100%" : "86%"}
-        arrowsClassName={cardCount === 1 ? styles.arrowsHidden : undefined}>
+        itemWidth={cardCount === 1 ? "100%" : "86%"}>
         {years[active]?.trimesters.map((t, i) => (
           <article
             key={t.id}

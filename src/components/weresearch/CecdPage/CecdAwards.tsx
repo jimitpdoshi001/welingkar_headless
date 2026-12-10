@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "@/assets/svg/Arrows";
+import { useScrollEdges } from "@/util/useScrollEdges";
 import { SafeHtml } from "@/components/SafeHtml/SafeHtml";
 import styles from "@/components/about/AboutPage.module.scss";
 import local from "./CecdPage.module.scss";
@@ -23,6 +24,10 @@ export function CecdAwards({
 }) {
   const [active, setActive] = useState(years[0]?.year ?? "");
   const trackRef = useRef<HTMLDivElement | null>(null);
+  // Arrow state; re-checked when the year (and so the cards) changes.
+  const edges = useScrollEdges(trackRef, active);
+  // New year: start its cards from the first one.
+  useEffect(() => { trackRef.current?.scrollTo({ left: 0 }); }, [active]);
   const scroll = (dir: 1 | -1) => {
     const el = trackRef.current;
     if (el)
@@ -53,7 +58,9 @@ export function CecdAwards({
           <button
             type="button"
             className={`${styles.hArrow} ${styles.hPrev}`}
-            onClick={() => scroll(-1)}
+            data-slider-arrow
+                    disabled={!edges.overflows || edges.atStart}
+                    onClick={() => scroll(-1)}
             aria-label="Previous"
           >
             <ArrowLeft width={7} height={10} />
@@ -61,7 +68,9 @@ export function CecdAwards({
           <button
             type="button"
             className={`${styles.hArrow} ${styles.hNext}`}
-            onClick={() => scroll(1)}
+            data-slider-arrow
+                    disabled={!edges.overflows || edges.atEnd}
+                    onClick={() => scroll(1)}
             aria-label="Next"
           >
             <ArrowRight width={7} height={10} />
