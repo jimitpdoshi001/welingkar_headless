@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "@/assets/svg/Arrows";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import clsx from "clsx";
 
 import type { FacultyCategory, FacultyMember } from "@/lib/drupal/faculty";
@@ -53,10 +54,11 @@ export function FacultyGrid({
   const specialisationActive = Boolean(activeSpecialisation);
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLUListElement>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   // The tab bar scrolls sideways, which would clip an absolutely placed menu,
   // so the menu is fixed to the viewport just under its button.
-  const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null);
+  const [menuPos, setMenuPos] = useState<{ top?: number; bottom?: number; left: number; maxHeight: number } | null>(null);
   // Tab row scroll hints: arrows show only while there is more row to that side.
   const tabsRef = useRef<HTMLDivElement | null>(null);
   const [canScroll, setCanScroll] = useState({ left: false, right: false });
@@ -80,7 +82,16 @@ export function FacultyGrid({
     const rect = button.getBoundingClientRect();
     // Keep the menu (max 28rem = 280px wide) inside the screen with a 16px gutter.
     const left = Math.max(16, Math.min(rect.left, window.innerWidth - 280 - 16));
-    setMenuPos({ top: rect.bottom + 8, left });
+    // Open below the button, or above it when there is more room there
+    // (phones: the button often sits near the bottom of the screen).
+    const vh = window.innerHeight;
+    const below = vh - rect.bottom - 16;
+    const above = rect.top - 16;
+    setMenuPos(
+      below >= 240 || below >= above
+        ? { top: rect.bottom + 8, left, maxHeight: Math.min(400, below - 8) }
+        : { bottom: vh - rect.top + 8, left, maxHeight: Math.min(400, above - 8) },
+    );
     setMenuOpen(true);
   };
 
@@ -88,7 +99,9 @@ export function FacultyGrid({
   useEffect(() => {
     if (!menuOpen) return;
     const onPointer = (event: MouseEvent | TouchEvent) => {
-      if (!dropdownRef.current?.contains(event.target as Node)) setMenuOpen(false);
+      const t = event.target as Node;
+      // The menu is portalled to <body>, so check it as well as the button.
+      if (!dropdownRef.current?.contains(t) && !menuRef.current?.contains(t)) setMenuOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
@@ -99,7 +112,7 @@ export function FacultyGrid({
     const startY = window.scrollY;
     const close = (event: Event) => {
       const target = event.target as Node | null;
-      if (target && dropdownRef.current?.contains(target)) return; // the menu's own list
+      if (target && (dropdownRef.current?.contains(target) || menuRef.current?.contains(target))) return; // the menu's own list
       if (target === document || target === document.documentElement) {
         if (Math.abs(window.scrollY - startY) < 40) return;
       }
@@ -181,8 +194,9 @@ export function FacultyGrid({
                 />
               </svg>
             </button>
-            {menuOpen ? (
-              <ul className={styles.menu} style={menuPos ?? undefined} role="listbox" aria-label="Specialization">
+            {/* Portalled to <body>: iOS Safari clips a fixed menu inside the scrolling tab row. */}
+            {menuOpen ? createPortal(
+              <ul ref={menuRef} className={styles.menu} style={menuPos ?? undefined} role="listbox" aria-label="Specialization">
                 {specialisations.map((cat) => (
                   <li key={cat.id}>
                     <button
@@ -198,7 +212,8 @@ export function FacultyGrid({
                     </button>
                   </li>
                 ))}
-              </ul>
+              </ul>,
+              document.body,
             ) : null}
           </div>
         ) : null}
