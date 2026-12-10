@@ -550,7 +550,7 @@ export const ACCREDITATION_SECTIONS: AccreditationSection[] = [
         "links": [
           {
             "label": "ACBSP",
-            "href": "/accreditation/docs/acbsp-students-achievements.pdf"
+            "href": "/accreditation/docs/acbsp-final-report.pdf"
           }
         ]
       }
