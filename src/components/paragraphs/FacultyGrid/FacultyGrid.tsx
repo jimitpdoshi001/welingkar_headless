@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "@/assets/svg/Arrows";
 import Link from "next/link";
 import { createPortal } from "react-dom";
@@ -58,7 +58,7 @@ export function FacultyGrid({
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   // The tab bar scrolls sideways, which would clip an absolutely placed menu,
   // so the menu is fixed to the viewport just under its button.
-  const [menuPos, setMenuPos] = useState<{ top?: number; bottom?: number; left: number; maxHeight: number } | null>(null);
+  const [menuPos, setMenuPos] = useState<{ top: number; left: number; maxHeight: number; flipAt?: number } | null>(null);
   // Tab row scroll hints: arrows show only while there is more row to that side.
   const tabsRef = useRef<HTMLDivElement | null>(null);
   const [canScroll, setCanScroll] = useState({ left: false, right: false });
@@ -77,6 +77,15 @@ export function FacultyGrid({
   }, [members.length]);
   const scrollTabs = (dir: 1 | -1) => tabsRef.current?.scrollBy({ left: dir * 200, behavior: "smooth" });
 
+  // Opening above: once the list has its real height, sit it just over the button.
+  // Uses "top" only, since iOS Chrome/Safari place "bottom"-anchored fixed boxes
+  // against a viewport that includes the area under their toolbars.
+  useLayoutEffect(() => {
+    const menu = menuRef.current;
+    if (!menuOpen || !menu || menuPos?.flipAt === undefined) return;
+    menu.style.top = `${Math.max(16, menuPos.flipAt - 8 - menu.offsetHeight)}px`;
+  }, [menuOpen, menuPos]);
+
   const toggleMenu = (button: HTMLButtonElement) => {
     if (menuOpen) return setMenuOpen(false);
     const rect = button.getBoundingClientRect();
@@ -90,7 +99,7 @@ export function FacultyGrid({
     setMenuPos(
       below >= 240 || below >= above
         ? { top: rect.bottom + 8, left, maxHeight: Math.min(400, below - 8) }
-        : { bottom: vh - rect.top + 8, left, maxHeight: Math.min(400, above - 8) },
+        : { top: 16, left, maxHeight: Math.min(400, above - 8), flipAt: rect.top },
     );
     setMenuOpen(true);
   };
@@ -196,7 +205,7 @@ export function FacultyGrid({
             </button>
             {/* Portalled to <body>: iOS Safari clips a fixed menu inside the scrolling tab row. */}
             {menuOpen ? createPortal(
-              <ul ref={menuRef} className={styles.menu} style={menuPos ?? undefined} role="listbox" aria-label="Specialization">
+              <ul ref={menuRef} className={styles.menu} style={menuPos ? { top: menuPos.top, left: menuPos.left, maxHeight: menuPos.maxHeight } : undefined} role="listbox" aria-label="Specialization">
                 {specialisations.map((cat) => (
                   <li key={cat.id}>
                     <button
