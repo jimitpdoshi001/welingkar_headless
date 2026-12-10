@@ -30,7 +30,7 @@ export function CardCarousel({ heading, description, cards, cta, theme = "light"
   // Direct Swiper handle: arrows call slidePrev/slideNext. Deterministic per
   // instance, so every carousel on the page controls its own slides reliably.
   const swiperRef = useRef<SwiperClass | null>(null);
-  const { locked, atStart, atEnd, lockEvents } = useSwiperLock();
+  const { atStart, atEnd, lockEvents } = useSwiperLock();
 
   return (
     <div className={clsx(styles.root, theme === "onDark" && styles.onDark)}>
@@ -39,7 +39,7 @@ export function CardCarousel({ heading, description, cards, cta, theme = "light"
           <h2 className={styles.heading}>{heading}</h2>
           {description ? <p className={styles.description}>{description}</p> : null}
         </div>
-        {locked ? null : (
+        {(
         <div className={styles.navBtns}>
           <button
             type="button"

@@ -15,7 +15,7 @@ type Item = { id: string; text: string; name: string; role: string };
 // Heading on the left, testimonial carousel on the right with arrows below-right.
 export function MdcTestimonials({ heading, items }: { heading: string; items: Item[] }) {
   const swiperRef = useRef<SwiperClass | null>(null);
-  const { locked, atStart, atEnd, lockEvents } = useSwiperLock();
+  const { atStart, atEnd, lockEvents } = useSwiperLock();
 
   return (
     <div className={styles.layout}>
@@ -30,7 +30,7 @@ export function MdcTestimonials({ heading, items }: { heading: string; items: It
       </h2>
 
       <div className={styles.right}>
-        {locked ? null : (
+        {(
         <div className={styles.nav}>
           <button
             type="button"

@@ -101,14 +101,14 @@ export function HomeWhatWeOfferClient({
             </ul>
           ) : null}
 
-          {/* No arrows needed: keep their space (hidden) so the tabs don't move. */}
+          {/* Arrows always shown; disabled when there is nothing to scroll. */}
           {(
           <div
-            className={clsx(styles.navButtons, locked && styles.navHidden)}
-            aria-hidden={locked || undefined}>
+            className={styles.navButtons}>
             <button
               type="button"
               className={styles.navBtn}
+              data-slider-arrow
               onClick={handlePrev}
               disabled={locked || isBeginning}
               aria-label="Previous slide"
@@ -119,6 +119,7 @@ export function HomeWhatWeOfferClient({
             <button
               type="button"
               className={clsx(styles.navBtn, styles.navNext)}
+              data-slider-arrow
               onClick={handleNext}
               disabled={locked || isEnd}
               aria-label="Next slide"

@@ -10,8 +10,11 @@ import type { Swiper as SwiperClass } from "swiper";
  */
 export function useSwiperLock() {
   const [state, setState] = useState({ locked: false, atStart: true, atEnd: false });
-  const sync = (swiper: SwiperClass) =>
-    setState({ locked: Boolean(swiper.isLocked), atStart: swiper.isBeginning, atEnd: swiper.isEnd });
+  const sync = (swiper: SwiperClass) => {
+    const locked = Boolean(swiper.isLocked);
+    // Not enough slides to scroll: arrows stay visible but both are disabled.
+    setState({ locked, atStart: locked || swiper.isBeginning, atEnd: locked || swiper.isEnd });
+  };
   return {
     ...state,
     lockEvents: {

@@ -21,13 +21,13 @@ type LifeCarouselProps = {
 /** Card row with prev/next arrows (Figma "Up" icons) beside the section heading. */
 export function LifeCarousel({ header, slideClassName, label, children }: LifeCarouselProps) {
   const swiperRef = useRef<SwiperClass | null>(null);
-  const { locked, atStart, atEnd, lockEvents } = useSwiperLock();
+  const { atStart, atEnd, lockEvents } = useSwiperLock();
 
   return (
     <>
       <div className={styles.head}>
         {header}
-        {locked ? null : (
+        {(
         <div className={arrowStyles.arrows}>
           <button
             type="button"

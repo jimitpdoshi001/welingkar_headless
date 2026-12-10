@@ -19,7 +19,7 @@ type PgdmMobileRowProps = {
 
 export function PgdmMobileRow({ className, itemWidth = "86%", arrowsClassName, children }: PgdmMobileRowProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
-  // Arrows only when the row overflows; each disables at its end of the row.
+  // Arrows disable at each end of the row, and both when it does not overflow.
   const { overflows, atStart, atEnd } = useScrollEdges(trackRef);
 
   // Scroll by one item (first child width + gap).
@@ -39,12 +39,12 @@ export function PgdmMobileRow({ className, itemWidth = "86%", arrowsClassName, c
         style={{ "--row-item": itemWidth } as React.CSSProperties}>
         {children}
       </div>
-      <div className={`${styles.arrows} ${arrowsClassName ?? ""} ${overflows ? "" : styles.arrowsHidden}`}>
+      <div className={`${styles.arrows} ${arrowsClassName ?? ""} `}>
         <button
           type="button"
           className={styles.prev}
           data-slider-arrow
-          disabled={atStart}
+          disabled={!overflows || atStart}
           onClick={() => scroll(-1)}
           aria-label="Previous">
           <ArrowLeft width={7} height={10} />
@@ -53,7 +53,7 @@ export function PgdmMobileRow({ className, itemWidth = "86%", arrowsClassName, c
           type="button"
           className={styles.next}
           data-slider-arrow
-          disabled={atEnd}
+          disabled={!overflows || atEnd}
           onClick={() => scroll(1)}
           aria-label="Next">
           <ArrowRight width={7} height={10} />

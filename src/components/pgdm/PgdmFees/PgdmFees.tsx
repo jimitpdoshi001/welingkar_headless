@@ -15,7 +15,7 @@ export function PgdmFees({ data }: { data: PgdmFeesData }) {
   // Direct handle so the arrows control the fee-card slides reliably.
   const swiperRef = useRef<SwiperClass | null>(null);
   // Arrows only when there are more cards than fit.
-  const { locked, atStart, atEnd, lockEvents } = useSwiperLock();
+  const { atStart, atEnd, lockEvents } = useSwiperLock();
   // Desktop: waiver list left; Admissions and Education loan stacked right.
   // Mobile: every panel becomes an underline tab (one shown at a time).
   const [listTab, setListTab] = useState(0);
@@ -85,7 +85,7 @@ export function PgdmFees({ data }: { data: PgdmFeesData }) {
       {/* Sub heading and the carousel arrows share one row. */}
       <div className={styles.subRow}>
         <PgdmReadMore text={data.description} className={styles.description} />
-        {data.cards.length > 0 && !locked ? (
+        {data.cards.length > 0 ? (
           <div className={styles.navBtns}>
             <button
               type="button"

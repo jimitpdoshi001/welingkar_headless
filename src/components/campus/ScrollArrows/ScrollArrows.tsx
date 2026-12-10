@@ -26,12 +26,12 @@ export function ScrollArrows({ targetId }: ScrollArrowsProps) {
   };
 
   return (
-    <div className={styles.arrows} hidden={!overflows}>
+    <div className={styles.arrows}>
       <button
         type="button"
         className={styles.prev}
         data-slider-arrow
-        disabled={atStart}
+        disabled={!overflows || atStart}
         onClick={() => scroll(-1)}
         aria-controls={targetId}
         aria-label="Previous">
@@ -44,7 +44,7 @@ export function ScrollArrows({ targetId }: ScrollArrowsProps) {
         type="button"
         className={styles.next}
         data-slider-arrow
-        disabled={atEnd}
+        disabled={!overflows || atEnd}
         onClick={() => scroll(1)}
         aria-controls={targetId}
         aria-label="Next">

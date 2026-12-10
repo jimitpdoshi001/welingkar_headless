@@ -15,7 +15,7 @@ import styles from "./PgdmStudentInitiatives.module.scss";
 export function PgdmStudentInitiatives({ data }: { data: PgdmStudentInitiativesData }) {
   const swiperRef = useRef<SwiperClass | null>(null);
   // Arrows hide when there is only one slide, and dim at the first/last slide.
-  const { locked, atStart, atEnd, lockEvents } = useSwiperLock();
+  const { atStart, atEnd, lockEvents } = useSwiperLock();
 
   return (
     <div className={styles.root}>
@@ -43,7 +43,7 @@ export function PgdmStudentInitiatives({ data }: { data: PgdmStudentInitiativesD
           ))}
         </Swiper>
 
-        {locked ? null : (
+        {(
           <div className={styles.arrows}>
             <button
               type="button"

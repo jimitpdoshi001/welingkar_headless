@@ -81,7 +81,6 @@ export const WEGLOBAL: WeGlobalData = {
       "Our modern campuses in Mumbai and Bengaluru feature premier infrastructure, with English serving as the primary medium for all academic delivery. We strive to embed internationalization across every dimension of our ecosystem—including curriculum, research initiatives, faculty development, and student engagement. Furthermore, we remain focused on drafting robust exchange protocols and strengthening our presence within prestigious international academic consortiums.",
     ],
     contacts: [
-      { id: "wc-1", name: "Shobha Rajkarne", contact: "NA", email: "shobha.rajkarne@welingkar.org" },
       { id: "wc-2", name: "Jesal Thakkar", contact: "+91-222-419-8300", email: "jesal.thakkar@welingkar.org" },
     ],
   },

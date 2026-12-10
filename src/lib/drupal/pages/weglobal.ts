@@ -23,6 +23,8 @@ const cards = (r: NodeReader, field: string, fallback: WgCard[]): WgCard[] => {
 };
 
 // The three campus-tabbed sections, read from one weglobal node.
+const HIDDEN_CONTACTS = new Set(["shobha rajkarne"]);
+
 function campusSections(r: NodeReader): WgCampusSections {
   const n = r.node;
   const contacts = r.refs(n, "field_international_alliances_at").map((p) => ({
@@ -30,7 +32,9 @@ function campusSections(r: NodeReader): WgCampusSections {
     name: r.text(p, "field_main_title"),
     contact: r.text(p, "field_contact_details"),
     email: r.text(p, "field_email_address"),
-  }));
+  }))
+    // Contacts hidden on request even if still present in Drupal.
+    .filter((c) => !HIDDEN_CONTACTS.has(c.name.trim().toLowerCase()));
 
   return {
     alliances: {
