@@ -369,6 +369,6 @@
   text-decoration: underline; text-underline-offset: 0.3rem; cursor: pointer; }
 
 // Connect form: hidden spam trap field and the submit result message.
-.honeypot { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.honeypot { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none; }
 .formSuccess { margin: -1.2rem 0 0; font-size: 1.4rem; color: var(--color-primary); }
 .formError { margin: -1.2rem 0 0; font-size: 1.4rem; color: #c0392b; }
