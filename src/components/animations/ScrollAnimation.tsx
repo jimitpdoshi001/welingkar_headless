@@ -20,6 +20,14 @@ const AUTO_TEXT = "h1, h2, h3, h4, h5, h6, p, li, blockquote, a.btn, .btn, butto
 // <picture> is inline, so a clip reveal on it never resolves: animate its <img> instead.
 const AUTO_MEDIA = "img, video";
 
+// Phones/tablets: one light tween per block keeps scrolling smooth. Measured on a
+// throttled phone, per-line text + clip/zoom image reveals caused most dropped frames.
+const LITE_QUERY = "(max-width: 1023px)";
+const LITE_DURATION = 0.6;
+// Clip/zoom reveals repaint the whole image every frame; a fade is composited only.
+const liteTween = (from: gsap.TweenVars, to: gsap.TweenVars) =>
+  "clipPath" in from ? { from: { opacity: 0 }, to: { opacity: 1 } } : { from, to };
+
 function tagAutoReveal(scope: HTMLElement) {
   scope.querySelectorAll<HTMLElement>("[data-auto-reveal]").forEach((root) => {
     const tag = (selector: string, cls: string) => {
@@ -129,7 +137,10 @@ export function ScrollAnimationProvider({
 
     if (!targetScope) return;
 
-    tagAutoReveal(targetScope);
+    const lite = window.matchMedia(LITE_QUERY).matches;
+    // Lite mode skips auto-reveal tagging: text and media inside auto-reveal roots
+    // show immediately; hand-tagged / Drupal animations still run (lighter).
+    if (!lite) tagAutoReveal(targetScope);
 
     if (prefersReducedMotion) {
       // In reduced motion mode, show elements immediately without animation
@@ -205,12 +216,13 @@ export function ScrollAnimationProvider({
 
         // For each group, create a single GSAP tween with native stagger support
         groupsByPreset.forEach(({ preset, elements, childOpts }) => {
+          const tw = lite ? liteTween(preset.from, preset.to) : preset;
           gsap.fromTo(
             elements,
-            { ...preset.from },
+            { ...tw.from },
             {
-              ...preset.to,
-              duration: childOpts.duration || options.duration,
+              ...tw.to,
+              duration: lite ? LITE_DURATION : childOpts.duration || options.duration,
               delay: childOpts.delay || options.delay,
               ease: childOpts.ease || options.ease,
               // If data-animation-stagger is provided, options.stagger > 0 (staggered). Otherwise 0 (simultaneous).
@@ -245,12 +257,13 @@ export function ScrollAnimationProvider({
         const { preset } = match;
         const options = parseAnimationOptions(element);
 
+        const tw = lite ? liteTween(preset.from, preset.to) : preset;
         gsap.fromTo(
           element,
-          { ...preset.from },
+          { ...tw.from },
           {
-            ...preset.to,
-            duration: options.duration,
+            ...tw.to,
+            duration: lite ? LITE_DURATION : options.duration,
             delay: options.delay,
             ease: options.ease,
             scrollTrigger: {
