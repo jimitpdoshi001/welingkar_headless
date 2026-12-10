@@ -29,7 +29,7 @@ export function RecruiterLogos({ logos, header, headClassName }: RecruiterLogosP
   const slides = logos.length > 0 ? [...logos, ...logos] : [];
 
   const arrows = (
-    <div className={arrowStyles.arrows}>
+    <div className={`${arrowStyles.arrows} ${styles.loopArrows}`}>
       <button
         type="button"
         className={arrowStyles.prev}

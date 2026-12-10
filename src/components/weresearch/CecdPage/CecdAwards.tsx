@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { scrollRowByItems } from "@/util/scrollRowByItems";
 import { ArrowLeft, ArrowRight } from "@/assets/svg/Arrows";
 import { useScrollEdges } from "@/util/useScrollEdges";
 import { SafeHtml } from "@/components/SafeHtml/SafeHtml";
@@ -29,9 +30,7 @@ export function CecdAwards({
   // New year: start its cards from the first one.
   useEffect(() => { trackRef.current?.scrollTo({ left: 0 }); }, [active]);
   const scroll = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (el)
-      el.scrollBy({ left: dir * (el.clientWidth * 0.8), behavior: "smooth" });
+    scrollRowByItems(trackRef.current, dir);
   };
   const items = years.find((y) => y.year === active)?.items ?? [];
 

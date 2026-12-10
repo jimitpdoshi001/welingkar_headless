@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { scrollRowByItems } from "@/util/scrollRowByItems";
 
 import { useScrollEdges } from "@/util/useScrollEdges";
 
@@ -24,11 +25,7 @@ export function PgdmMobileRow({ className, itemWidth = "86%", arrowsClassName, c
 
   // Scroll by one item (first child width + gap).
   const scroll = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const first = el.firstElementChild as HTMLElement | null;
-    const step = first ? first.offsetWidth + 16 : el.clientWidth * 0.8;
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
+    scrollRowByItems(trackRef.current, dir);
   };
 
   return (

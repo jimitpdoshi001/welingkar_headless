@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
+import { scrollRowByItems } from "@/util/scrollRowByItems";
 import Link from "next/link";
 
 import Header from "@/components/Header/Header";
@@ -66,9 +67,7 @@ export function AboutPage({ data, footer }: { data: AboutData | null; footer?: R
   useEffect(() => { trackRef.current?.scrollTo({ left: 0 }); }, [activeYear]);
 
   const scrollHonours = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * (el.clientWidth * 0.8), behavior: "smooth" });
+    scrollRowByItems(trackRef.current, dir);
   };
 
   const d = data;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { scrollRowByItems } from "@/util/scrollRowByItems";
 
 import { ArrowLeft, ArrowRight } from "@/assets/svg/Arrows";
 import { useScrollEdges } from "@/util/useScrollEdges";
@@ -21,8 +22,7 @@ export function ScrollArrows({ targetId }: ScrollArrowsProps) {
   const { overflows, atStart, atEnd } = useScrollEdges(targetRef, targetId);
 
   const scroll = (dir: 1 | -1) => {
-    const el = document.getElementById(targetId);
-    el?.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+    scrollRowByItems(document.getElementById(targetId), dir);
   };
 
   return (
