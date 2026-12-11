@@ -267,7 +267,7 @@ const DRUPAL_CATEGORY_TO_PROGRAM: Record<string, string> = {
   librarian: "librarian",
 };
 
-/** Bengaluru Deans, in the order the client set for the campus page (names as in Drupal). */
+/** Bengaluru Deans then other faculty, in the order the client set for the campus page (names as in Drupal). */
 const BENGALURU_DEAN_ORDER = [
   "Prof. Savitha G R",
   "Prof. Jai Raj Nair",
@@ -277,6 +277,31 @@ const BENGALURU_DEAN_ORDER = [
   "Prof. Anuradha Mahesh",
   "Prof. Hema Doreswamay",
   "Prof. Sonia Mehrotra",
+  // Other faculty, in the client's sequence (Professor_and_Associate_Assistant_list.xlsx, 11 Dec).
+  "Prof. Preetha Chandran",
+  "Dr.Anita Santhosh Pillai",
+  "Prof.Jyoti Pant",
+  "Dr. T Viswanathan",
+  "Dr.Santosh Rupa Jaladi",
+  "Dr.Kiran G",
+  "Dr. John Ben Prince",
+  "Dr.Priyanka Sharma",
+  "Dr. Manoharan S",
+  "Dr. Alok Chakravarty",
+  "Dr. Rangappa Yaraddi",
+  "Dr.Asha Mathew",
+  "Dr. Ishani Chakraborty",
+  "Dr.Alex Nero",
+  "Dr.Radhika Uttam",
+  "Mr.Ragesh TS",
+  "Dr Madhav Murthy",
+  "Dr. P. Madhan Kumar",
+  "Mr. Sridhar Chakravarthi Mulakaluri",
+  "Mr. Satish K V",
+  "Mr.Ramanath Krishnamoorthy",
+  "Mr. Navarun Bhattacharjee",
+  "Ms.Srija Bose",
+  "Mr.Rajakumar A",
 ];
 
 /**
@@ -340,7 +365,7 @@ function bengaluruGrid(all: FacultyRecord[], roleTabs = false, programOrder = fa
   // Campus page: same order as the program pages' "Program Faculty" (designation, then Drupal directory order).
   const pos = new Map(all.map((r, i) => [r.id, i]));
   if (programOrder) members.sort((a, b) => designationRank(a.designation) - designationRank(b.designation) || (pos.get(a.id) ?? 0) - (pos.get(b.id) ?? 0));
-  // Campus page: Deans in the client's sequence (9 Dec); anyone not listed keeps the order above.
+  // Campus page: Deans (9 Dec) then other faculty (11 Dec) in the client's sequence; anyone not listed keeps the order above.
   if (programOrder) {
     const deanPos = new Map(BENGALURU_DEAN_ORDER.map((name, i) => [nameKey(name), i]));
     const rank = (m: FacultyMember) => deanPos.get(nameKey(m.name)) ?? BENGALURU_DEAN_ORDER.length;
