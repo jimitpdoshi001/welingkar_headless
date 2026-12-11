@@ -70,6 +70,15 @@
   }
 }
 .description {
+  // Always two lines tall, text sitting on the bottom line, so the numbers above
+  // line up across boxes even when one description wraps.
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-size: clamp(1.4rem, 1.2rem + 0.47vw, 1.6rem); // same as global <p>
+  line-height: 1.5;
+  min-height: 3em; // two lines
+
   p {
     margin: 0;
 
