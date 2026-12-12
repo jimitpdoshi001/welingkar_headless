@@ -139,7 +139,8 @@ export function CorporatePage({ campus, data = CORPORATE }: { campus: CorporateC
                   <ul className={styles.statGrid}>
                     {g.stats.map((s) => (
                       <li key={s.label}>
-                        <span className={styles.statValue}>{s.value}</span>
+                        {/* Text entries (e.g. sector names) use a smaller style so long words don't overlap. */}
+                        <span className={/\d/.test(s.value) ? styles.statValue : styles.statText}>{s.value}</span>
                         <span className={styles.statLabel}>{s.label}</span>
                       </li>
                     ))}
