@@ -189,9 +189,8 @@ export const CAREER_OPTIONS = {
   classObtained: ["Distinction", "First Class", "Second Class", "Pass Class"],
 };
 
-// Compliance Committees page (footer link). Mumbai list shared 15 Dec; Bengaluru
-// gets its own group once its list arrives. Files in /public/compliance-committees/docs.
-export const COMPLIANCE_NAV: DocLink[] = [{ label: "Compliance Committees", href: "/compliance-committees" }];
+// Footer "Compliance Committees" dropdown: one tab per campus. Mumbai list shared
+// 15 Dec; Bengaluru list pending. Files in /public/compliance-committees/docs.
 
 export const COMPLIANCE_GROUPS: DisclosureGroup[] = [
   {
@@ -204,4 +203,5 @@ export const COMPLIANCE_GROUPS: DisclosureGroup[] = [
       { label: "PGDM SC/ST Committee", href: "/compliance-committees/docs/pgdm-sc-st-committee.pdf" },
     ],
   },
+  { title: "Bengaluru", links: [] },
 ];

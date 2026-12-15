@@ -15,6 +15,8 @@ import { AccordionDown } from "@/assets/svg/Arrows";
 import type { FooterLink } from "@/lib/drupal";
 import { Captcha } from "@/components/forms/Captcha";
 import { useFormSubmit } from "@/lib/forms/submit-form";
+import { COMMITTEES_URL } from "@/lib/footer/footer-config";
+import { FooterCommittees } from "./FooterCommittees/FooterCommittees";
 
 interface FooterClientProps {
   footerMenu: FooterLink[];
@@ -113,7 +115,9 @@ export function FooterClient({ footerMenu }: FooterClientProps) {
                   className={`${styles.footerLinks} ${openSection === section.id ? styles.footerLinksOpen : ""}`}
                 >
                   {section.children?.map((link) =>
-                    // No page yet: plain text instead of a dead "#" link.
+                    link.url === COMMITTEES_URL ? (
+                      <FooterCommittees key={link.id} title={link.title} />
+                    ) : // No page yet: plain text instead of a dead "#" link.
                     link.url && link.url !== "#" ? (
                       <a href={link.url} key={link.id}>
                         {link.title}

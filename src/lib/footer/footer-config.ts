@@ -7,6 +7,9 @@ import type { FooterLink } from "@/lib/drupal";
  */
 type Item = [title: string, url: string];
 
+/** Marker url: the footer renders this item as the campus-tabbed committees dropdown. */
+export const COMMITTEES_URL = "#compliance-committees";
+
 const COLUMNS: { title: string; items: Item[] }[] = [
   {
     title: "Programs",
@@ -41,7 +44,7 @@ const COLUMNS: { title: string; items: Item[] }[] = [
       ["Accreditations - Mumbai", "/accreditation/mumbai"],
       ["Accreditations - Bengaluru", "/accreditation/bengaluru"],
       ["Feedback Facility for Students and Faculty Available on the AICTE Web Portal", ""],
-      ["Compliance Committees", "/compliance-committees"],
+      ["Compliance Committees", COMMITTEES_URL], // dropdown, see FooterCommittees
       ["Grievance Redressal", "/grievance"],
       ["Privacy Policy", "/privacy-policy"],
       ["Site Map", "/site-map"],

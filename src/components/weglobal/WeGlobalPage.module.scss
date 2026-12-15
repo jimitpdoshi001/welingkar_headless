@@ -333,33 +333,29 @@ a:hover > .mapLink rect, a:focus-visible > .mapLink rect { fill: #6b4c86; }
 .campusTabs {
   display: flex;
   align-items: center;
-  gap: 2.8rem;
+  gap: 1.2rem;
 }
 
+// Pill buttons (WeGlobal only): outlined, filled when active.
 .campusTab,
 .campusTabActive {
-  position: relative;
-  padding: 0 0 0.6rem;
+  padding: 0.8rem 2.4rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 10rem;
   background: none;
-  border: 0;
   font-family: inherit;
   font-size: 1.6rem;
-  color: var(--color-gray);
+  line-height: 1.2;
+  color: var(--color-primary);
   cursor: pointer;
-  transition: color 0.25s ease;
-  &:hover { color: var(--color-primary); }
+  transition: background-color 0.25s ease, color 0.25s ease;
+  &:hover { background-color: var(--color-light, #f6f1e7); }
+
+  @include respond-to(mobile) { padding: 0.6rem 1.8rem; font-size: 1.4rem; }
 }
 
 .campusTabActive {
-  color: var(--color-primary);
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    border-radius: 2px;
-    background-color: var(--color-primary);
-  }
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  &:hover { background-color: var(--color-primary); }
 }
