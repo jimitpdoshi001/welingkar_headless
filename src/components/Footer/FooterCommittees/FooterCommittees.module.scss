@@ -1,5 +1,6 @@
 .root { display: flex; flex-direction: column; }
 
+// Looks like the other footer links; only the arrow shows it opens.
 .toggle {
   display: inline-flex;
   align-items: center;
@@ -16,6 +17,7 @@
 
 // Small chevron drawn with borders (no extra icon asset).
 .caret {
+  flex-shrink: 0;
   width: 0.7rem;
   height: 0.7rem;
   border-right: 2px solid currentColor;
@@ -26,40 +28,13 @@
 
 .caretOpen { transform: rotate(225deg) translateY(-0.2rem); }
 
-.panel { margin-top: 1rem; }
-
-.tabs {
-  display: flex;
-  gap: 0.8rem;
-  margin-bottom: 1rem;
-}
-
-.tab {
-  padding: 0.4rem 1.2rem;
-  border: 1px solid var(--color-primary);
-  border-radius: 2rem;
-  background: none;
-  font: inherit;
-  font-size: 1.4rem;
-  color: var(--color-primary);
-  cursor: pointer;
-}
-
-.tabActive {
-  background: var(--color-primary);
-  color: var(--color-white);
-}
-
 .list {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  margin: 0;
-  padding: 0 0 0 1.2rem;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0 0 0 1.6rem;
   list-style: none;
-  border-left: 1px solid var(--color-light-gray, #d9d9d9);
 
-  a { font-size: 1.4rem; }
+  a { font-size: 1.6rem; }
 }
-
-.empty { margin: 0; font-size: 1.4rem; }
