@@ -314,7 +314,7 @@
 }
 
 .header:not(.headerSticky) .megaMenuContainer {
-  top: 16rem;
+  top: 11rem; // just under the nav pill (same 1.2rem gap as the sticky header)
 }
 
 // Active main-nav item
