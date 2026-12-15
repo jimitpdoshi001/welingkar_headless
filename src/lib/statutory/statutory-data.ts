@@ -188,3 +188,20 @@ export const CAREER_OPTIONS = {
   qualification: ["Graduate", "Post Graduate", "M.Phil", "Ph.D"],
   classObtained: ["Distinction", "First Class", "Second Class", "Pass Class"],
 };
+
+// Compliance Committees page (footer link). Mumbai list shared 15 Dec; Bengaluru
+// gets its own group once its list arrives. Files in /public/compliance-committees/docs.
+export const COMPLIANCE_NAV: DocLink[] = [{ label: "Compliance Committees", href: "/compliance-committees" }];
+
+export const COMPLIANCE_GROUPS: DisclosureGroup[] = [
+  {
+    title: "Mumbai",
+    links: [
+      { label: "Internal Complaint Committee", href: "/compliance-committees/docs/internal-complaint-committee.pdf" },
+      { label: "Grievance Redressal Committee for Students", href: "/compliance-committees/docs/grievance-redressal-committee-for-student.pdf" },
+      { label: "Anti-Ragging Committee", href: "/compliance-committees/docs/anti-ragging-committee.pdf" },
+      { label: "Anti-Ragging Squad", href: "/compliance-committees/docs/anti-ragging-squad.pdf" },
+      { label: "PGDM SC/ST Committee", href: "/compliance-committees/docs/pgdm-sc-st-committee.pdf" },
+    ],
+  },
+];
