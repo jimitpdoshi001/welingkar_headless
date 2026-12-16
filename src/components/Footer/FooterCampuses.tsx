@@ -75,7 +75,7 @@ function CampusCard({ c }: { c: FooterCampus }) {
 export default function FooterCampuses() {
   return (
     <footer className={`bg-light ${styles.footer}`}>
-      <div className="container">
+      <div className={styles.wrap}>
         <div className={styles.top}>
           <div className={styles.brand}>
             <span className={styles.logo}>
