@@ -14,7 +14,6 @@ const items = (list: Item[]): FooterItem[] => list.map(([title, url]) => ({ titl
 /** One card per campus: programs, statutory links (committees dropdown via COMMITTEES_URL). */
 export type FooterCampus = {
   id: "mumbai" | "bengaluru";
-  label: string;
   name: string;
   phone: string;
   address: string;
@@ -25,7 +24,6 @@ export type FooterCampus = {
 export const FOOTER_CAMPUSES: FooterCampus[] = [
   {
     id: "mumbai",
-    label: "Campus 01",
     name: "Mumbai Campus",
     phone: "022-24198300",
     address: "Lakhamsi Napoo Road, Near Matunga (Central Rly.), Mumbai – 400 019",
@@ -48,7 +46,6 @@ export const FOOTER_CAMPUSES: FooterCampus[] = [
   },
   {
     id: "bengaluru",
-    label: "Campus 02",
     name: "Bengaluru Campus",
     phone: "080-42678300",
     address: "102/103, Electronic City Phase 1, Hosur Road, Bengaluru – 560 100",

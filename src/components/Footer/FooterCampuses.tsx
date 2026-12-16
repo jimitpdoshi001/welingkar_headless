@@ -46,7 +46,6 @@ function CampusCard({ c }: { c: FooterCampus }) {
     <section className={styles.card} aria-labelledby={`footer-${c.id}`}>
       <div className={styles.cardHead}>
         <div>
-          <p className={styles.eyebrow}>{c.label}</p>
           <h2 id={`footer-${c.id}`} className={styles.cardTitle}>
             {c.name}
           </h2>
