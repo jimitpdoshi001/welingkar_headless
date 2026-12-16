@@ -46,7 +46,6 @@ function CampusCard({ c }: { c: FooterCampus }) {
     <section className={styles.card} aria-labelledby={`footer-${c.id}`}>
       <div className={styles.cardHead}>
         <div>
-          <p className={styles.eyebrow}>{c.label}</p>
           <h2 id={`footer-${c.id}`} className={styles.cardTitle}>
             {c.name}
           </h2>
@@ -58,11 +57,11 @@ function CampusCard({ c }: { c: FooterCampus }) {
       {/* Mumbai: programs and statutory side by side; Bengaluru: stacked (long names). */}
       <div className={`${styles.cardCols} ${c.id === "bengaluru" ? styles.cardColsStack : ""}`}>
         <div>
-          <h3 className={styles.eyebrow}>Programs ({city})</h3>
+          <h3 className={styles.eyebrow}>Programs</h3>
           <LinkList links={c.programs} />
         </div>
         <div>
-          <h3 className={styles.eyebrow}>Statutory ({city})</h3>
+          <h3 className={styles.eyebrow}>Statutory</h3>
           <LinkList links={c.statutory} campus={city} />
         </div>
       </div>
