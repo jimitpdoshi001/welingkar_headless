@@ -1,7 +1,6 @@
-import { FOOTER_MENU } from "@/lib/footer/footer-config";
-import { FooterClient } from "./FooterClient";
+import FooterCampuses from "./FooterCampuses";
 
-/** Footer per the approved sheet (static columns). Backup: FooterLegacy (Drupal menu). */
-const Footer = () => <FooterClient footerMenu={FOOTER_MENU} />;
+/** Footer: campus-card layout (footer-config.ts). Backup: FooterLegacy (Drupal menu). */
+const Footer = () => <FooterCampuses />;
 
 export default Footer;

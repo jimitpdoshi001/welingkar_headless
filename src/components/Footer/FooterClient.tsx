@@ -13,10 +13,7 @@ import {
 import { useIsMobile } from "@/util/useMediaQuery";
 import { AccordionDown } from "@/assets/svg/Arrows";
 import type { FooterLink } from "@/lib/drupal";
-import { Captcha } from "@/components/forms/Captcha";
-import { useFormSubmit } from "@/lib/forms/submit-form";
-import { COMMITTEES_URL } from "@/lib/footer/footer-config";
-import { FooterCommittees } from "./FooterCommittees/FooterCommittees";
+import { FooterSubscribe } from "./FooterSubscribe";
 
 interface FooterClientProps {
   footerMenu: FooterLink[];
@@ -25,10 +22,6 @@ interface FooterClientProps {
 export function FooterClient({ footerMenu }: FooterClientProps) {
   const isMobile = useIsMobile();
   const [openSection, setOpenSection] = useState<string | null>(null);
-  // Newsletter sign-up -> Drupal webform "newsletter".
-  const subscribe = useFormSubmit("newsletter", "Thank you for subscribing!");
-  // The CAPTCHA appears once the visitor starts using the email box.
-  const [showCaptcha, setShowCaptcha] = useState(false);
 
   const toggleSection = (section: string) => {
     setOpenSection((prev) => (prev === section ? null : section));
@@ -43,25 +36,7 @@ export function FooterClient({ footerMenu }: FooterClientProps) {
           <div className={styles.footerTop}>
             <Logo width={isMobile ? 200 : 200} height={isMobile ? 60 : 60} />
 
-            <form className={styles.footerSubscribeForm} onSubmit={subscribe.onSubmit}>
-              <input type="email" name="email" placeholder="Enter your email" aria-label="Email" required maxLength={254} autoComplete="email" onFocus={() => setShowCaptcha(true)} />
-              {/* Honeypot: hidden from people, bots fill it in. */}
-              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honeypot} />
-
-              <button className="btn primary" type="submit" disabled={subscribe.status === "sending"}>
-                {subscribe.status === "sending" ? "Sending..." : "Subscribe"}
-              </button>
-              {showCaptcha ? (
-                <div className={styles.footerCaptcha}>
-                  <Captcha compact />
-                </div>
-              ) : null}
-              {subscribe.message ? (
-                <p role="status" className={`${styles.formStatus} ${subscribe.status === "error" ? styles.formError : ""}`}>
-                  {subscribe.message}
-                </p>
-              ) : null}
-            </form>
+            <FooterSubscribe />
           </div>
 
           {/* Row 2 */}
@@ -115,9 +90,7 @@ export function FooterClient({ footerMenu }: FooterClientProps) {
                   className={`${styles.footerLinks} ${openSection === section.id ? styles.footerLinksOpen : ""}`}
                 >
                   {section.children?.map((link) =>
-                    link.url === COMMITTEES_URL ? (
-                      <FooterCommittees key={link.id} title={link.title} />
-                    ) : // No page yet: plain text instead of a dead "#" link.
+                    // No page yet: plain text instead of a dead "#" link.
                     link.url && link.url !== "#" ? (
                       <a href={link.url} key={link.id}>
                         {link.title}

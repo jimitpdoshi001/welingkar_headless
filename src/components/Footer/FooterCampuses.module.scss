@@ -1,0 +1,200 @@
+@use "@/styles/base/mixins" as *;
+
+// New footer structure (campus cards), site colours: cream bg, white cards, green accents.
+.footer { padding-block: 6rem 0; }
+
+/* ---------- Intro bar ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3.2rem;
+  padding: 2.4rem 3.2rem;
+  margin-bottom: 4rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+
+  @include respond-to(tab) { flex-direction: column; align-items: stretch; }
+  @include respond-to(mobile) { padding: 2rem; }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  max-width: 62rem;
+
+  p { margin: 0; font-size: 1.5rem; line-height: 1.5; color: var(--color-gray); }
+
+  @include respond-to(mobile) { flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+}
+
+.logo {
+  flex-shrink: 0;
+  display: inline-flex;
+  padding: 0.8rem 1.2rem;
+  background: var(--color-white);
+  border-radius: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  flex-shrink: 0;
+
+  @include respond-to(mobile) { flex-direction: column; align-items: stretch; }
+}
+
+// Shares the pill form styles from Footer.module.scss; only size it here.
+.subscribe {
+  flex: 1 1 auto;
+  min-width: 36rem;
+  > input[type="email"] { padding-block: 1.6rem; font-size: 1.6rem; border: 1px solid var(--color-border); }
+  > button[type="submit"] { padding-block: 1.6rem; }
+
+  // Undo the old footer's mobile order/margins on the shared form.
+  @include respond-to(mobile) { min-width: 0; order: 0; margin: 0; }
+}
+
+.enquire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem 2.8rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 50vw;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover { background: var(--color-primary); color: var(--color-white); }
+}
+
+/* ---------- Campus cards + shared links ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr;
+  gap: 2.4rem;
+  margin-bottom: 4rem;
+
+  @include respond-to(tab) { grid-template-columns: 1fr 1fr; }
+  @include respond-to(mobile) { grid-template-columns: 1fr; }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 3.2rem 2.8rem 2.4rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+
+  @include respond-to(mobile) { padding: 2.4rem 2rem; }
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding-bottom: 2rem;
+  margin-bottom: 2.4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.eyebrow {
+  margin: 0 0 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.cardHead .eyebrow { margin-bottom: 0.4rem; }
+
+.cardTitle { margin: 0; font-size: 2.2rem; font-weight: 700; }
+
+.phone {
+  flex-shrink: 0;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50vw;
+  font-size: 1.4rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cardCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4rem;
+  flex: 1;
+
+  @include respond-to(mobile) { grid-template-columns: 1fr; }
+}
+
+.cardColsStack { grid-template-columns: 1fr; align-content: start; }
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a, span { font-size: 1.5rem; line-height: 1.4; }
+  a:hover { color: var(--color-primary); }
+}
+
+.address {
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.3rem;
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--color-gray);
+}
+
+.side {
+  padding-top: 0.8rem;
+  @include respond-to(tab) { grid-column: 1 / -1; }
+}
+
+.rule { margin: 2.4rem 0; border: 0; border-top: 1px solid var(--color-border); }
+
+/* ---------- Copyright + social ---------- */
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 2.4rem;
+  border-top: 1px solid var(--color-border);
+
+  p { margin: 0; font-size: 1.4rem; color: var(--color-gray); }
+
+  @include respond-to(mobile) { flex-direction: column-reverse; align-items: flex-start; }
+}
+
+.social {
+  display: flex;
+  gap: 1.2rem;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-bg);
+  }
+  svg { width: auto; height: 1.6rem; }
+}
