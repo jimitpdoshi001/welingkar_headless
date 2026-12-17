@@ -45,12 +45,12 @@ function campusSections(r: NodeReader, fb: WgCampusSections = WEGLOBAL): WgCampu
     },
     engagements: {
       heading: or(r.text(n, "field_international_engage_title"), fb.engagements.heading),
-      body: or(r.paras(n, "field_international_engage_descr").join(" "), fb.engagements.body),
+      body: or(r.paras(n, "field_international_engage_descr").join("\n\n"), fb.engagements.body),
       items: cards(r, "field_international_engage_data", fb.engagements.items),
     },
     learning: {
       heading: or(r.text(n, "field_international_learning_tit"), fb.learning.heading),
-      body: or(r.paras(n, "field_international_learning_des").join(" "), fb.learning.body),
+      body: or(r.paras(n, "field_international_learning_des").join("\n\n"), fb.learning.body),
       items: cards(r, "field_international_learning_dat", fb.learning.items),
     },
   };
