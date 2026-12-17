@@ -40,7 +40,10 @@ function CardSection({
       <div className={`container ${styles.cardHead}`}>
         <div>
           <h2 className={styles.heading}>{heading}</h2>
-          <p className={styles.sectionBody}>{body}</p>
+          {/* Drupal paragraphs arrive joined by a blank line; render each as its own <p>. */}
+          {body.split("\n\n").filter(Boolean).map((t) => (
+            <p key={t.slice(0, 40)} className={styles.sectionBody}>{t}</p>
+          ))}
         </div>
         {/* Tabs + arrows on the right, as in the home "What We Offer" section. */}
         <div className={styles.headControls}>
