@@ -115,21 +115,20 @@ export const WEGLOBAL: WeGlobalData = {
 };
 
 // Bengaluru tab placeholder: used when its node or a section is empty (never Mumbai data).
-const EMPTY = "Content coming soon.";
 export const WEGLOBAL_PENDING: WgCampusSections = {
   alliances: {
     heading: "International Alliances at WeSchool",
-    paragraphs: [EMPTY],
+    paragraphs: [],
     contacts: [],
   },
   engagements: {
     heading: "International Engagements & Events",
-    body: EMPTY,
+    body: "",
     items: [],
   },
   learning: {
     heading: "International Learning, Immersion & Exchanges",
-    body: EMPTY,
+    body: "",
     items: [],
   },
 };
