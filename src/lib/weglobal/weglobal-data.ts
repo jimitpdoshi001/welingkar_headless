@@ -113,3 +113,24 @@ export const WEGLOBAL: WeGlobalData = {
     body: "Engage in peer-to-peer knowledge sharing and assist international scholars as they navigate academic projects and integrate into our unique socio-cultural fabric by enrolling as a Student Buddy. By submitting this registration, you express your interest in joining the Student Buddy Program dedicated to supporting our global cohort. Once your application is reviewed, our team will facilitate a connection with a compatible partner, who will reach out to you through electronic mail within the following weeks.",
   },
 };
+
+// Bengaluru tab placeholder: used when its node or a section is empty (never Mumbai data).
+const EMPTY = "Content coming soon.";
+export const WEGLOBAL_PENDING: WgCampusSections = {
+  alliances: {
+    heading: "International Alliances at WeSchool",
+    paragraphs: [EMPTY],
+    contacts: [],
+  },
+  engagements: {
+    heading: "International Engagements & Events",
+    body: EMPTY,
+    items: [],
+  },
+  learning: {
+    heading: "International Learning, Immersion & Exchanges",
+    body: EMPTY,
+    items: [],
+  },
+};
+

@@ -1,9 +1,9 @@
-import { WEGLOBAL, type WeGlobalData, type WgCampusSections, type WgCard } from "@/lib/weglobal/weglobal-data";
+import { WEGLOBAL, WEGLOBAL_PENDING, type WeGlobalData, type WgCampusSections, type WgCard } from "@/lib/weglobal/weglobal-data";
 import { getNodeReader, or, type NodeReader } from "../node-page";
 
 const NID = 5775;
 /** Bengaluru WeGlobal node (same bundle). Set the nid once it is created in Drupal; null hides its content. */
-const BENGALURU_NID: number | null = null;
+const BENGALURU_NID: number | null = 5961;
 
 const INCLUDE = [
   "field_desktop_image",
@@ -25,7 +25,8 @@ const cards = (r: NodeReader, field: string, fallback: WgCard[]): WgCard[] => {
 // The three campus-tabbed sections, read from one weglobal node.
 const HIDDEN_CONTACTS = new Set(["shobha rajkarne"]);
 
-function campusSections(r: NodeReader): WgCampusSections {
+/** `fb` is the fallback per campus: Mumbai built-in data, or the Bengaluru placeholder. */
+function campusSections(r: NodeReader, fb: WgCampusSections = WEGLOBAL): WgCampusSections {
   const n = r.node;
   const contacts = r.refs(n, "field_international_alliances_at").map((p) => ({
     id: p.id,
@@ -38,19 +39,19 @@ function campusSections(r: NodeReader): WgCampusSections {
 
   return {
     alliances: {
-      heading: or(r.text(n, "field_international_weschool_tit"), WEGLOBAL.alliances.heading),
-      paragraphs: or(r.paras(n, "field_international_weschool_des"), WEGLOBAL.alliances.paragraphs),
-      contacts: contacts.length ? contacts : WEGLOBAL.alliances.contacts,
+      heading: or(r.text(n, "field_international_weschool_tit"), fb.alliances.heading),
+      paragraphs: or(r.paras(n, "field_international_weschool_des"), fb.alliances.paragraphs),
+      contacts: contacts.length ? contacts : fb.alliances.contacts,
     },
     engagements: {
-      heading: or(r.text(n, "field_international_engage_title"), WEGLOBAL.engagements.heading),
-      body: or(r.paras(n, "field_international_engage_descr").join(" "), WEGLOBAL.engagements.body),
-      items: cards(r, "field_international_engage_data", WEGLOBAL.engagements.items),
+      heading: or(r.text(n, "field_international_engage_title"), fb.engagements.heading),
+      body: or(r.paras(n, "field_international_engage_descr").join(" "), fb.engagements.body),
+      items: cards(r, "field_international_engage_data", fb.engagements.items),
     },
     learning: {
-      heading: or(r.text(n, "field_international_learning_tit"), WEGLOBAL.learning.heading),
-      body: or(r.paras(n, "field_international_learning_des").join(" "), WEGLOBAL.learning.body),
-      items: cards(r, "field_international_learning_dat", WEGLOBAL.learning.items),
+      heading: or(r.text(n, "field_international_learning_tit"), fb.learning.heading),
+      body: or(r.paras(n, "field_international_learning_des").join(" "), fb.learning.body),
+      items: cards(r, "field_international_learning_dat", fb.learning.items),
     },
   };
 }
@@ -66,7 +67,7 @@ export async function getWeGlobal(): Promise<WeGlobalData> {
 
   return {
     ...campusSections(r),
-    bengaluru: rb ? campusSections(rb) : null,
+    bengaluru: rb ? campusSections(rb, WEGLOBAL_PENDING) : null,
     hero: {
       image: or(r.image(n, "field_desktop_image"), WEGLOBAL.hero.image),
       intro: or(r.paras(n, "field_bottom_description").join(" "), WEGLOBAL.hero.intro),

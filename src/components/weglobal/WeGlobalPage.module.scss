@@ -359,3 +359,6 @@ a:hover > .mapLink rect, a:focus-visible > .mapLink rect { fill: #6b4c86; }
   color: var(--color-white);
   &:hover { background-color: var(--color-primary); }
 }
+
+// Card with no image yet: neutral box at the image size.
+.cardImgEmpty { background: var(--color-light-gray, #f2f2f2); }
