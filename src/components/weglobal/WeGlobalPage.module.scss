@@ -30,23 +30,37 @@ $cream: #fdf8f0;
 
 /* ---------- Hero + intro ---------- */
 
-.heroBlock {
-  padding-top: 13.5rem; // Figma breadcrumb at y135
-  @include respond-to(tab) { padding-top: 8.6rem; }
+// Full-bleed banner, same sizing as the WeResearch hero.
+.hero {
+  position: relative;
+  min-height: 65rem;
+  overflow: hidden;
+  display: flex;
+
+  @include respond-to(mobile) { min-height: 52rem; }
 }
 
-.breadcrumb { margin-bottom: 2.75rem; }
-
-// Figma: 1240x451, 30px radius.
 .heroImage {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 1240 / 451;
+  height: 100%;
   object-fit: cover;
   object-position: top;
-  border-radius: 3rem;
+}
 
-  @include respond-to(mobile) { aspect-ratio: 4 / 3; border-radius: 2rem; }
+// Top fade keeps the white header and breadcrumb readable.
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 2.33%, rgba(0, 0, 0, 0) 33.24%);
+}
+
+.heroInner {
+  position: relative;
+  padding-top: 13.2rem;
+
+  @include respond-to(mobile) { padding-top: 10rem; }
 }
 
 // Figma: 40px SemiBold / 50px, 1128px centred.

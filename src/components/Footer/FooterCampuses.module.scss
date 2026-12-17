@@ -96,12 +96,18 @@
 .card {
   display: flex;
   flex-direction: column;
-  padding: 3.2rem 2.8rem 2.4rem;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 2rem;
 
-  @include respond-to(mobile) { padding: 2.4rem 2rem; }
+  // Separator line between Mumbai and Bengaluru (vertical on desktop/tab, horizontal on mobile).
+  & + & {
+    padding-left: 2.4rem;
+    border-left: 1px solid var(--color-border);
+
+    @include respond-to(mobile) {
+      padding: 2.4rem 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--color-border);
+    }
+  }
 }
 
 .cardHead {
@@ -109,9 +115,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.6rem;
-  padding-bottom: 2rem;
-  margin-bottom: 2.4rem;
-  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1.6rem;
 }
 
 .eyebrow {
@@ -125,7 +129,8 @@
 
 .cardHead .eyebrow { margin-bottom: 0.4rem; }
 
-.cardTitle { margin: 0; font-size: 1.8rem; font-weight: 700; white-space: nowrap; }
+// Same style as the Quick Links heading (.eyebrow).
+.cardTitle { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-primary); white-space: nowrap; }
 
 .phone {
   flex-shrink: 0;

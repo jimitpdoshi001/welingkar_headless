@@ -110,13 +110,15 @@ export function WeGlobalPage({ data }: { data: WeGlobalData }) {
 
           <main data-auto-reveal="reveal">
             {/* Hero + intro (Figma 1064:287 / 1064:290) */}
-            <section className={`container ${styles.heroBlock}`}>
-              <WeResearchBreadcrumb
-                current="We Global"
-                tone="dark"
-                className={styles.breadcrumb}
-              />
+            {/* Full-width banner like other internal pages; intro below. */}
+            <section className={styles.hero}>
               <img src={data.hero.image} alt="" className={styles.heroImage} />
+              <div className={styles.heroOverlay} />
+              <div className={`container ${styles.heroInner}`}>
+                <WeResearchBreadcrumb current="We Global" />
+              </div>
+            </section>
+            <section className="container">
               <p className={styles.intro}>{data.hero.intro}</p>
             </section>
 
