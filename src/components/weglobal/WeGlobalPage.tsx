@@ -5,9 +5,9 @@ import { SearchOverlay } from "@/components/SearchOverlay/SearchOverlay";
 import { SearchProvider } from "@/components/SearchOverlay/search-context";
 import type {
   WeGlobalData,
-  WgCampusSections,
   WgCard,
 } from "@/lib/weglobal/weglobal-data";
+import { WEGLOBAL_PENDING as PENDING } from "@/lib/weglobal/weglobal-data";
 import { ScrollArrows } from "@/components/campus/ScrollArrows/ScrollArrows";
 import { WeResearchBreadcrumb } from "@/components/weresearch/WeResearchBreadcrumb";
 import { PartnerMap } from "./PartnerMap";
@@ -52,7 +52,12 @@ function CardSection({
         <ul id={id} className={styles.scrollRow}>
           {items.map((c) => (
             <li key={c.id} className={styles.card}>
-              <img src={c.image} alt="" className={styles.cardImg} />
+              {c.image ? (
+                <img src={c.image} alt="" className={styles.cardImg} />
+              ) : (
+                // Same box as the image so the row stays aligned.
+                <div className={`${styles.cardImg} ${styles.cardImgEmpty}`} aria-hidden="true" />
+              )}
               <h3 className={styles.cardTitle}>{c.title}</h3>
               <p className={styles.cardText}>{c.text}</p>
             </li>
@@ -62,26 +67,6 @@ function CardSection({
     </section>
   );
 }
-
-// Bengaluru tab content until its Drupal node exists.
-const EMPTY = "Content coming soon.";
-const PENDING: WgCampusSections = {
-  alliances: {
-    heading: "International Alliances at WeSchool",
-    paragraphs: [EMPTY],
-    contacts: [],
-  },
-  engagements: {
-    heading: "International Engagements & Events",
-    body: EMPTY,
-    items: [],
-  },
-  learning: {
-    heading: "International Learning, Immersion & Exchanges",
-    body: EMPTY,
-    items: [],
-  },
-};
 
 function Alliances({ data }: { data: WeGlobalData["alliances"] }) {
   return (
