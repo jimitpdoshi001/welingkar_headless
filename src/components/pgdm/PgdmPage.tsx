@@ -260,7 +260,7 @@ export function PgdmPage({ data, accent }: PgdmPageProps) {
               ) : null}
 
               {hasRecruiters ? (
-                <section>
+                <section className={styles.recruitersBand}>
                   <div className={`container ${styles.block}`}>
                     {data.placement.whyRecruit.paragraphs.length > 0 ||
                     data.placement.steps.length > 0 ? (

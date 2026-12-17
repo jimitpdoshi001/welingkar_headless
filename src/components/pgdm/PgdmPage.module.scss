@@ -231,6 +231,9 @@
   }
 }
 
+// Recruiters: one solid purple, covering the band photo's shading (requested).
+.recruitersBand { background: var(--pgdm-band, #4a3460); }
+
 // Straight from Our Community: full-bleed purple band hosting the home page's
 // animated testimonial section (no .container; the component positions itself).
 .communitySection {
