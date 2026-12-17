@@ -36,8 +36,11 @@ $cream: #fdf8f0;
   min-height: 65rem;
   overflow: hidden;
   display: flex;
+  // Start below the fixed solid header so it doesn't cover the photo's top.
+  margin-top: 10.6rem;
 
-  @include respond-to(mobile) { min-height: 52rem; }
+  @include respond-to(tab) { margin-top: 6.2rem; }
+  @include respond-to(mobile) { min-height: 52rem; margin-top: 7rem; }
 }
 
 .heroImage {
@@ -58,9 +61,7 @@ $cream: #fdf8f0;
 
 .heroInner {
   position: relative;
-  padding-top: 13.2rem;
-
-  @include respond-to(mobile) { padding-top: 10rem; }
+  padding-top: 2.6rem;
 }
 
 // Figma: 40px SemiBold / 50px, 1128px centred.
