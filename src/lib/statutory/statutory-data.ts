@@ -203,5 +203,14 @@ export const COMPLIANCE_GROUPS: DisclosureGroup[] = [
       { label: "PGDM SC/ST Committee", href: "/compliance-committees/docs/pgdm-sc-st-committee.pdf" },
     ],
   },
-  { title: "Bengaluru", links: [] },
+  {
+    title: "Bengaluru",
+    links: [
+      { label: "Women's Grievance Internal Committee", href: "/compliance-committees/docs/bengaluru-womens-grievance-ic.pdf" },
+      { label: "Grievance Redressal Committee (Employees & Students)", href: "/compliance-committees/docs/bengaluru-grievance-redressal-committee.pdf" },
+      { label: "Anti-Ragging Committee", href: "/compliance-committees/docs/bengaluru-anti-ragging-committee.pdf" },
+      { label: "Anti-Drug Committee", href: "/compliance-committees/docs/bengaluru-anti-drug-committee.pdf" },
+      { label: "SC/ST Committee (Employees & Students)", href: "/compliance-committees/docs/bengaluru-sc-st-committee.pdf" },
+    ],
+  },
 ];
