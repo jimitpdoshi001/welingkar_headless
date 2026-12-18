@@ -67,47 +67,6 @@ export const DISCLOSURE_GROUPS: DisclosureGroup[] = [
     ]
   },
   {
-    "title": "MMS",
-    "links": [
-      {
-        "label": "Mandatory Disclosure (Academic Year 2020-21) of Prin. L.N. Welingkar Institute of Management Development & Research, Mumbai",
-        "href": "/mandatory-disclosure/docs/mms-mandatory-disclosure-2020-2021.pdf"
-      },
-      {
-        "label": "Mandatory Disclosure (Academic Year 2021-22)of Prin.L.N.Welingkar Institute of Management Development and Research (MMS)",
-        "href": "/mandatory-disclosure/docs/mms-mandatory-disclosure-2021-22.pdf"
-      },
-      {
-        "label": "Mandatory disclosure of ( Academic Year 2025-26) of Prin L.N.Welingkar Institute of Management Development & Research ( MMS).",
-        "href": "/mandatory-disclosure/docs/mms_mandatory_disclosure_2025_26_final.pdf"
-      },
-      {
-        "label": "Mandatory disclosure of ( Academic Year 2024-25) of Prin L.N.Welingkar Institute of Management Development & Research ( MMS).",
-        "href": "/mandatory-disclosure/docs/mms-mandatory-disclosure-2024-25_revised.pdf"
-      },
-      {
-        "label": "Mandatory disclosure of ( Academic Year 2023-24) of Prin L.N.Welingkar Institute of Management Development & Research ( MMS).",
-        "href": "/mandatory-disclosure/docs/mms-mandatory-disclosure-2023-24-revised.pdf"
-      },
-      {
-        "label": "Mandatory disclosure of ( Academic Year 2022-23) of Prin L.N.Welingkar Institute of Management Development & Research ( MMS).",
-        "href": "/mandatory-disclosure/docs/mms-mandatory-disclosure-2022-23.pdf"
-      },
-      {
-        "label": "Mandatory disclosure of ( Academic Year 2021-22) of Prin L.N.Welingkar Institute of Management Development & Research ( MMS).",
-        "href": "/mandatory-disclosure/docs/mms-mandatory-disclosure-2021-22-16.pdf"
-      },
-      {
-        "label": "Mandatory disclosure of ( Academic Year 2020-21) of Prin L.N.Welingkar Institute of Management Development & Research ( MMS).",
-        "href": "/mandatory-disclosure/docs/mms-mandatory-disclosure-2020-21.pdf"
-      },
-      {
-        "label": "Fee Proposal AY 2024-25",
-        "href": "/mandatory-disclosure/docs/proposal-for-fixation-of-fees-for-the-ay-2024-25.pdf"
-      }
-    ]
-  },
-  {
     "title": "Annexure 1",
     "links": [
       {
