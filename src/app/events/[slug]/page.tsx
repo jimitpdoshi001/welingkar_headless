@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { EventDetail } from "@/components/events/EventDetail";
-import { getEventBySlug, getEvents } from "@/lib/drupal/events";
+import { getEventBySlug } from "@/lib/drupal/events";
 
 // ISR, same window as the Drupal fetches; events added later render on first request.
 export const revalidate = 300;
 
+// Empty list: pages render on first visit and are then cached (ISR),
+// keeping the Amplify server bundle under its 250 MB limit.
 export async function generateStaticParams() {
-  return (await getEvents()).map((e) => ({ slug: e.slug }));
+  return [];
 }
 
 /** Plain-text excerpt of the description for the meta description. */
