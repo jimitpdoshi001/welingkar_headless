@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { DrupalPageView } from "@/components/DrupalPageView";
 import { SearchOverlay } from "@/components/SearchOverlay/SearchOverlay";
 import { SearchProvider } from "@/components/SearchOverlay/search-context";
-import { getAllRouteParams, getPageByPath } from "@/lib/drupal";
+import { getPageByPath } from "@/lib/drupal";
 import ScrollToTop from "@/components/ScrollToTop/ScrollToTop";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -17,8 +17,11 @@ type PageProps = {
   params: Promise<{ slug?: string[] }>;
 };
 
+// Empty list: no page is prebuilt at build time. Each page renders on its
+// first visit and is then cached (ISR), which keeps Drupal calls out of the
+// Amplify build and the server bundle under its 250 MB limit.
 export async function generateStaticParams() {
-  return getAllRouteParams();
+  return [];
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

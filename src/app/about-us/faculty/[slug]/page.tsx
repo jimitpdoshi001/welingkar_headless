@@ -8,14 +8,15 @@ import ScrollToTop from "@/components/ScrollToTop/ScrollToTop";
 import { SearchOverlay } from "@/components/SearchOverlay/SearchOverlay";
 import { SearchProvider } from "@/components/SearchOverlay/search-context";
 import { FacultyProfile } from "@/components/faculty/FacultyProfile/FacultyProfile";
-import { getFacultyDirectory, getFacultyProfile } from "@/lib/drupal/faculty-api";
+import { getFacultyProfile } from "@/lib/drupal/faculty-api";
 
 type Params = { params: Promise<{ slug: string }> };
 
 // One profile page per Drupal faculty node (/about-us/faculty/<name-slug>).
+// Empty list: pages render on first visit and are then cached (ISR),
+// keeping the Amplify server bundle under its 250 MB limit.
 export async function generateStaticParams() {
-  const all = await getFacultyDirectory();
-  return (all ?? []).map((f) => ({ slug: f.slug }));
+  return [];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
