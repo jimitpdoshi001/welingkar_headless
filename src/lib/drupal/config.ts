@@ -11,6 +11,12 @@ export const drupalConfig = {
 } as const;
 
 /**
+ * Max wait for one Drupal request. A hung connection (seen on AWS builds) then
+ * fails fast and the caller retries or falls back, instead of blocking forever.
+ */
+export const DRUPAL_FETCH_TIMEOUT_MS = 15_000;
+
+/**
  * Node bundles fetched from Drupal.
  * Site pages use `allpage`; the page titled "homepage" is served at `/`.
  * News articles use `newsroom` and are served at `/newsroom/[title-slug]`.

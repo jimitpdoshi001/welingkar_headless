@@ -1,4 +1,4 @@
-import { drupalConfig } from "./config";
+import { DRUPAL_FETCH_TIMEOUT_MS, drupalConfig } from "./config";
 
 export type DrupalSession = {
   cookie: string;
@@ -33,6 +33,7 @@ async function login(): Promise<DrupalSession | null> {
     `${drupalConfig.baseUrl}/user/login?_format=json`,
     {
       method: "POST",
+      signal: AbortSignal.timeout(DRUPAL_FETCH_TIMEOUT_MS),
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",

@@ -1,5 +1,5 @@
 import { clearDrupalSession, getAuthHeaders } from "./auth";
-import { drupalConfig } from "./config";
+import { DRUPAL_FETCH_TIMEOUT_MS, drupalConfig } from "./config";
 import type { JsonApiDocument, JsonApiResource } from "./types";
 import { fixProgramsSpelling } from "@/lib/content-overrides";
 
@@ -33,6 +33,7 @@ async function requestJsonApi(url: string, init?: FetchOptions, retry = true, at
   let response: Response;
   try {
     response = await fetch(url, {
+      signal: AbortSignal.timeout(DRUPAL_FETCH_TIMEOUT_MS),
       ...init,
       headers: {
         Accept: "application/vnd.api+json",
