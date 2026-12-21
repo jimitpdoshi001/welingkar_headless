@@ -222,22 +222,41 @@ async function fetchBundleNodes(bundle: NodeBundle): Promise<DrupalPage[]> {
   });
 }
 
-export const getAllPages = cache(async (): Promise<DrupalPage[]> => {
-  const pagesByBundle = await Promise.all(NODE_BUNDLES.map((bundle) => fetchBundleNodes(bundle)));
-
-  return pagesByBundle.flat().filter((page) => page.status);
+/** Published pages of one bundle, cached per render so callers share one fetch. */
+const getBundlePages = cache(async (bundle: NodeBundle): Promise<DrupalPage[]> => {
+  const pages = await fetchBundleNodes(bundle);
+  return pages.filter((page) => page.status);
 });
 
-export async function getPageByPath(slug: string[] | undefined): Promise<DrupalPage | null> {
-  const requestPath = normalizePath(slug?.length ? `/${slug.join("/")}` : "/");
-  const pages = await getAllPages();
+export const getAllPages = cache(async (): Promise<DrupalPage[]> => {
+  const pagesByBundle = await Promise.all(NODE_BUNDLES.map((bundle) => getBundlePages(bundle)));
+  return pagesByBundle.flat();
+});
 
+function findPage(pages: DrupalPage[], requestPath: string): DrupalPage | null {
   return pages.find((page) => page.paths.includes(requestPath)) ?? pages.find((page) => page.path === requestPath) ?? null;
 }
 
-/** Pretty paths keyed by Drupal nid (`entity:node/7` → `/who-we-are`). */
+export async function getPageByPath(slug: string[] | undefined): Promise<DrupalPage | null> {
+  const requestPath = normalizePath(slug?.length ? `/${slug.join("/")}` : "/");
+
+  // Blog posts take ~15 slow paginated calls, so non-blog URLs check the small
+  // "allpage" bundle first and load blogs only when nothing matches there.
+  if (!requestPath.startsWith("/blogs/")) {
+    const page = findPage(await getBundlePages("allpage"), requestPath);
+    if (page) return page;
+  }
+
+  return findPage(await getAllPages(), requestPath);
+}
+
+/**
+ * Pretty paths keyed by Drupal nid (`entity:node/7` → `/who-we-are`).
+ * Built from "allpage" only: buttons link to site pages, and loading every
+ * blog post here made each render slower than the host's time limit.
+ */
 export async function getNodePathMap(): Promise<Record<number, string>> {
-  const pages = await getAllPages();
+  const pages = await getBundlePages("allpage");
   const map: Record<number, string> = {};
 
   for (const page of pages) {
