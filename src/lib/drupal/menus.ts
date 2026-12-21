@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { drupalConfig } from "./config";
+import { DRUPAL_FETCH_TIMEOUT_MS, drupalConfig } from "./config";
 import { isSafeHref } from "./link";
 import { fixProgramsSpelling } from "@/lib/content-overrides";
 
@@ -90,6 +90,7 @@ function withFooterRoutes(items: FooterLink[]): FooterLink[] {
 export const getTopMenu = cache(async (): Promise<TopMenu> => {
   try {
     const response = await fetch(`${drupalConfig.baseUrl}/api/top-menu`, {
+      signal: AbortSignal.timeout(DRUPAL_FETCH_TIMEOUT_MS),
       next: { revalidate: 300 },
     });
 
@@ -117,6 +118,7 @@ export const getTopMenu = cache(async (): Promise<TopMenu> => {
 export const getFooterMenu = cache(async (): Promise<FooterLink[]> => {
   try {
     const response = await fetch(`${drupalConfig.baseUrl}/api/footer-menu`, {
+      signal: AbortSignal.timeout(DRUPAL_FETCH_TIMEOUT_MS),
       next: { revalidate: 300 },
     });
 

@@ -1,6 +1,6 @@
 import { cache } from "react";
 
-import { drupalConfig } from "./config";
+import { DRUPAL_FETCH_TIMEOUT_MS, drupalConfig } from "./config";
 import { absoluteDrupalUrl } from "./jsonapi";
 import { toHref } from "./link";
 import { fixProgramsSpelling } from "@/lib/content-overrides";
@@ -201,6 +201,7 @@ export const getProgramListing = cache(async (nid: number): Promise<RestEntity |
   try {
     const response = await fetch(`${drupalConfig.baseUrl}/api/program-listing/${nid}`, {
       headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(DRUPAL_FETCH_TIMEOUT_MS),
       next: { revalidate: 300 },
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

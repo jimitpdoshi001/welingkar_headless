@@ -1,5 +1,5 @@
 import { clearDrupalSession, getAuthHeaders } from "./auth";
-import { drupalConfig } from "./config";
+import { DRUPAL_FETCH_TIMEOUT_MS, drupalConfig } from "./config";
 
 type GraphQLResponse<T> = {
   data?: T;
@@ -21,6 +21,7 @@ export async function fetchGraphQL<T>(
 
   const response = await fetch(url, {
     method: "POST",
+    signal: AbortSignal.timeout(DRUPAL_FETCH_TIMEOUT_MS),
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
