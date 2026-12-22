@@ -7,6 +7,8 @@ import ScrollToTop from "@/components/ScrollToTop/ScrollToTop";
 import { SearchOverlay } from "@/components/SearchOverlay/SearchOverlay";
 import { SearchProvider } from "@/components/SearchOverlay/search-context";
 import type { MediaGridData } from "@/lib/medialist/media-data";
+import { MediaCardItem } from "./MediaCardItem";
+import { MediaFilterGrid } from "./MediaFilterGrid";
 import styles from "./MediaGridPage.module.scss";
 
 /** `body` replaces the built-in filter bar, grid and Load More (e.g. the Drupal-driven Events grid). */
@@ -49,17 +51,11 @@ export function MediaGridPage({ data, body }: { data: MediaGridData; body?: Reac
 
             {body ?? (
               <>
-            <div className={styles.filterBar}>
-              {data.tabs ? (
-                data.filters.map((f) => (
-                  <span
-                    key={f}
-                    className={styles.select}>
-                    {f} ▾
-                  </span>
-                ))
-              ) : (
-                <>
+            {data.tabs ? (
+              <MediaFilterGrid cards={data.cards} />
+            ) : (
+              <>
+                <div className={styles.filterBar}>
                   <div className={styles.years}>
                     {data.filters.map((y, i) => (
                       <span
@@ -70,31 +66,18 @@ export function MediaGridPage({ data, body }: { data: MediaGridData; body?: Reac
                     ))}
                   </div>
                   <span className={styles.select}>Select Campus ▾</span>
-                </>
-              )}
-            </div>
+                </div>
 
-            <div className={styles.grid}>
-              {data.cards.map((c) => (
-                <article
-                  key={c.id}
-                  className={styles.card}>
-                  <img
-                    src={c.image}
-                    alt={c.text}
-                  />
-                  <div className={styles.caption}>
-                    {c.date ? <p className={styles.date}>{c.date}</p> : null}
-                    <p className={styles.text}>{c.text}</p>
-                    <Link
-                      href={c.href}
-                      className="btn accent">
-                      Read More
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
+                <div className={styles.grid}>
+                  {data.cards.map((c) => (
+                    <MediaCardItem
+                      key={c.id}
+                      card={c}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
 
             {data.loadMore && (
               <div className={styles.loadMore}>
