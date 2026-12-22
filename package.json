@@ -23,6 +23,7 @@
     "swiper": "^14.1.0"
   },
   "devDependencies": {
+    "@aws-amplifygen3/adapter-nextjs": "1.1.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
