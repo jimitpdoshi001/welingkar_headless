@@ -3,7 +3,7 @@
  * Figma design. Swap for Drupal fields later. Images are placeholders.
  */
 
-export type MediaCard = { id: string; image: string; date: string; text: string; href: string };
+export type MediaCard = { id: string; image: string; date: string; text: string; href: string; category?: "News" | "Press Release" };
 
 export type MediaGridData = {
   hero: { title: string; subtitle: string; crumb: string; image: string };
@@ -59,6 +59,7 @@ export const MEDIA_PAGE: MediaGridData = {
     // Real coverage first; external article opens in a new tab (site link rule).
     {
       id: "asean-round-table",
+      category: "News",
       image: "/media/asean-round-table.webp",
       date: "May 09, 2025",
       text: "ASEAN Round Table in WeSchool for strengthening regional peace and prosperity",
