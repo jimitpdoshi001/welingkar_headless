@@ -68,3 +68,10 @@ export const MEDIA_PAGE: MediaGridData = {
   ],
   loadMore: true,
 };
+
+/** Video gallery tab: same layout as News + Press Release, with this tab active. Cards are placeholders until videos are supplied. */
+export const VIDEOS_PAGE: MediaGridData = {
+  ...MEDIA_PAGE,
+  tabs: MEDIA_PAGE.tabs?.map((t) => ({ ...t, active: t.href === "/media/videos" })),
+  cards: cards(12),
+};
