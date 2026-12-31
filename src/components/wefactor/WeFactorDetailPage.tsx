@@ -15,7 +15,15 @@ import career from "@/components/pgdm/PgdmCareer/PgdmCareer.module.scss";
  */
 export function WeFactorDetailPage({ data }: { data: WeFactorDetailData }) {
   const { title, intro, parent, blocks } = data;
-  let carouselIndex = 0;
+  // Back-to-back carousels alternate cream / white; any other block resets the run.
+  const tints = blocks.reduce<{ run: number; list: boolean[] }>(
+    (acc, b) => {
+      acc.list.push(b.type === "carousel" && acc.run % 2 === 0);
+      acc.run = b.type === "carousel" ? acc.run + 1 : 0;
+      return acc;
+    },
+    { run: 0, list: [] },
+  ).list;
   return (
     <SearchProvider>
       <div className="GlobalLayout">
@@ -28,13 +36,10 @@ export function WeFactorDetailPage({ data }: { data: WeFactorDetailData }) {
             <p className={styles.textBody}>{intro}</p>
           </section>
 
-          {blocks.map((block) => {
+          {blocks.map((block, i) => {
             if (block.type === "carousel") {
-              // Back-to-back carousels alternate cream / white so bands stay distinct.
-              const tinted = carouselIndex++ % 2 === 0;
-              return <WeFactorCarousel key={block.id} item={block} tinted={tinted} />;
+              return <WeFactorCarousel key={block.id} item={block} tinted={tints[i]} />;
             }
-            carouselIndex = 0;
             if (block.type === "list") {
               // PGDM Career role-card design, 2 per row: project, then company.
               return (
