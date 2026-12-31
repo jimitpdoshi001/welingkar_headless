@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import { NavigationLoader } from "@/components/Loader/NavigationLoader";
 import { CityNormalizer } from "@/components/CityNormalizer/CityNormalizer";
 import { LinkTargets } from "@/components/LinkTargets/LinkTargets";
@@ -33,11 +34,13 @@ import { ScrollAnimationProvider } from "@/components/animations";
 
 const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Per-request CSP nonce from src/proxy.ts; lets the inline theme script run.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html
       lang="en"
@@ -46,7 +49,7 @@ export default function RootLayout({
       suppressHydrationWarning>
       <head>
         {/* Apply a saved dark-mode choice before first paint (no light flash). Light is the default. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
         <Suspense fallback={null}>

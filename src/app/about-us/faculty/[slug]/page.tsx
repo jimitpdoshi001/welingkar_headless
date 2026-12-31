@@ -12,13 +12,6 @@ import { getFacultyProfile } from "@/lib/drupal/faculty-api";
 
 type Params = { params: Promise<{ slug: string }> };
 
-// One profile page per Drupal faculty node (/about-us/faculty/<name-slug>).
-// Empty list: pages render on first visit and are then cached (ISR),
-// keeping the Amplify server bundle under its 250 MB limit.
-export async function generateStaticParams() {
-  return [];
-}
-
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const profile = await getFacultyProfile(slug);
