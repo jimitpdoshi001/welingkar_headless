@@ -205,10 +205,11 @@ function toDrupalPage(
   };
 }
 
-async function fetchBundleNodes(bundle: NodeBundle): Promise<DrupalPage[]> {
+async function fetchBundleNodes(bundle: NodeBundle, filters: Record<string, string> = {}): Promise<DrupalPage[]> {
   const document = await fetchPaginatedJsonApi<NodeResource>(`/node/${bundle}`, {
     include: includeForBundle(bundle),
     "filter[status]": "1",
+    ...filters,
   }, 5);
 
   const nodes = Array.isArray(document.data) ? document.data : document.data ? [document.data] : [];
@@ -233,12 +234,26 @@ export const getAllPages = cache(async (): Promise<DrupalPage[]> => {
   return pagesByBundle.flat();
 });
 
+/**
+ * The home page alone (one small request). Pages render per request (CSP nonce),
+ * and loading every page with its components for "/" outran the host's time limit.
+ */
+const getHomePage = cache(async (): Promise<DrupalPage | null> => {
+  const pages = await fetchBundleNodes("allpage", { "filter[title]": "homepage" });
+  return pages.find((page) => page.status && isSiteHomepage(page.node)) ?? null;
+});
+
 function findPage(pages: DrupalPage[], requestPath: string): DrupalPage | null {
   return pages.find((page) => page.paths.includes(requestPath)) ?? pages.find((page) => page.path === requestPath) ?? null;
 }
 
 export async function getPageByPath(slug: string[] | undefined): Promise<DrupalPage | null> {
   const requestPath = normalizePath(slug?.length ? `/${slug.join("/")}` : "/");
+
+  if (requestPath === "/" || requestPath === normalizePath(drupalConfig.homepageAlias)) {
+    const home = await getHomePage();
+    if (home) return home;
+  }
 
   // Blog posts take ~15 slow paginated calls, so non-blog URLs check the small
   // "allpage" bundle first and load blogs only when nothing matches there.
@@ -255,16 +270,21 @@ export async function getPageByPath(slug: string[] | undefined): Promise<DrupalP
  * Built from "allpage" only: buttons link to site pages, and loading every
  * blog post here made each render slower than the host's time limit.
  */
-export async function getNodePathMap(): Promise<Record<number, string>> {
-  const pages = await getBundlePages("allpage");
+export const getNodePathMap = cache(async (): Promise<Record<number, string>> => {
+  // Only the fields a path needs, no components: a few fast requests instead of the full bundle.
+  const document = await fetchPaginatedJsonApi<NodeResource>("/node/allpage", {
+    "filter[status]": "1",
+    "fields[node--allpage]": "title,path,drupal_internal__nid,status",
+  }, 50);
+  const nodes = Array.isArray(document.data) ? document.data : document.data ? [document.data] : [];
   const map: Record<number, string> = {};
 
-  for (const page of pages) {
-    map[page.node.attributes.drupal_internal__nid] = page.path;
+  for (const node of nodes) {
+    map[node.attributes.drupal_internal__nid] = toDrupalPage(node).path;
   }
 
   return map;
-}
+});
 
 export async function getNewsroomArticles(): Promise<DrupalPage[]> {
   const pages = await getAllPages();
