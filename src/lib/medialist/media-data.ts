@@ -7,7 +7,8 @@ export type MediaCard = { id: string; image: string; date: string; text: string;
 
 export type MediaGridData = {
   hero: { title: string; subtitle: string; crumb: string; image: string };
-  tabs?: { label: string; active?: boolean; href: string }[];
+  /** In-page tabs; a tab without its own cards shows the page's cards. */
+  tabs?: { id: string; label: string; cards?: MediaCard[] }[];
   filters: string[];
   cards: MediaCard[];
   loadMore: boolean;
@@ -51,8 +52,9 @@ export const MEDIA_PAGE: MediaGridData = {
     image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1600&auto=format&fit=crop&q=80",
   },
   tabs: [
-    { label: "News + Press Release", active: true, href: "/media" },
-    { label: "Video gallery", href: "/media/videos" },
+    { id: "news", label: "News + Press Release" },
+    // Placeholder cards until videos are supplied.
+    { id: "videos", label: "Video gallery", cards: cards(12) },
   ],
   filters: ["Select Category", "Select Year", "Sort By"],
   cards: [
@@ -70,9 +72,3 @@ export const MEDIA_PAGE: MediaGridData = {
   loadMore: true,
 };
 
-/** Video gallery tab: same layout as News + Press Release, with this tab active. Cards are placeholders until videos are supplied. */
-export const VIDEOS_PAGE: MediaGridData = {
-  ...MEDIA_PAGE,
-  tabs: MEDIA_PAGE.tabs?.map((t) => ({ ...t, active: t.href === "/media/videos" })),
-  cards: cards(12),
-};

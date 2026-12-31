@@ -141,6 +141,8 @@ const nextConfig: NextConfig = {
       { source: "/foreign-trade-management", destination: "/programs/foreign-trade-management", permanent: true },
       { source: "/mediaandentertainment", destination: "/programs/executive-program-in-mumbai/media-and-entertainment-management", permanent: true },
       { source: "/fmb/post-graduate-program-in-entrepreneurship-management", destination: "/programs/executive-program-in-mumbai/entrepreneurship-management", permanent: true },
+      // Video gallery is now a tab on /media.
+      { source: "/media/videos", destination: "/media#videos", permanent: true },
       { source: "/sitemap.html", destination: "/site-map", permanent: true },
     ];
   },
