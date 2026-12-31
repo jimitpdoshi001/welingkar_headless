@@ -586,7 +586,7 @@ export const SITE_PAGES: Record<string, SitePage> = {
           { title: "Library Catalogue", text: "Catalogue, reservations, e-journals.", href: "/library" },
           { title: "Examination", text: "Calendar, hall tickets, results and re-evaluation.", href: "/weexcel" },
           { title: "Placements", text: "Company listings and application tracking.", href: "/corporate-interface" },
-          { title: "Gallery", text: "Photos from across campus life.", href: "/media/videos" },
+          { title: "Gallery", text: "Photos from across campus life.", href: "/media#videos" },
         ],
       },
     ],

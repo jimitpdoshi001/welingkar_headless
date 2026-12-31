@@ -8,7 +8,7 @@ import { SearchOverlay } from "@/components/SearchOverlay/SearchOverlay";
 import { SearchProvider } from "@/components/SearchOverlay/search-context";
 import type { MediaGridData } from "@/lib/medialist/media-data";
 import { MediaCardItem } from "./MediaCardItem";
-import { MediaFilterGrid } from "./MediaFilterGrid";
+import { MediaTabs } from "./MediaTabs";
 import styles from "./MediaGridPage.module.scss";
 
 /** `body` replaces the built-in filter bar, grid and Load More (e.g. the Drupal-driven Events grid). */
@@ -36,23 +36,10 @@ export function MediaGridPage({ data, body }: { data: MediaGridData; body?: Reac
           </section>
 
           <section className={`container ${styles.block}`}>
-            {data.tabs && (
-              <div className={styles.tabs}>
-                {data.tabs.map((t) => (
-                  <Link
-                    key={t.label}
-                    href={t.href}
-                    className={`${styles.tab} ${t.active ? styles.tabActive : ""}`}>
-                    {t.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-
             {body ?? (
               <>
             {data.tabs ? (
-              <MediaFilterGrid cards={data.cards} />
+              <MediaTabs tabs={data.tabs.map((t) => ({ ...t, cards: t.cards ?? data.cards }))} />
             ) : (
               <>
                 <div className={styles.filterBar}>
