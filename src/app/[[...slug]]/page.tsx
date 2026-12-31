@@ -8,21 +8,12 @@ import ScrollToTop from "@/components/ScrollToTop/ScrollToTop";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 
-// Content-only route (no cookies, headers or query strings). Force static so a
-// Drupal call can never flip it to dynamic during the 5-minute refresh
-// (that crashed "/" on Vercel with DYNAMIC_SERVER_USAGE).
-export const dynamic = "force-static";
+// Rendered per request: the root layout reads the CSP nonce (src/proxy.ts).
+// Drupal data stays cached for 5 minutes by each fetch's revalidate setting.
 
 type PageProps = {
   params: Promise<{ slug?: string[] }>;
 };
-
-// Empty list: no page is prebuilt at build time. Each page renders on its
-// first visit and is then cached (ISR), which keeps Drupal calls out of the
-// Amplify build and the server bundle under its 250 MB limit.
-export async function generateStaticParams() {
-  return [];
-}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
