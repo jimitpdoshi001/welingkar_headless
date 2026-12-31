@@ -1,4 +1,4 @@
-import { fetchJsonApi, absoluteDrupalUrl } from "./jsonapi";
+import { fetchJsonApi, fetchPaginatedJsonApi, absoluteDrupalUrl } from "./jsonapi";
 import type { JsonApiDocument, NodeResource } from "./types";
 
 export type NewsItem = {
@@ -22,7 +22,8 @@ function formatDate(isoOrRaw: string): string {
   }).format(date);
 }
 
-function resolveMediaUrl(node: NodeResource, doc: JsonApiDocument): string | null {
+/** Absolute URL (and alt) of the first image file found: field_thumbnail, then field_news_and_press_release_jpg, ... */
+function resolveImage(node: NodeResource, doc: JsonApiDocument): { url: string; alt?: string } | null {
   const rels = [
     node.relationships?.field_thumbnail?.data,
     node.relationships?.field_news_and_press_release_jpg?.data,
@@ -38,18 +39,20 @@ function resolveMediaUrl(node: NodeResource, doc: JsonApiDocument): string | nul
     if (!file) continue;
 
     const uri = file.attributes?.uri as { url?: string; value?: string } | string | undefined;
-    if (typeof uri === "object" && uri?.url) {
-      return absoluteDrupalUrl(uri.url);
-    }
-    if (typeof uri === "object" && uri?.value) {
-      const path = uri.value.replace(/^public:\/\//, "/sites/default/files/");
-      return absoluteDrupalUrl(path);
-    }
-    if (typeof uri === "string") {
-      const path = uri.replace(/^public:\/\//, "/sites/default/files/");
-      return absoluteDrupalUrl(path);
-    }
+    const raw = typeof uri === "string" ? uri : uri?.url || uri?.value;
+    // public://x -> /sites/default/files/x, then make it absolute.
+    const url = raw ? absoluteDrupalUrl(raw.replace(/^public:\/\//, "/sites/default/files/")) : null;
+    if (!url) continue;
+    const meta = (Array.isArray(relData) ? relData[0] : relData) as { meta?: { alt?: string } };
+    return { url, alt: meta.meta?.alt || undefined };
   }
+
+  return null;
+}
+
+function resolveMediaUrl(node: NodeResource, doc: JsonApiDocument): string | null {
+  const image = resolveImage(node, doc);
+  if (image) return image.url;
 
   const extUrlObj = node.attributes?.field_external_url as { uri?: string; resolvable_uri?: string } | undefined;
   const extUrl = extUrlObj?.uri || extUrlObj?.resolvable_uri;
@@ -97,3 +100,37 @@ export async function getNewsItems(limit = 12): Promise<NewsItem[]> {
   }
 }
 
+
+export type MediaNewsItem = { id: string; title: string; date: string; image: string | null; imageAlt?: string; href: string };
+
+/**
+ * Every published news item for the /media page, newest field_date first.
+ * Links go to the external article (field_external_url), not the node alias.
+ */
+export async function getAllNewsForMedia(): Promise<MediaNewsItem[]> {
+  try {
+    // Pages through all results (more than one page of items).
+    const document = await fetchPaginatedJsonApi<NodeResource>("/node/news", {
+      include: "field_thumbnail,field_news_and_press_release_jpg",
+      "filter[status]": "1",
+      sort: "-field_date",
+    }, 50);
+
+    const nodes = Array.isArray(document.data) ? document.data : document.data ? [document.data] : [];
+    return nodes.map((node) => {
+      const image = resolveImage(node, document);
+      const ext = node.attributes.field_external_url as { uri?: string } | undefined;
+      return {
+        id: node.id,
+        title: node.attributes.title,
+        date: (node.attributes.field_date as string) || "",
+        image: image?.url ?? null,
+        imageAlt: image?.alt,
+        href: ext?.uri || "",
+      };
+    });
+  } catch (error) {
+    console.error("Failed to fetch media news from Drupal:", error);
+    return [];
+  }
+}

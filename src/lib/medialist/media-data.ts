@@ -3,7 +3,8 @@
  * Figma design. Swap for Drupal fields later. Images are placeholders.
  */
 
-export type MediaCard = { id: string; image: string; date: string; text: string; href: string; category?: "News" | "Press Release" };
+/** image empty = no image (card shows a neutral placeholder). */
+export type MediaCard = { id: string; image: string; imageAlt?: string; date: string; text: string; href: string; category?: "News" | "Press Release" };
 
 export type MediaGridData = {
   hero: { title: string; subtitle: string; crumb: string; image: string };
@@ -57,18 +58,8 @@ export const MEDIA_PAGE: MediaGridData = {
     { id: "videos", label: "Video gallery", cards: cards(12) },
   ],
   filters: ["Select Category", "Select Year", "Sort By"],
-  cards: [
-    // Real coverage first; external article opens in a new tab (site link rule).
-    {
-      id: "asean-round-table",
-      category: "News",
-      image: "/media/asean-round-table.webp",
-      date: "May 09, 2025",
-      text: "ASEAN Round Table in WeSchool for strengthening regional peace and prosperity",
-      href: "https://indiaeducationdiary.in/asean-round-table-in-weschool-for-strengthening-regional-peace-and-prosperity/",
-    },
-    ...cards(12),
-  ],
+  // News + Press Release cards come from Drupal (src/app/media/page.tsx).
+  cards: [],
   loadMore: true,
 };
 
